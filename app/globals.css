@@ -318,3 +318,25 @@ body{background:var(--cv-paper);color:var(--cv-ink);font-family:var(--cv-body)}
 
 /* Direct destinations for operating venture websites */
 .cv-business-link{display:inline-flex;align-items:center;gap:9px;margin-top:20px;color:#1769e0;font-size:12px;font-weight:600}.cv-business-link span{font-size:15px;transition:transform .2s}.cv-business-link:hover span{transform:translate(2px,-2px)}
+
+
+/* Private family access readiness */
+.cv-access-page .page-lead{max-width:760px}
+.cv-access-intro{display:grid;grid-template-columns:1.25fr .75fr;gap:7vw;align-items:center;margin-top:64px;padding:clamp(30px,5vw,64px);background:#fff;border:1px solid #e5e7e6}
+.cv-access-intro h2{margin:18px 0;font-size:clamp(34px,4.4vw,56px);line-height:1.04;letter-spacing:-.06em;font-weight:600}
+.cv-access-intro>div:first-child p{max-width:600px;margin:0}
+.cv-access-status{display:flex;flex-direction:column;align-items:flex-start;gap:13px;padding:28px;background:#f5f6f7;border:1px solid #e7e9eb}
+.cv-status-dot{width:8px;height:8px;border-radius:50%;background:#89939b;box-shadow:0 0 0 5px rgba(137,147,155,.13)}
+.cv-access-status>span:nth-child(2){font-size:9px;letter-spacing:.16em;font-weight:700;color:#737c84}
+.cv-access-status strong{font-size:17px;line-height:1.4;letter-spacing:-.025em;color:#20262c}
+.cv-access-status small{font-size:11px;color:#7a8289}
+.cv-access-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:64px;border-top:1px solid #d9dcde;border-bottom:1px solid #d9dcde}
+.cv-access-steps article{padding:28px 28px 32px 0}
+.cv-access-steps article+article{padding-left:28px;border-left:1px solid #d9dcde}
+.cv-access-steps article>span{font-size:10px;color:#7b838a;font-weight:700}
+.cv-access-steps h3{margin:30px 0 10px;font-size:22px;letter-spacing:-.04em;color:#171c20}
+.cv-access-steps p{margin:0;font-size:12px;line-height:1.8}
+.cv-access-bottom{display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:30px}
+.cv-access-bottom p{max-width:590px;font-size:11px}
+.cv-access-bottom a{white-space:nowrap;color:#1769e0;font-size:12px;font-weight:600}
+@media(max-width:700px){.cv-access-intro{grid-template-columns:1fr;gap:30px;margin-top:42px;padding:26px}.cv-access-steps{grid-template-columns:1fr;margin-top:42px}.cv-access-steps article,.cv-access-steps article+article{padding:22px 0;border-left:0;border-bottom:1px solid #d9dcde}.cv-access-steps h3{margin:15px 0 8px}.cv-access-bottom{align-items:flex-start;flex-direction:column;gap:10px}}
