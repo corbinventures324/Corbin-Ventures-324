@@ -1,0 +1,1 @@
+export default function Login(){return <main className="wrap section"><a href="/">← Corbin Ventures</a><h1>Family access</h1><p>Member authentication is being prepared. Access will open after identity verification, membership approval and role-based security are implemented.</p></main>}
