@@ -1,7 +1,15 @@
 "use client";
 
+import { useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+
+const links = [
+  { href: "/about", label: "Our philosophy" },
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/nextgen", label: "NextGen" },
+  { href: "/events", label: "Gatherings" },
+  { href: "/opportunities", label: "Opportunities" },
+];
 
 function Brand() {
   return <a className="vault-brand" href="/"><span className="brand-seal">CV</span><span>CORBIN VENTURES<small>PRIVATE FAMILY ENTERPRISE</small></span></a>;
@@ -9,9 +17,18 @@ function Brand() {
 
 export default function VaultFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
   if (pathname === "/") return <>{children}</>;
   return <div className="site-interior">
-    <header className="interior-nav"><Brand/><nav aria-label="Main navigation"><a href="/about">Our philosophy</a><a href="/portfolio">Portfolio</a><a href="/nextgen">NextGen</a><a href="/events">Gatherings</a><a href="/opportunities">Opportunities</a><a href="/login">Family access</a></nav></header>
+    <header className="interior-nav">
+      <Brand />
+      <button className="mobile-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="interior-navigation" onClick={() => setMenuOpen(value => !value)}>{menuOpen ? "Close" : "Menu"}</button>
+      <nav id="interior-navigation" className={menuOpen ? "is-open" : ""} aria-label="Main navigation">
+        {links.map(item => <a key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setMenuOpen(false)}>{item.label}</a>)}
+        <a className="interior-access-link" href="/login" onClick={() => setMenuOpen(false)}>Family access</a>
+      </nav>
+    </header>
+    <div className="interior-breadcrumb"><a href="/">CORBIN VENTURES</a><span>/</span><span>{pathname.replace("/", "").replace("-", " ").toUpperCase()}</span></div>
     <div className="interior-content">{children}</div>
     <footer className="interior-footer"><Brand/><span>BUILDING A LEGACY THAT MOVES FORWARD.</span><span>© {new Date().getFullYear()} CORBIN VENTURES</span></footer>
   </div>;
