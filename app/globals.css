@@ -112,3 +112,43 @@ body{background:var(--cv-paper);color:var(--cv-ink);font-family:var(--cv-body)}
 @media(max-width:1000px){.heritage-nav{height:auto;min-height:82px;align-items:flex-start;flex-direction:column;padding:17px 24px}.heritage-nav nav{width:100%;flex-wrap:wrap;gap:15px}.heritage-hero{padding-left:7vw;padding-right:7vw;grid-template-columns:1fr .85fr}.heritage-hero h1{font-size:clamp(54px,7vw,82px)}.heritage-intro{grid-template-columns:.4fr 1.6fr;gap:30px}.intro-aside{grid-column:2}.venture-gallery{grid-template-columns:repeat(2,1fr)}.venture-art{height:230px}.nextgen-section{grid-template-columns:1fr 1fr}}
 @media(max-width:650px){.heritage-nav{padding:15px 20px}.heritage-nav nav{gap:12px 17px;font-size:9px}.heritage-access{padding:8px 10px}.heritage-hero{display:flex;flex-direction:column;align-items:stretch;padding:76px 24px 65px;min-height:0}.heritage-hero h1{font-size:clamp(54px,13vw,76px);margin:24px 0 19px}.heritage-hero-copy>p{font-size:13px}.heritage-art{width:min(100%,390px);align-self:center;margin:28px auto 0}.hero-signature{position:static;margin-top:27px;gap:12px;font-size:7px;letter-spacing:.1em}.hero-signature span:last-child{display:none}.heritage-ribbon{gap:10px;justify-content:space-around;font-size:7px;letter-spacing:.1em;min-height:48px}.heritage-intro{display:block;padding:76px 24px}.section-index{flex-direction:row;justify-content:space-between;margin-bottom:30px}.intro-main h2,.principles-heading h2,.ventures-heading h2,.nextgen-content h2{font-size:clamp(45px,12vw,62px)}.intro-bottom{margin-top:20px}.intro-bottom p{font-size:13px}.intro-aside{margin-top:33px;padding-top:20px;border-top:1px solid var(--cv-line)}.principles-section,.ventures-section{padding:76px 24px}.principles-heading,.ventures-heading{grid-template-columns:1fr;gap:17px;margin-bottom:34px}.principle-row{grid-template-columns:35px 1fr 22px;gap:12px;padding:22px 0}.principle-copy h3{font-size:24px}.principle-row>p{grid-column:2/3;font-size:11px}.principle-arrow{grid-column:3;grid-row:1}.venture-gallery{grid-template-columns:1fr 1fr;gap:9px}.venture-art{height:155px}.venture-symbol{width:70px;height:70px;font-size:45px}.venture-info{padding:15px 12px;min-height:160px}.venture-info h3{font-size:18px}.venture-info>span{font-size:6px}.venture-info b{font-size:7px}.nextgen-section{grid-template-columns:1fr}.nextgen-art{min-height:330px}.nextgen-content{padding:65px 25px 75px}.heritage-manifesto{padding:85px 18px}.heritage-manifesto h2{font-size:clamp(38px,10vw,52px)}.manifesto-seal{width:280px;height:280px;font-size:130px}.heritage-footer{padding:25px;align-items:flex-start;flex-direction:column;gap:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Interior pages use the same heritage palette and editorial voice */
+.site-interior{background:var(--cv-paper);color:var(--cv-ink);min-height:100vh}
+.interior-nav{background:var(--cv-paper);border-bottom:1px solid var(--cv-line);padding:0 clamp(22px,6vw,92px)}
+.interior-nav .vault-brand{color:var(--cv-ink);font-family:var(--cv-sans)}
+.interior-nav .vault-brand small{color:#777e80}
+.interior-nav .brand-seal{border-color:var(--cv-brass);color:#9d7d48}
+.interior-nav nav{color:#334554;font-family:var(--cv-sans)}
+.interior-nav nav a:hover,.interior-nav nav a[aria-current="page"]{color:#96784a}
+.interior-access-link{border-color:var(--cv-brass);color:#876b3e!important}
+.interior-breadcrumb{color:#778087;font-family:var(--cv-sans)}
+.interior-breadcrumb a{color:#98794a}
+.interior-content h1{font-family:var(--cv-serif);font-weight:400;letter-spacing:-.035em;color:var(--cv-ink)}
+.interior-content h1 em{color:#98794a}
+.interior-content h2{font-family:var(--cv-serif);font-weight:400;color:#98794a}
+.interior-content p{color:#5e6b73}
+.interior-content .eyebrow{color:#98794a}
+.interior-content main>a:first-child{color:#98794a}
+.page-lead{color:#425563!important}
+.interior-feature-row{border-color:var(--cv-line)}
+.interior-feature-row h2{color:var(--cv-ink)!important}
+.interior-feature-row h2 em{color:#98794a}
+.interior-card{background:#e8e3d8;border:1px solid rgba(16,36,55,.15)}
+.interior-card>span{color:#98794a}
+.interior-card h3{font-family:var(--cv-serif);font-weight:400;color:var(--cv-ink)}
+.interior-card p{color:#5e6b73}
+.interior-venture-list{border-color:var(--cv-line)}
+.interior-venture{border-color:var(--cv-line)}
+.interior-venture h2{font-family:var(--cv-serif)!important;font-weight:400!important;color:var(--cv-ink)!important}
+.interior-venture p{color:#5e6b73!important}
+.interior-venture-number,.venture-wordmark{color:#98794a}
+.nextgen-banner,.access-panel{background:#e5dfd2;border:1px solid rgba(184,154,100,.45)}
+.nextgen-banner h2,.access-panel h2{font-family:var(--cv-serif)!important;font-weight:400!important;color:var(--cv-ink)!important}
+.nextgen-banner p,.access-panel p{color:#5e6b73!important}
+.interior-footer{background:#0b1b2a;border-color:rgba(214,196,155,.2);color:#a9b2b8}
+.interior-footer .vault-brand{color:#f1ecdf}
+.interior-footer .vault-brand small{color:#8e9ba3}
+.interior-footer .brand-seal{border-color:var(--cv-brass);color:var(--cv-brass-light)}
+.mobile-menu-toggle{border-color:var(--cv-brass);color:#876b3e}
+@media(max-width:720px){.interior-nav{background:var(--cv-paper)}.interior-nav nav a{border-color:rgba(16,36,55,.12)}}
