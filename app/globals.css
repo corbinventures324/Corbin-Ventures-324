@@ -314,3 +314,7 @@ body{background:var(--cv-paper);color:var(--cv-ink);font-family:var(--cv-body)}
 .cv-portfolio-principle span{font:700 9px var(--sans);letter-spacing:.17em;color:#727b81}
 .cv-portfolio-principle p{margin:0;color:#20272c!important;font:500 clamp(18px,2vw,24px)/1.45 var(--sans)!important;letter-spacing:-.025em}
 @media(max-width:700px){.cv-business-grid{grid-template-columns:1fr;gap:14px}.cv-business-art{height:245px}.cv-portfolio-principle{grid-template-columns:1fr;gap:14px}}
+
+
+/* Direct destinations for operating venture websites */
+.cv-business-link{display:inline-flex;align-items:center;gap:9px;margin-top:20px;color:#1769e0;font-size:12px;font-weight:600}.cv-business-link span{font-size:15px;transition:transform .2s}.cv-business-link:hover span{transform:translate(2px,-2px)}
