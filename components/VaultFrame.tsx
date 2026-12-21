@@ -9,6 +9,7 @@ const links = [
   { href: "/nextgen", label: "NextGen" },
   { href: "/events", label: "Gatherings" },
   { href: "/opportunities", label: "Opportunities" },
+  { href: "/announcements", label: "Updates" },
 ];
 
 function Brand() {
