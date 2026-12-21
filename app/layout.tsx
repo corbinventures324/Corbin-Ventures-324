@@ -1,1 +1,12 @@
-import type { Metadata } from "next"; import "./globals.css"; export const metadata: Metadata = { title: "Corbin Ventures | Building Generational Opportunity", description: "Education, enterprise and financial empowerment for stronger generations." }; export default function RootLayout({children}:{children:React.ReactNode}) { return <html lang="en"><body>{children}</body></html>; }
+import type { Metadata } from "next";
+import "./globals.css";
+import VaultFrame from "@/components/VaultFrame";
+
+export const metadata: Metadata = {
+  title: "Corbin Ventures | A Legacy in Motion",
+  description: "A family enterprise shaped by knowledge, ambition and opportunity across generations."
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return <html lang="en"><body><VaultFrame>{children}</VaultFrame></body></html>;
+}
