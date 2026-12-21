@@ -1,0 +1,1 @@
+export default function Events(){return <main className="wrap section"><a href="/">← Corbin Ventures</a><h1>Family events</h1><p>Community gatherings, learning sessions and family enterprise events will be announced here.</p></main>}
