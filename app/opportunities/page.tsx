@@ -1,0 +1,1 @@
+export default function Opportunities(){return <main className="wrap section"><a href="/">← Corbin Ventures</a><h1>Opportunities</h1><p>A future hub for career pathways, mentorship, business collaboration and family development opportunities.</p></main>}
