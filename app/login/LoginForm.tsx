@@ -14,7 +14,7 @@ export default function LoginForm() {
       const supabase = createClient();
       const { error: authError } = await supabase.auth.signInWithOtp({
         email: email.trim(),
-        options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=/portal` },
+        options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}/auth/callback?next=/portal` },
       });
       if (authError) throw authError;
       setSent(true);
