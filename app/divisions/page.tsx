@@ -23,7 +23,8 @@ export default async function DivisionsPage() {
   const accessible=new Set<string>();
   if(roles.some(r=>["principal","executive_leadership","family_administrator","business_manager"].includes(r))) accessible.add("corbin_ventures");
   if(roles.some(r=>["principal","executive_leadership","family_administrator","finance_administrator"].includes(r))) accessible.add("corbin_capital");
-  if(roles.some(r=>["principal","executive_leadership","family_administrator","finance_administrator"].includes(r))) accessible.add("family_office");
+  if(roles.some(r=>["principal","executive_leadership","family_administrator","finance_administrator","governance_administrator"].includes(r))) accessible.add("family_office");
+  if(roles.some(r=>["principal","executive_leadership","family_administrator","governance_administrator"].includes(r))) accessible.add("corbin_foundation");
   if(roles.some(r=>["principal","executive_leadership","family_administrator","governance_administrator"].includes(r))) accessible.add("family_council");
   return <main className="wrap section cv-interior-page">
     <div className="eyebrow">THE CORBIN FAMILY LEGACY / ENTERPRISE ARCHITECTURE</div>
