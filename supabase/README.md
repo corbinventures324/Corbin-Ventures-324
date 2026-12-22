@@ -1,0 +1,59 @@
+# Supabase database inventory
+
+Project: `kwvvvuszpdgawgjatwnw` (us-east-1, PostgreSQL 17)
+Last checked: 2026-12-22
+
+The live migration history currently contains 38 applied migrations. The migration inventory below is the remote ledger order, not a replacement for source migration SQL.
+
+| Version | Migration |
+|---|---|
+| `20261221212019` | `corbin_ventures_foundation` |
+| `20261221212116` | `seed_nextgen_academy_catalog` |
+| `20261221212229` | `restrict_academy_to_active_members` |
+| `20261221230843` | `revoke_public_rls_auto_enable_execution` |
+| `20261221232425` | `phase1_member_content_policies` |
+| `20261222141928` | `phase2_member_directory_privacy` |
+| `20261222142120` | `phase2_finalize_profile_column_permissions` |
+| `20261222142559` | `phase3_admin_workspace_and_publish_controls` |
+| `20261222142913` | `phase3_admin_invoker_rls_hardening` |
+| `20261222142933` | `phase3_consolidate_profile_read_policy` |
+| `20261222143109` | `phase3_secure_member_application_submission` |
+| `20261222143212` | `phase3_lock_application_table_to_authenticated_users` |
+| `20261222144002` | `phase4_learning_executive_finance_foundation` |
+| `20261222144133` | `phase4_seed_nextgen_curriculum` |
+| `20261222144749` | `phase4_seed_nextgen_lesson_content` |
+| `20261222144905` | `phase4_index_executive_finance_foreign_keys` |
+| `20261222150218` | `phase1_family_identity_relationships_and_milestones` |
+| `20261222150701` | `phase2_divisions_business_portfolio_and_capital_registers` |
+| `20261222150932` | `phase2_foundation_program_register` |
+| `20261222150959` | `phase1_require_active_member_relationship_targets` |
+| `20261222151205` | `phase2_tighten_record_verification_and_index_access` |
+| `20261222151340` | `phase2_add_entity_verification_evidence_and_index` |
+| `20261222151504` | `phase3_nextgen_age_pathways_private_profile_and_guardian_consent` |
+| `20261222151753` | `phase3_require_active_guardian_for_consent_revocation` |
+| `20261222151957` | `phase2_require_full_valuation_evidence_for_verification` |
+| `20261222152120` | `phase4_family_office_estate_insurance_succession_registers` |
+| `20261222152131` | `phase4_add_estate_document_verification_audit` |
+| `20261222152403` | `phase5_family_council_documents_meetings_and_consultations` |
+| `20261222152413` | `phase5_family_council_documents_meetings_nonbinding_consultations` |
+| `20261222152602` | `phase4_private_estate_document_vault_and_missing_fk_indexes` |
+| `20261222152709` | `phase5_membership_boundaries_and_council_immutability` |
+| `20261222152946` | `phase3_expand_nextgen_course_age_bounds` |
+| `20261222153034` | `phase3_nextgen_money_choices_young_learners` |
+| `20261222153045` | `phase3_nextgen_ownership_capital_and_career_growth` |
+| `20261222153056` | `phase3_nextgen_family_enterprise_stewardship_curriculum` |
+| `20261222153113` | `phase5_consolidate_council_on_existing_governance_schema` |
+| `20261222153206` | `phase3_enforce_age_and_guardian_access_through_lesson_content` |
+| `20261222153427` | `phase2_seed_unverified_venture_brand_directory` |
+
+## Schema source and deployment safety
+
+- `types/database.types.ts` is generated from the current live public schema and describes the current PostgREST-visible table and enum types.
+- The deployed project's historical migration SQL was applied through the connected Supabase migration service. This repository did not contain a `supabase/migrations` directory at the time of this inventory, so the complete historical SQL source has not been reconstructed here.
+- Do not run `supabase db push`, `db reset`, or a baseline migration against production from this repository until the historical SQL has been recovered or a reviewed baseline has been prepared and reconciled with the remote migration ledger.
+- All client-facing public tables should retain row-level security. The `audit_logs` and `membership_invitations` tables are intentionally sealed and have no client policies.
+- Never commit Supabase service-role keys, database passwords, JWT signing secrets, or private family data.
+
+## Architecture boundaries
+
+Family membership, family relationship labels, legal guardianship, company ownership, voting authority, employment, inheritance and estate administration are separate concepts. Verified financial or ownership records require source evidence and reviewer identity. Unverified business directory entries are not legal proof of ownership.
