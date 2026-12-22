@@ -29,7 +29,7 @@ export default async function NextGen() {
 
   const age=privateDetails?.date_of_birth?ageOnToday(privateDetails.date_of_birth):null;
   const currentPathway=(pathways??[]).find(p=>age!==null && age>=p.min_age && (p.max_age===null || age<=p.max_age));
-  const hasGuardianConsent=(guardianConsents??[]).some(c=>c.consent_scope?.includes("course_enrollment"));
+  const hasGuardianConsent=(guardianConsents??[]).some(c=>c.consent_scope?.includes("course_enrollment"));\n  const lessonAccessPending=age===null || (age<18 && !hasGuardianConsent);
   const schoolNames=new Map((schools??[]).map(s=>[s.id,s.name]));
   const enrollMap=new Map((enrollments??[]).map(e=>[e.course_id,e]));
   const courseIds=(courses??[]).map(c=>c.id);
@@ -74,7 +74,7 @@ export default async function NextGen() {
         const eligible=age!==null && age>=course.min_age && age<=course.max_age;
         return <Link className="cv-learning-card" href={`/nextgen/${course.slug}`} key={course.id}>
           <div className="cv-learning-card-top"><span>{enrollment?"IN YOUR LEARNING":"AVAILABLE COURSE"}</span><span>{course.min_age}–{course.max_age} yrs</span></div>
-          <h3>{course.title}</h3><p>{course.summary}</p><div className="cv-learning-meta"><span>{schoolNames.get(course.school_id)||"Corbin NextGen"}</span><span>{moduleCounts.get(course.id)??0} modules</span><span>{lessonCounts.get(course.id)??0} lessons</span>{course.estimated_hours?<span>{course.estimated_hours} hours</span>:null}</div>
+          <h3>{course.title}</h3><p>{course.summary}</p><div className="cv-learning-meta"><span>{schoolNames.get(course.school_id)||"Corbin NextGen"}</span><span>{moduleCounts.get(course.id)??0} modules</span>{lessonAccessPending?<span>Lesson access pending age / guardian check</span>:<span>{lessonCounts.get(course.id)??0} lessons</span>}{course.estimated_hours?<span>{course.estimated_hours} hours</span>:null}</div>
           {enrollment?<><div className="cv-progress-track"><span style={{width:`${progress}%`}}/></div><small>{progress}% complete · {enrollment.status.replaceAll("_"," ")}</small></>:<b>{eligible?"View eligible course →":"View course details →"}</b>}
         </Link>;
       })}</div>
