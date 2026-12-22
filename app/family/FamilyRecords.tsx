@@ -31,10 +31,10 @@ export default function FamilyRecords({userId,members,relationships,milestones,c
  return <div className="cv-family-records">
   <div className="cv-finance-scope-note"><span className="eyebrow">FAMILY RECORDS & PRIVACY</span><p>Relationship labels are family-directory records only. They do not establish legal kinship, guardianship, inheritance, ownership or voting rights. Milestones are personal records and are visible according to the privacy choice selected.</p></div>
   <div className="cv-family-forms">
-   <section className="cv-workspace-form"><div className="cv-section-label">RELATIONSHIP REQUEST</div><h2>Connect a family profile</h2><p>Choose a member who has opted into the directory. Your request remains pending until reviewed.</p>
+   <section className="cv-workspace-form"><div className="cv-section-label">RELATIONSHIP REQUEST</div><h2>Connect a family profile</h2><p>Choose a member who has opted into the directory. Select your relationship to that person; for example, choose “child” when the selected person is your child. Your request remains pending until reviewed.</p>
     {members.filter(m=>m.id!==userId).length?<form onSubmit={submitRelationship}>
      <label>Family member<select name="related_person_id" required defaultValue=""><option value="" disabled>Select a member</option>{members.filter(m=>m.id!==userId).map(m=><option key={m.id} value={m.id}>{names.get(m.id)}</option>)}</select></label>
-     <label>Relationship<select name="relationship_type">{relationshipTypes.map(v=><option value={v} key={v}>{label(v)}</option>)}</select></label>
+     <label>Your relationship to this member<select name="relationship_type">{relationshipTypes.map(v=><option value={v} key={v}>{label(v)}</option>)}</select></label>
      <label>Optional context<textarea name="notes" rows={2} maxLength={500}/></label>
      <button type="submit" disabled={busy}>Submit relationship request</button>
     </form>:<p className="cv-member-note">No other directory-visible family profiles are currently available.</p>}
