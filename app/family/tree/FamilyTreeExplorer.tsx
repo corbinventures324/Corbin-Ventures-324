@@ -20,8 +20,6 @@ export type TreeRelationship = {
   status: string;
 };
 
-type PositionedMember = TreeMember & { generation: number | null };
-
 const relationshipOffset: Record<string, number> = {
   parent: -1,
   adoptive_parent: -1,
