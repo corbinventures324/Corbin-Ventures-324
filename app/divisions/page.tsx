@@ -21,6 +21,7 @@ export default async function DivisionsPage() {
   const {data:assignments}=await supabase.from("role_assignments").select("role,expires_at").eq("user_id",user.id);
   const roles=(assignments??[]).filter(a=>!a.expires_at||new Date(a.expires_at).getTime()>Date.now()).map(a=>a.role as string);
   const accessible=new Set<string>();
+  accessible.add("family_council");
   if(roles.some(r=>["principal","executive_leadership","family_administrator","business_manager"].includes(r))) accessible.add("corbin_ventures");
   if(roles.some(r=>["principal","executive_leadership","family_administrator","finance_administrator"].includes(r))) accessible.add("corbin_capital");
   if(roles.some(r=>["principal","executive_leadership","family_administrator","finance_administrator","governance_administrator"].includes(r))) accessible.add("family_office");
