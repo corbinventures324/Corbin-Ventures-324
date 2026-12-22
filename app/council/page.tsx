@@ -7,6 +7,7 @@ export default async function CouncilPage(){
  const{data:membership}=await supabase.from("family_memberships").select("status").eq("user_id",user.id).maybeSingle();if(membership?.status!=="active")redirect("/portal");
  const{data:assignments}=await supabase.from("role_assignments").select("role,expires_at").eq("user_id",user.id);
  const roles=(assignments??[]).filter(a=>!a.expires_at||new Date(a.expires_at).getTime()>Date.now()).map(a=>a.role as string);
+ const canManage=roles.some(r=>viewRoles.includes(r));
  const canApprove=roles.some(r=>["principal","governance_administrator"].includes(r));
  const canViewResults=canManage;
  const[{data:documents,error:docError},{data:meetings,error:meetingError},{data:consultations,error:consultationError},{data:responses,error:responseError}]=await Promise.all([
