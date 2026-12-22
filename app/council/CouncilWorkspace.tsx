@@ -2,86 +2,81 @@
 import {useState,type FormEvent} from "react";
 import {useRouter} from "next/navigation";
 import {createClient} from "@/utils/supabase/client";
-export type GovernanceDocument={id:string;document_type:string;title:string;version_label:string|null;document_status:string;summary:string|null;secure_document_reference:string|null;approval_reference:string|null;approved_on:string|null;created_at:string};
-export type CouncilMeeting={id:string;title:string;meeting_kind:string;meeting_status:string;scheduled_at:string|null;location_or_format:string|null;agenda:string|null;minutes_summary:string|null;secure_minutes_reference:string|null};
-export type Consultation={id:string;title:string;question:string;response_options:string[];consultation_status:string;opens_at:string|null;closes_at:string|null};
-export type CouncilResponse={id:string;consultation_id:string;respondent_user_id:string;selected_option:string;optional_comment:string|null;submitted_at:string};
+export type CouncilDocument={id:string;document_type:string;title:string;version_number:number;summary:string;full_text:string|null;document_status:string;effective_on:string|null;review_due_on:string|null;approved_at:string|null};
+export type CouncilMeeting={id:string;title:string;meeting_type:string;meeting_status:string;starts_at:string|null;ends_at:string|null;location_label:string|null;agenda:string|null;minutes_summary:string|null;visibility:string};
+export type Consultation={id:string;title:string;question:string;response_options:string[];consultation_status:string;opens_at:string|null;closes_at:string|null;results_summary:string|null};
+export type Response={id:string;consultation_id:string;respondent_user_id:string;response_value:string;comments:string|null;submitted_at:string};
 const label=(v:string)=>v.replaceAll("_"," ");
-export default function CouncilWorkspace({userId,documents,meetings,consultations,responses,isAdmin,isResponseAdmin}:{userId:string;documents:GovernanceDocument[];meetings:CouncilMeeting[];consultations:Consultation[];responses:CouncilResponse[];isAdmin:boolean;isResponseAdmin:boolean}){
- const router=useRouter();const[busy,setBusy]=useState(false);const[message,setMessage]=useState("");const[error,setError]=useState("");const[choices,setChoices]=useState<Record<string,string>>({});const[comments,setComments]=useState<Record<string,string>>({});
- async function addDocument(event:FormEvent<HTMLFormElement>){
-  event.preventDefault();const f=event.currentTarget,d=new FormData(f);setBusy(true);setError("");setMessage("");const db=createClient();
-  const{error:e}=await db.from("family_governance_documents").insert({document_type:String(d.get("document_type")),title:String(d.get("title")??"").trim(),version_label:String(d.get("version_label")??"").trim()||null,document_status:"draft",summary:String(d.get("summary")??"").trim()||null,secure_document_reference:String(d.get("secure_document_reference")??"").trim()||null,is_binding:false,created_by:userId,updated_by:userId});
-  setBusy(false);if(e){setError("Governance document could not be saved. Check your assigned Council administration role.");return;}setMessage("Draft governance document recorded. It is not adopted or binding.");f.reset();router.refresh();
+export default function CouncilWorkspace({userId,documents,meetings,consultations,responses,canManage,canApprove,canViewResults}:{userId:string;documents:CouncilDocument[];meetings:CouncilMeeting[];consultations:Consultation[];responses:Response[];canManage:boolean;canApprove:boolean;canViewResults:boolean}){
+ const router=useRouter();const[busy,setBusy]=useState(false);const[message,setMessage]=useState("");const[error,setError]=useState("");const[answers,setAnswers]=useState<Record<string,string>>({});const[comments,setComments]=useState<Record<string,string>>({});
+ async function runWrite(work:()=>Promise<{error:{message:string}|null}>,success:string){
+  setBusy(true);setMessage("");setError("");const result=await work();setBusy(false);
+  if(result.error){setError(result.error.message||"The record could not be saved. Check permissions and required fields.");return;}
+  setMessage(success);router.refresh();
  }
- async function addMeeting(event:FormEvent<HTMLFormElement>){
-  event.preventDefault();const f=event.currentTarget,d=new FormData(f);setBusy(true);setError("");setMessage("");const db=createClient();
-  const localDate=String(d.get("scheduled_at")??"");
-  const{error:e}=await db.from("family_council_meetings").insert({title:String(d.get("title")??"").trim(),meeting_kind:String(d.get("meeting_kind")),meeting_status:"planned",scheduled_at:localDate?new Date(localDate).toISOString():null,location_or_format:String(d.get("location_or_format")??"").trim()||null,agenda:String(d.get("agenda")??"").trim()||null,created_by:userId,updated_by:userId});
-  setBusy(false);if(e){setError("Council meeting could not be scheduled. Check the date and administration permissions.");return;}setMessage("Council meeting added to the planning calendar.");f.reset();router.refresh();
+ async function createDocument(event:FormEvent<HTMLFormElement>){
+  event.preventDefault();const f=event.currentTarget,d=new FormData(f);await runWrite(async()=>{const db=createClient();return await db.from("council_documents").insert({document_type:String(d.get("document_type")),title:String(d.get("title")??"").trim(),version_number:Number(d.get("version_number")??1),summary:String(d.get("summary")??"").trim(),full_text:String(d.get("full_text")??"").trim()||null,document_status:"draft",submitted_by:userId});},"Draft governance document created. It has no binding effect.");f.reset();
  }
- async function addConsultation(event:FormEvent<HTMLFormElement>){
-  event.preventDefault();const f=event.currentTarget,d=new FormData(f);const opts=String(d.get("response_options")??"").split("\n").map(v=>v.trim()).filter(Boolean);
-  if(opts.length<2||opts.length>8){setError("Provide between 2 and 8 response options, one per line.");return;}
-  setBusy(true);setError("");setMessage("");const db=createClient();
-  const opens=String(d.get("opens_at")??""),closes=String(d.get("closes_at")??"");
-  const{error:e}=await db.from("family_council_consultations").insert({title:String(d.get("title")??"").trim(),question:String(d.get("question")??"").trim(),response_options:opts,consultation_status:"draft",opens_at:opens?new Date(opens).toISOString():null,closes_at:closes?new Date(closes).toISOString():null,is_binding:false,created_by:userId,updated_by:userId});
-  setBusy(false);if(e){setError("Consultation could not be saved. Check the options and date range.");return;}setMessage("Draft non-binding consultation created.");f.reset();router.refresh();
+ async function createMeeting(event:FormEvent<HTMLFormElement>){
+  event.preventDefault();const f=event.currentTarget,d=new FormData(f);const start=String(d.get("starts_at")??"");const end=String(d.get("ends_at")??"");
+  await runWrite(async()=>{const db=createClient();return await db.from("council_meetings").insert({title:String(d.get("title")??"").trim(),meeting_type:String(d.get("meeting_type")),meeting_status:start?"scheduled":"proposed",starts_at:start?new Date(start).toISOString():null,ends_at:end?new Date(end).toISOString():null,location_label:String(d.get("location_label")??"").trim()||null,agenda:String(d.get("agenda")??"").trim()||null,visibility:String(d.get("visibility")??"council"),created_by:userId,updated_by:userId});},"Council meeting record created.");f.reset();
  }
- async function setConsultationStatus(id:string,status:"open"|"closed"){
-  setBusy(true);setError("");setMessage("");const db=createClient();const{error:e}=await db.from("family_council_consultations").update({consultation_status:status,updated_by:userId}).eq("id",id);
-  setBusy(false);if(e){setError("Consultation status could not be changed.");return;}setMessage(status==="open"?"Non-binding consultation is now open to active members.":"Consultation closed.");router.refresh();
+ async function createConsultation(event:FormEvent<HTMLFormElement>){
+  event.preventDefault();const f=event.currentTarget,d=new FormData(f);const options=String(d.get("response_options")??"").split(",").map(v=>v.trim()).filter(Boolean).slice(0,8);
+  if(options.length<2){setError("A consultation needs at least two response options.");return;}
+  const open=String(d.get("opens_at")??"");const close=String(d.get("closes_at")??"");
+  await runWrite(async()=>{const db=createClient();return await db.from("council_consultations").insert({title:String(d.get("title")??"").trim(),question:String(d.get("question")??"").trim(),response_options:options,consultation_status:"draft",opens_at:open?new Date(open).toISOString():null,closes_at:close?new Date(close).toISOString():null,created_by:userId});},"Draft consultation created. Publish it when ready for non-binding family feedback.");f.reset();
  }
- async function respond(id:string){
-  const option=choices[id];if(!option)return;setBusy(true);setError("");setMessage("");const db=createClient();
-  const{error:e}=await db.from("family_council_responses").insert({consultation_id:id,respondent_user_id:userId,selected_option:option,optional_comment:comments[id]?.trim()||null});
-  setBusy(false);if(e){setError("Your response could not be recorded. You may have already responded or the consultation may have closed.");return;}setMessage("Your non-binding consultation response has been recorded.");router.refresh();
+ async function updateConsultation(id:string,status:"published"|"closed"){
+  await runWrite(async()=>{const db=createClient();const update=status==="published"?{consultation_status:status,published_by:userId,published_at:new Date().toISOString()}:{consultation_status:status,published_by:null,published_at:null};return await db.from("council_consultations").update(update).eq("id",id);},status==="published"?"Consultation published for non-binding family input.":"Consultation closed.");
+ }
+ async function respond(consultation:Consultation){
+  const response=answers[consultation.id];if(!response){setError("Select a response option first.");return;}
+  await runWrite(async()=>{const db=createClient();return await db.from("council_consultation_responses").insert({consultation_id:consultation.id,respondent_user_id:userId,response_value:response,comments:comments[consultation.id]?.trim()||null});},"Your non-binding consultation response was recorded.");
+ }
+ async function approveDocument(id:string){
+  await runWrite(async()=>{const db=createClient();return await db.from("council_documents").update({document_status:"approved",approved_by:userId,approved_at:new Date().toISOString()}).eq("id",id);},"Document status changed to approved. Confirm adoption requirements and legal review before relying on it.");
  }
  const responseFor=(id:string)=>responses.find(r=>r.consultation_id===id&&r.respondent_user_id===userId);
+ const counts=(id:string)=>responses.filter(r=>r.consultation_id===id);
  return <div className="cv-council-workspace">
-  <div className="cv-finance-scope-note"><span className="eyebrow">GOVERNANCE STATUS</span><p>No adopted family Constitution, Council charter, voting eligibility rules or binding decision process has been entered. Consultations in this workspace are informational and non-binding; they do not create family votes, ownership rights or inheritance decisions.</p></div>
-  {error?<p role="alert" className="cv-error-message">{error}</p>:null}{message?<p role="status" className="cv-success-message">{message}</p>:null}
-  {isAdmin?<div className="cv-council-admin-grid">
-   <section className="cv-workspace-form"><div className="cv-section-label">GOVERNANCE LIBRARY</div><h2>Register a governance document</h2><form onSubmit={addDocument}>
+  <div className="cv-finance-scope-note"><span className="eyebrow">GOVERNANCE STANDARD</span><p>Family Council records support deliberation and accountability. A consultation response is not a legal vote, quorum, ownership decision, inheritance determination or amendment to a legal document. Binding authority must be established separately through an adopted constitution and applicable law.</p></div>
+  {canManage?<div className="cv-family-forms">
+   <section className="cv-workspace-form"><div className="cv-section-label">GOVERNANCE LIBRARY</div><h2>Create a draft document</h2><form onSubmit={createDocument}>
     <label>Document title<input name="title" required minLength={2} maxLength={180}/></label>
-    <div className="cv-form-grid"><label>Document type<select name="document_type">{["family_constitution","bylaws","family_policy","council_charter","strategic_plan","meeting_minutes","other"].map(v=><option key={v} value={v}>{label(v)}</option>)}</select></label><label>Version label<input name="version_label" maxLength={40} placeholder="e.g. Draft 1.0"/></label></div>
-    <label>Summary<textarea name="summary" rows={3} maxLength={1200}/></label>
-    <label>Secure document reference<input name="secure_document_reference" maxLength={500} placeholder="Vault reference only"/></label>
+    <div className="cv-form-grid"><label>Document type<select name="document_type">{["constitution","bylaw","policy","charter","resolution","minutes","other"].map(v=><option value={v} key={v}>{label(v)}</option>)}</select></label><label>Version<input name="version_number" type="number" min="1" step="1" defaultValue="1" required/></label></div>
+    <label>Summary<input name="summary" required minLength={2} maxLength={1200}/></label><label>Draft text (optional)<textarea name="full_text" rows={5} maxLength={12000}/></label>
     <button type="submit" disabled={busy}>Create draft document</button>
    </form></section>
-   <section className="cv-workspace-form"><div className="cv-section-label">COUNCIL CALENDAR</div><h2>Plan a meeting</h2><form onSubmit={addMeeting}>
+   <section className="cv-workspace-form"><div className="cv-section-label">COUNCIL CALENDAR</div><h2>Schedule a meeting</h2><form onSubmit={createMeeting}>
     <label>Meeting title<input name="title" required minLength={2} maxLength={180}/></label>
-    <div className="cv-form-grid"><label>Meeting type<select name="meeting_kind">{["regular","special","annual","working_session","other"].map(v=><option key={v} value={v}>{label(v)}</option>)}</select></label><label>Date and time<input name="scheduled_at" type="datetime-local"/></label></div>
-    <label>Location or format<input name="location_or_format" maxLength={180} placeholder="In person / virtual platform"/></label>
-    <label>Proposed agenda<textarea name="agenda" rows={3} maxLength={2000}/></label>
-    <button type="submit" disabled={busy}>Add meeting</button>
+    <div className="cv-form-grid"><label>Meeting type<select name="meeting_type">{["regular","special","annual","working_session","other"].map(v=><option value={v} key={v}>{label(v)}</option>)}</select></label><label>Visibility<select name="visibility"><option value="council">Council only</option><option value="family">Active family members</option><option value="leadership">Leadership only</option></select></label></div>
+    <div className="cv-form-grid"><label>Starts<input type="datetime-local" name="starts_at"/></label><label>Ends<input type="datetime-local" name="ends_at"/></label></div>
+    <label>Location / virtual meeting details<input name="location_label" maxLength={180}/></label><label>Agenda<textarea name="agenda" rows={3} maxLength={3000}/></label>
+    <button type="submit" disabled={busy}>Save meeting</button>
+   </form></section>
+   <section className="cv-workspace-form"><div className="cv-section-label">FAMILY CONSULTATION</div><h2>Create a non-binding consultation</h2><form onSubmit={createConsultation}>
+    <label>Consultation title<input name="title" required minLength={2} maxLength={180}/></label><label>Question<textarea name="question" required rows={3} minLength={2} maxLength={1200}/></label>
+    <label>Response options (comma separated)<input name="response_options" defaultValue="Support, Do not support, Abstain" required maxLength={500}/></label>
+    <div className="cv-form-grid"><label>Opens<input type="datetime-local" name="opens_at"/></label><label>Closes<input type="datetime-local" name="closes_at"/></label></div>
+    <button type="submit" disabled={busy}>Create consultation draft</button>
    </form></section>
   </div>:null}
-  <section className="cv-venture-list"><div className="cv-register-list-head"><div><div className="cv-section-label">GOVERNANCE LIBRARY</div><h2>Constitution, policies & Council records</h2></div><p>{documents.length} records</p></div>
-   {documents.length?<div className="cv-venture-grid">{documents.map(doc=><article className="cv-register-card" key={doc.id}><div className="cv-register-card-top"><span>{label(doc.document_type)}</span><small>{label(doc.document_status)}</small></div><h3>{doc.title}</h3><p>{doc.version_label||"Version not set"}</p>{doc.summary?<p>{doc.summary}</p>:null}{doc.secure_document_reference?<small>Vault reference: {doc.secure_document_reference}</small>:null}{doc.approval_reference?<small>Approval reference: {doc.approval_reference}</small>:null}{doc.approved_on?<small>Approved on {doc.approved_on}</small>:null}<small>Binding authority: No</small></article>)}</div>:<p className="cv-member-note">No approved or draft governing documents have been entered. The platform will not invent a Constitution or family policy.</p>}
+  {message?<p role="status" className="cv-success-message">{message}</p>:null}{error?<p role="alert" className="cv-error-message">{error}</p>:null}
+  <section className="cv-venture-list"><div className="cv-register-list-head"><div><div className="cv-section-label">GOVERNANCE DOCUMENTS</div><h2>Constitution, policies & resolutions</h2></div><p>{documents.length} records</p></div>
+   {documents.length?<div className="cv-venture-grid">{documents.map(d=><article className="cv-register-card" key={d.id}><div className="cv-register-card-top"><span>{label(d.document_type)} · v{d.version_number}</span><small>{label(d.document_status)}</small></div><h3>{d.title}</h3><p>{d.summary}</p>{d.full_text?<details><summary>Read document text</summary><pre className="cv-council-document-text">{d.full_text}</pre></details>:null}{d.effective_on?<small>Effective {d.effective_on}</small>:null}{d.review_due_on?<small>Review due {d.review_due_on}</small>:null}{d.approved_at?<small>Approval recorded {new Date(d.approved_at).toLocaleDateString()}</small>:null}{canApprove&&d.document_status!=="approved"?<button type="button" disabled={busy} onClick={()=>approveDocument(d.id)}>Mark approved record</button>:null}</article>)}</div>:<p className="cv-member-note">No governance documents have been recorded.</p>}
   </section>
-  <section className="cv-venture-list"><div className="cv-register-list-head"><div><div className="cv-section-label">COUNCIL CALENDAR</div><h2>Meetings & working sessions</h2></div><p>{meetings.length} meetings</p></div>
-   {meetings.length?<div className="cv-venture-grid">{meetings.map(m=><article className="cv-register-card" key={m.id}><div className="cv-register-card-top"><span>{label(m.meeting_kind)}</span><small>{label(m.meeting_status)}</small></div><h3>{m.title}</h3><p>{m.scheduled_at?new Date(m.scheduled_at).toLocaleString():"Date to be determined"}</p>{m.location_or_format?<p>{m.location_or_format}</p>:null}{m.agenda?<p>{m.agenda}</p>:null}{m.minutes_summary?<p>{m.minutes_summary}</p>:null}{m.secure_minutes_reference?<small>Minutes reference: {m.secure_minutes_reference}</small>:null}</article>)}</div>:<p className="cv-member-note">No Council meetings have been scheduled.</p>}
+  <section className="cv-venture-list"><div className="cv-register-list-head"><div><div className="cv-section-label">COUNCIL MEETINGS</div><h2>Meeting calendar & records</h2></div><p>{meetings.length} meetings</p></div>
+   {meetings.length?<div className="cv-venture-grid">{meetings.map(m=><article className="cv-register-card" key={m.id}><div className="cv-register-card-top"><span>{label(m.meeting_type)}</span><small>{label(m.meeting_status)}</small></div><h3>{m.title}</h3>{m.starts_at?<p>{new Date(m.starts_at).toLocaleString()}</p>:<p>Date not scheduled</p>}{m.ends_at?<small>Ends {new Date(m.ends_at).toLocaleString()}</small>:null}{m.location_label?<p>{m.location_label}</p>:null}{m.agenda?<details><summary>View agenda</summary><pre className="cv-council-document-text">{m.agenda}</pre></details>:null}{m.minutes_summary?<details><summary>View minutes summary</summary><pre className="cv-council-document-text">{m.minutes_summary}</pre></details>:null}</article>)}</div>:<p className="cv-member-note">No meetings have been scheduled.</p>}
   </section>
-  {isAdmin?<section className="cv-workspace-form cv-council-consultation-form"><div className="cv-section-label">MEMBER CONSULTATION</div><h2>Create a non-binding consultation</h2><p>Use this to collect family feedback before formal decisions. Every response is non-binding, and each active member may respond once.</p><form onSubmit={addConsultation}>
-   <label>Consultation title<input name="title" required minLength={2} maxLength={180}/></label>
-   <label>Question<textarea name="question" required minLength={5} maxLength={1000} rows={3}/></label>
-   <label>Options (one per line)<textarea name="response_options" required rows={4} placeholder={"Option A\nOption B\nOption C"}/></label>
-   <div className="cv-form-grid"><label>Open at (optional)<input name="opens_at" type="datetime-local"/></label><label>Close at (optional)<input name="closes_at" type="datetime-local"/></label></div>
-   <button type="submit" disabled={busy}>Create draft consultation</button>
-  </form></section>:null}
-  <section className="cv-venture-list"><div className="cv-register-list-head"><div><div className="cv-section-label">FAMILY VOICE</div><h2>Non-binding consultations</h2></div><p>{consultations.length} consultations</p></div>
-   {consultations.length?<div className="cv-venture-grid">{consultations.map(c=>{
-    const current=responseFor(c.id);const rows=responses.filter(r=>r.consultation_id===c.id);const counts=new Map<string,number>();for(const r of rows)counts.set(r.selected_option,(counts.get(r.selected_option)||0)+1);
-    const isOpen=c.consultation_status==="open"&&(!c.opens_at||new Date(c.opens_at).getTime()<=Date.now())&&(!c.closes_at||new Date(c.closes_at).getTime()>Date.now());
-    return <article className="cv-register-card" key={c.id}><div className="cv-register-card-top"><span>NON-BINDING</span><small>{label(c.consultation_status)}</small></div><h3>{c.title}</h3><p>{c.question}</p>
-     {isAdmin&&c.consultation_status==="draft"?<div className="cv-council-admin-actions"><button type="button" disabled={busy} onClick={()=>setConsultationStatus(c.id,"open")}>Open consultation</button></div>:null}
-     {isAdmin&&c.consultation_status==="open"?<div className="cv-council-admin-actions"><button type="button" className="cv-secondary-button" disabled={busy} onClick={()=>setConsultationStatus(c.id,"closed")}>Close consultation</button></div>:null}
-     {current?<div className="cv-consultation-submitted"><strong>Your response was recorded</strong><p>{current.selected_option}</p></div>:isOpen?<div className="cv-consultation-response"><fieldset><legend>Choose your response</legend>{c.response_options.map(option=><label key={option}><input type="radio" name={"consultation-"+c.id} checked={choices[c.id]===option} onChange={()=>setChoices(v=>({...v,[c.id]:option}))}/><span>{option}</span></label>)}</fieldset><label>Optional comment<textarea rows={2} maxLength={1000} value={comments[c.id]||""} onChange={e=>setComments(v=>({...v,[c.id]:e.target.value}))}/></label><button type="button" disabled={busy||!choices[c.id]} onClick={()=>respond(c.id)}>Submit non-binding response</button></div>:<p className="cv-member-note">{c.consultation_status==="draft"?"Not yet open for responses.":"This consultation is not accepting responses."}</p>}
-     {isResponseAdmin?<div className="cv-consultation-results"><strong>{rows.length} responses</strong>{c.response_options.map(option=><div className="cv-consultation-result" key={option}><span>{option}</span><b>{counts.get(option)||0}</b></div>)}<small>Informational feedback only—not a binding vote.</small></div>:null}
-    </article>;
-   })}</div>:<p className="cv-member-note">No family consultations are currently available.</p>}
+  <section className="cv-venture-list"><div className="cv-register-list-head"><div><div className="cv-section-label">FAMILY CONSULTATIONS</div><h2>Gather input. Record transparently.</h2></div><p>{consultations.length} consultations</p></div>
+   {consultations.length?<div className="cv-venture-grid">{consultations.map(c=>{const answer=responseFor(c.id);const rows=counts(c.id);const open=c.consultation_status==="published"&&(!c.opens_at||new Date(c.opens_at).getTime()<=Date.now())&&(!c.closes_at||new Date(c.closes_at).getTime()>=Date.now());return <article className="cv-register-card" key={c.id}><div className="cv-register-card-top"><span>NON-BINDING INPUT</span><small>{label(c.consultation_status)}</small></div><h3>{c.title}</h3><p>{c.question}</p>{c.closes_at?<small>Closes {new Date(c.closes_at).toLocaleString()}</small>:null}
+    {open&&!answer?<div className="cv-consultation-response"><label>Your response<select value={answers[c.id]||""} onChange={e=>setAnswers(v=>({...v,[c.id]:e.target.value}))}><option value="">Select response</option>{c.response_options.map(o=><option value={o} key={o}>{o}</option>)}</select></label><label>Comment (optional)<textarea rows={2} maxLength={1200} value={comments[c.id]||""} onChange={e=>setComments(v=>({...v,[c.id]:e.target.value}))}/></label><button type="button" disabled={busy||!answers[c.id]} onClick={()=>respond(c)}>Submit non-binding response</button></div>:answer?<p>Your response recorded: <strong>{answer.response_value}</strong></p>:null}
+    {canViewResults?<div className="cv-consultation-results"><strong>{rows.length} responses</strong>{c.response_options.map(opt=><div key={opt}><span>{opt}</span><b>{rows.filter(r=>r.response_value===opt).length}</b></div>)}</div>:null}
+    {canManage&&c.consultation_status==="draft"?<button type="button" disabled={busy} onClick={()=>updateConsultation(c.id,"published")}>Publish for family consultation</button>:null}
+    {canManage&&c.consultation_status==="published"?<button className="cv-secondary-button" type="button" disabled={busy} onClick={()=>updateConsultation(c.id,"closed")}>Close consultation</button>:null}
+   </article>})}</div>:<p className="cv-member-note">No family consultations have been created.</p>}
   </section>
-  <p className="cv-member-note">Approved legal instruments and the process for adopting them must be supplied by the family and appropriately reviewed. This software does not establish a quorum, delegate authority, determine vote eligibility or execute binding resolutions.</p>
+  <p className="cv-member-note">A recorded consultation is one input into a broader decision process. Do not treat response counts as votes, quorum, binding approvals, or proof of legal authority.</p>
  </div>;
 }
