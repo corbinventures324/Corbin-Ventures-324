@@ -3,8 +3,8 @@ import "./globals.css";
 import VaultFrame from "@/components/VaultFrame";
 
 export const metadata: Metadata = {
-  title: "Corbin Ventures | A Legacy in Motion",
-  description: "A family enterprise shaped by knowledge, ambition and opportunity across generations."
+  title: "The Corbin Family Legacy | One Family. One Vision.",
+  description: "The digital headquarters for Corbin family enterprise, capital, education, governance and generational opportunity."
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
