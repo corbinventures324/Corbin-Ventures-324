@@ -3,7 +3,7 @@
 Project: `kwvvvuszpdgawgjatwnw` (us-east-1, PostgreSQL 17)
 Last checked: 2026-12-22
 
-The live migration history currently contains 46 applied migrations. The migration inventory below is the remote ledger order, not a replacement for source migration SQL.
+The live migration history currently contains 48 applied migrations. The migration inventory below is the remote ledger order, not a replacement for source migration SQL.
 
 | Version | Migration |
 |---|---|
@@ -53,6 +53,8 @@ The live migration history currently contains 46 applied migrations. The migrati
 | `20261222154128` | `phase5_require_active_membership_for_principal_admin_read_helper` |
 | `20261222154211` | `phase5_allow_principal_reactivation_of_nonprincipal_role_assignments` |
 | `20261222154331` | `phase5_move_principal_rls_helper_to_private_schema` |
+| `20261222154809` | `phase1_grant_profile_generation_and_branch_columns` |
+| `20261222154827` | `phase3_align_guardian_consent_with_requester_relationship_direction` |
 
 ## Schema source and deployment safety
 
