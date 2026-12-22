@@ -821,6 +821,81 @@ export type Database = {
           },
         ]
       }
+      family_archive_items: {
+        Row: {
+          created_at: string
+          created_by: string
+          description: string | null
+          event_date: string | null
+          file_size_bytes: number | null
+          id: string
+          mime_type: string | null
+          original_file_name: string | null
+          record_type: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          source_label: string | null
+          source_reference: string | null
+          status: string
+          storage_path: string | null
+          subject_user_id: string | null
+          title: string
+          updated_at: string
+          visibility: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by: string
+          description?: string | null
+          event_date?: string | null
+          file_size_bytes?: number | null
+          id?: string
+          mime_type?: string | null
+          original_file_name?: string | null
+          record_type?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          source_label?: string | null
+          source_reference?: string | null
+          status?: string
+          storage_path?: string | null
+          subject_user_id?: string | null
+          title: string
+          updated_at?: string
+          visibility?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string
+          description?: string | null
+          event_date?: string | null
+          file_size_bytes?: number | null
+          id?: string
+          mime_type?: string | null
+          original_file_name?: string | null
+          record_type?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          source_label?: string | null
+          source_reference?: string | null
+          status?: string
+          storage_path?: string | null
+          subject_user_id?: string | null
+          title?: string
+          updated_at?: string
+          visibility?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "family_archive_items_subject_user_id_fkey"
+            columns: ["subject_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       family_divisions: {
         Row: {
           created_at: string
