@@ -39,10 +39,11 @@ export default function AdminWorkspace(props:Props) {
 
   async function submit(event:FormEvent<HTMLFormElement>,name:string,build:(form:FormData)=>Record<string,unknown>,success:string) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const args = build(form);
     const ok = await run(name,args,success);
-    if (ok) event.currentTarget.reset();
+    if (ok) formElement.reset();
   }
 
   const input = (form:FormData,key:string) => String(form.get(key) ?? "").trim();
