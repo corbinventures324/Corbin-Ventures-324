@@ -3,6 +3,12 @@ import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import CourseEnrollmentButton from "./CourseEnrollmentButton";
 
+function ageOnToday(value:string) {
+  const birth=new Date(value+"T00:00:00.000Z");const now=new Date();let age=now.getUTCFullYear()-birth.getUTCFullYear();
+  if(now.getUTCMonth()<birth.getUTCMonth() || (now.getUTCMonth()===birth.getUTCMonth() && now.getUTCDate()<birth.getUTCDate())) age--;
+  return age;
+}
+
 export default async function CoursePage({params}:{params:Promise<{courseSlug:string}>}) {
   const {courseSlug}=await params;const supabase=await createClient();
   const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
@@ -10,7 +16,15 @@ export default async function CoursePage({params}:{params:Promise<{courseSlug:st
   if(membership?.status!=="active")redirect("/portal");
   const {data:course}=await supabase.from("courses").select("id,school_id,slug,title,summary,description,min_age,max_age,estimated_hours,learning_objectives").eq("slug",courseSlug).eq("status","published").maybeSingle();
   if(!course)notFound();
-  const {data:school}=await supabase.from("academy_schools").select("name").eq("id",course.school_id).maybeSingle();
+  const [{data:school},{data:privateDetails},{data:guardianConsents}]=await Promise.all([
+    supabase.from("academy_schools").select("name").eq("id",course.school_id).maybeSingle(),
+    supabase.from("private_profile_details").select("date_of_birth").eq("user_id",user.id).maybeSingle(),
+    supabase.from("nextgen_guardian_consents").select("consent_scope").eq("learner_user_id",user.id).is("revoked_at",null),
+  ]);
+  const age=privateDetails?.date_of_birth?ageOnToday(privateDetails.date_of_birth):null;
+  const ageEligible=age!==null && age>=course.min_age && age<=course.max_age;
+  const hasGuardianConsent=(guardianConsents??[]).some(consent=>consent.consent_scope?.includes("course_enrollment"));
+  const canEnroll=ageEligible && (age!>=18 || hasGuardianConsent);
   const [{data:modules},{data:enrollment}]=await Promise.all([
     supabase.from("course_modules").select("id,title,summary,sort_order").eq("course_id",course.id).order("sort_order"),
     supabase.from("course_enrollments").select("id,status,progress_percent").eq("user_id",user.id).eq("course_id",course.id).maybeSingle(),
@@ -26,7 +40,8 @@ export default async function CoursePage({params}:{params:Promise<{courseSlug:st
     <section className="cv-course-overview"><div><span className="eyebrow">LEARNING SCHOOL</span><strong>{school?.name ?? "Corbin Academy"}</strong></div><div><span className="eyebrow">GUIDANCE</span><strong>Ages {course.min_age}–{course.max_age}</strong></div><div><span className="eyebrow">ESTIMATED TIME</span><strong>{course.estimated_hours?`${course.estimated_hours} hours`:"Self-paced"}</strong></div></section>
     {course.description?<p className="cv-course-description">{course.description}</p>:null}
     {course.learning_objectives?.length?<section className="cv-course-objectives"><span className="eyebrow">WHAT YOU WILL EXPLORE</span><ul>{course.learning_objectives.map((o:string)=><li key={o}>{o}</li>)}</ul></section>:null}
-    <section className="cv-course-progress"><div><span className="eyebrow">YOUR PROGRESS</span><strong>{enrollment?`${percent}% complete`:"Not started"}</strong><p>{enrollment?`${done} of ${total} lessons completed`:"Enroll to save progress and complete lessons."}</p></div><div className="cv-progress-track"><span style={{width:`${enrollment?percent:0}%`}}/></div>{!enrollment?<CourseEnrollmentButton userId={user.id} courseId={course.id}/>:null}</section>
+    <section className="cv-course-progress"><div><span className="eyebrow">YOUR PROGRESS</span><strong>{enrollment ? String(percent)+"% complete" : "Not started"}</strong><p>{enrollment ? String(done)+" of "+String(total)+" lessons completed" : "Enrollment is needed to save progress and complete lessons."}</p></div><div className="cv-progress-track"><span style={{width:(enrollment?percent:0)+"%"}}/></div>{!enrollment && canEnroll?<CourseEnrollmentButton userId={user.id} courseId={course.id}/>:null}</section>
+    {!privateDetails?.date_of_birth?<div className="cv-age-access-notice"><strong>Private age details required.</strong><p>Set your date of birth in Profile settings to confirm this course age range. It is not displayed in the family directory.</p><Link href="/profile">Update private profile →</Link></div>:!ageEligible?<div className="cv-age-access-notice"><strong>This course is outside your age pathway.</strong><p>This course is designed for ages {course.min_age}–{course.max_age}. Browse the NextGen pathways for age-appropriate learning.</p><Link href="/nextgen">Review age pathways →</Link></div>:age!==null && age<18 && !hasGuardianConsent?<div className="cv-age-access-notice"><strong>Parent or guardian consent is required.</strong><p>A reviewed parent, adoptive-parent or guardian relationship and active consent are required before a learner under 18 can enroll.</p><Link href="/nextgen/guardian">Parent / guardian consent controls →</Link></div>:null}
     <section className="cv-course-curriculum"><div className="cv-section-label">COURSE CURRICULUM</div><h2>Learn step by step.</h2>
       {(modules??[]).map((module,index)=>{const list=(lessons??[]).filter(l=>l.module_id===module.id);return <article className="cv-course-module" key={module.id}>
         <div className="cv-course-module-head"><div><span className="eyebrow">MODULE {String(index+1).padStart(2,"0")}</span><h3>{module.title}</h3>{module.summary?<p>{module.summary}</p>:null}</div><small>{list.length} lessons</small></div>
