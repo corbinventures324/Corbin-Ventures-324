@@ -22,8 +22,10 @@ export default function RoleManager({members,assignments}:{members:RoleMember[];
   if(!memberId||!role){setError("Select an active family member and a role.");return;}
   setBusy(true);setMessage("");setError("");
   const db=createClient();
-  const expires=expiresOn?new Date(expiresOn+"T23:59:59.999Z").toISOString():null;
-  const{error:e}=await db.rpc("admin_grant_role",{p_user_id:memberId,p_role:role as "executive_leadership"|"family_administrator"|"finance_administrator"|"governance_administrator"|"business_manager"|"advisor"|"nextgen_coordinator"|"youth_member",p_expires_at:expires});
+  const expires=expiresOn?new Date(expiresOn+"T23:59:59.999Z").toISOString():undefined;
+  const roleValue=role as "executive_leadership"|"family_administrator"|"finance_administrator"|"governance_administrator"|"business_manager"|"advisor"|"nextgen_coordinator"|"youth_member";
+  const params=expires?{p_user_id:memberId,p_role:roleValue,p_expires_at:expires}:{p_user_id:memberId,p_role:roleValue};
+  const{error:e}=await db.rpc("admin_grant_role",params);
   setBusy(false);if(e){setError(e.message||"The role could not be assigned. Confirm the target member is active.");return;}
   setMessage("Role assigned. Access remains subject to active family membership and row-level security.");setExpiresOn("");router.refresh();
  }
