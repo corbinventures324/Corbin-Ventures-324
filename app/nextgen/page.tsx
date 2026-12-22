@@ -29,7 +29,8 @@ export default async function NextGen() {
 
   const age=privateDetails?.date_of_birth?ageOnToday(privateDetails.date_of_birth):null;
   const currentPathway=(pathways??[]).find(p=>age!==null && age>=p.min_age && (p.max_age===null || age<=p.max_age));
-  const hasGuardianConsent=(guardianConsents??[]).some(c=>c.consent_scope?.includes("course_enrollment"));\n  const lessonAccessPending=age===null || (age<18 && !hasGuardianConsent);
+  const hasGuardianConsent=(guardianConsents??[]).some(c=>c.consent_scope?.includes("course_enrollment"));
+  const lessonAccessPending=age===null || (age<18 && !hasGuardianConsent);
   const schoolNames=new Map((schools??[]).map(s=>[s.id,s.name]));
   const enrollMap=new Map((enrollments??[]).map(e=>[e.course_id,e]));
   const courseIds=(courses??[]).map(c=>c.id);
