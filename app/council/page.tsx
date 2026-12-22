@@ -7,11 +7,10 @@ export default async function CouncilPage(){
  const{data:membership}=await supabase.from("family_memberships").select("status").eq("user_id",user.id).maybeSingle();if(membership?.status!=="active")redirect("/portal");
  const{data:assignments}=await supabase.from("role_assignments").select("role,expires_at").eq("user_id",user.id);
  const roles=(assignments??[]).filter(a=>!a.expires_at||new Date(a.expires_at).getTime()>Date.now()).map(a=>a.role as string);
- const canManage=roles.some(r=>viewRoles.includes(r));if(!canManage)redirect("/divisions");
  const canApprove=roles.some(r=>["principal","governance_administrator"].includes(r));
  const canViewResults=canManage;
  const[{data:documents,error:docError},{data:meetings,error:meetingError},{data:consultations,error:consultationError},{data:responses,error:responseError}]=await Promise.all([
-  supabase.from("council_documents").select("id,document_type,title,version_number,summary,full_text,document_status,effective_on,review_due_on,approved_at").order("document_type").order("version_number",{ascending:false}),
+  supabase.from("council_documents").select("id,document_type,title,version_number,summary,full_text,document_status,effective_on,review_due_on,approved_at,approval_reference").order("document_type").order("version_number",{ascending:false}),
   supabase.from("council_meetings").select("id,title,meeting_type,meeting_status,starts_at,ends_at,location_label,agenda,minutes_summary,visibility").order("starts_at",{ascending:false}),
   supabase.from("council_consultations").select("id,title,question,response_options,consultation_status,opens_at,closes_at,results_summary").order("created_at",{ascending:false}),
   supabase.from("council_consultation_responses").select("id,consultation_id,respondent_user_id,response_value,comments,submitted_at")
