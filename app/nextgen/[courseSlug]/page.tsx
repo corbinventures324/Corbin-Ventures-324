@@ -8,8 +8,9 @@ export default async function CoursePage({params}:{params:Promise<{courseSlug:st
   const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
   const {data:membership}=await supabase.from("family_memberships").select("status").eq("user_id",user.id).maybeSingle();
   if(membership?.status!=="active")redirect("/portal");
-  const {data:course}=await supabase.from("courses").select("id,slug,title,summary,description,min_age,max_age,estimated_hours,learning_objectives").eq("slug",courseSlug).eq("status","published").maybeSingle();
+  const {data:course}=await supabase.from("courses").select("id,school_id,slug,title,summary,description,min_age,max_age,estimated_hours,learning_objectives").eq("slug",courseSlug).eq("status","published").maybeSingle();
   if(!course)notFound();
+  const {data:school}=await supabase.from("academy_schools").select("name").eq("id",course.school_id).maybeSingle();
   const [{data:modules},{data:enrollment}]=await Promise.all([
     supabase.from("course_modules").select("id,title,summary,sort_order").eq("course_id",course.id).order("sort_order"),
     supabase.from("course_enrollments").select("id,status,progress_percent").eq("user_id",user.id).eq("course_id",course.id).maybeSingle(),
@@ -22,7 +23,7 @@ export default async function CoursePage({params}:{params:Promise<{courseSlug:st
   const total=lessons?.length??0,done=completed.size,percent=total?Math.round(done/total*100):Number(enrollment?.progress_percent??0);
   return <main className="wrap section cv-interior-page">
     <div className="eyebrow"><Link href="/nextgen">CORBIN NEXTGEN</Link> / COURSE</div><h1>{course.title}</h1><p className="page-lead">{course.summary}</p>
-    <section className="cv-course-overview"><div><span className="eyebrow">LEARNING SCHOOL</span><strong>Corbin Academy</strong></div><div><span className="eyebrow">GUIDANCE</span><strong>Ages {course.min_age}–{course.max_age}</strong></div><div><span className="eyebrow">ESTIMATED TIME</span><strong>{course.estimated_hours?`${course.estimated_hours} hours`:"Self-paced"}</strong></div></section>
+    <section className="cv-course-overview"><div><span className="eyebrow">LEARNING SCHOOL</span><strong>{school?.name ?? "Corbin Academy"}</strong></div><div><span className="eyebrow">GUIDANCE</span><strong>Ages {course.min_age}–{course.max_age}</strong></div><div><span className="eyebrow">ESTIMATED TIME</span><strong>{course.estimated_hours?`${course.estimated_hours} hours`:"Self-paced"}</strong></div></section>
     {course.description?<p className="cv-course-description">{course.description}</p>:null}
     {course.learning_objectives?.length?<section className="cv-course-objectives"><span className="eyebrow">WHAT YOU WILL EXPLORE</span><ul>{course.learning_objectives.map((o:string)=><li key={o}>{o}</li>)}</ul></section>:null}
     <section className="cv-course-progress"><div><span className="eyebrow">YOUR PROGRESS</span><strong>{enrollment?`${percent}% complete`:"Not started"}</strong><p>{enrollment?`${done} of ${total} lessons completed`:"Enroll to save progress and complete lessons."}</p></div><div className="cv-progress-track"><span style={{width:`${enrollment?percent:0}%`}}/></div>{!enrollment?<CourseEnrollmentButton userId={user.id} courseId={course.id}/>:null}</section>
