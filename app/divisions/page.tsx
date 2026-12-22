@@ -30,7 +30,7 @@ export default async function DivisionsPage() {
     <h1>Six divisions.<br/><em>One coordinated legacy.</em></h1>
     <p className="page-lead">Each division has a defined purpose, its own information boundaries and the responsibilities required to support a multigenerational family enterprise. Family membership alone does not grant ownership, voting or administrative authority.</p>
     {error?<div className="access-panel"><h2>Division directory unavailable</h2><p>Division information could not be loaded.</p></div>:<div className="cv-member-grid cv-division-grid">
-      {(divisions??[]).map((division,index)=>{const route=routes[division.division_key];const allowed=accessible.has(division.division_key)||["corbin_nextgen","corbin_foundation"].includes(division.division_key);return <article className="cv-division-card" key={division.division_key}>
+      {(divisions??[]).map((division,index)=>{const route=routes[division.division_key];const allowed=accessible.has(division.division_key)||division.division_key==="corbin_nextgen";return <article className="cv-division-card" key={division.division_key}>
         <span className="eyebrow">{String(index+1).padStart(2,"0")} / DIVISION</span><h2>{division.name}</h2><p>{division.summary}</p>
         <div className="cv-division-focus">{(division.focus_areas??[]).map((item:string)=><span key={item}>{item}</span>)}</div>
         {allowed?<Link href={route.href} className="cv-member-link">{route.label} →</Link>:<span className="cv-division-restricted">Restricted to assigned leadership roles</span>}
