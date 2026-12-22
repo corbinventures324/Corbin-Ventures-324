@@ -1921,6 +1921,14 @@ export type Database = {
         Args: { p_member_user_id: string }
         Returns: undefined
       }
+      admin_grant_role: {
+        Args: {
+          p_expires_at?: string
+          p_role: Database["public"]["Enums"]["portal_role"]
+          p_user_id: string
+        }
+        Returns: string
+      }
       admin_list_membership_activation_queue: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -1956,6 +1964,10 @@ export type Database = {
           p_decision: string
           p_review_note?: string
         }
+        Returns: undefined
+      }
+      admin_revoke_role: {
+        Args: { p_assignment_id: string }
         Returns: undefined
       }
       admin_save_announcement: {
@@ -2034,6 +2046,10 @@ export type Database = {
       }
       current_user_has_any_role: {
         Args: { p_roles: Database["public"]["Enums"]["portal_role"][] }
+        Returns: boolean
+      }
+      current_user_is_principal: {
+        Args: Record<PropertyKey, never>
         Returns: boolean
       }
     }
