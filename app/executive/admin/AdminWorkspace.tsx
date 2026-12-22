@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
+import type { Database } from "@/types/database.types";
 
 type App = { application_id:string; applicant_user_id:string; applicant_name:string; requested_category:string; relationship_description:string; sponsor_name:string|null; application_status:string; applicant_note:string|null; review_note:string|null; submitted_at:string };
 type ApprovedMember = { member_user_id:string; member_name:string; member_category:string; relationship_description:string|null; approved_at:string|null };
@@ -27,7 +28,8 @@ export default function AdminWorkspace(props:Props) {
   const [error,setError] = useState("");
   const supabase = createClient();
 
-  async function run(name:string,args:Record<string,unknown>,success:string) {
+  type AdminRpcName = Extract<keyof Database["public"]["Functions"], `admin_${string}`>;
+  async function run<Name extends AdminRpcName>(name:Name,args:Database["public"]["Functions"][Name]["Args"],success:string) {
     setBusy(name); setMessage(""); setError("");
     const {error:rpcError} = await supabase.rpc(name,args);
     setBusy("");
@@ -37,7 +39,7 @@ export default function AdminWorkspace(props:Props) {
     return true;
   }
 
-  async function submit(event:FormEvent<HTMLFormElement>,name:string,build:(form:FormData)=>Record<string,unknown>,success:string) {
+  async function submit<Name extends AdminRpcName>(event:FormEvent<HTMLFormElement>,name:Name,build:(form:FormData)=>Database["public"]["Functions"][Name]["Args"],success:string) {
     event.preventDefault();
     const formElement = event.currentTarget;
     const form = new FormData(formElement);
