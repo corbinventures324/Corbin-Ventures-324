@@ -15,11 +15,18 @@ export default async function ProfilePage() {
 
   if (membership?.status !== "active") redirect("/portal");
 
-  const [{ data: profile }, { data: privateDetails }] = await Promise.all([supabase
-    .from("profiles")
-    .select("display_name,preferred_name,city,region,country,bio,interests,skills,directory_visibility,generation_label,family_branch")
-    .eq("id", user.id)
-    .maybeSingle();
+  const [{ data: profile }, { data: privateDetails }] = await Promise.all([
+    supabase
+      .from("profiles")
+      .select("display_name,preferred_name,city,region,country,bio,interests,skills,directory_visibility,generation_label,family_branch")
+      .eq("id", user.id)
+      .maybeSingle(),
+    supabase
+      .from("private_profile_details")
+      .select("date_of_birth")
+      .eq("user_id", user.id)
+      .maybeSingle(),
+  ]);
 
   return (
     <main className="wrap section cv-access-page">
@@ -37,7 +44,10 @@ export default async function ProfilePage() {
           bio: profile?.bio ?? "",
           interests: profile?.interests ?? [],
           skills: profile?.skills ?? [],
-          directoryVisibility: profile?.directory_visibility ?? false,\n          generationLabel: profile?.generation_label ?? "",\n          familyBranch: profile?.family_branch ?? "",\n          dateOfBirth: privateDetails?.date_of_birth ?? "",
+          directoryVisibility: profile?.directory_visibility ?? false,
+          generationLabel: profile?.generation_label ?? "",
+          familyBranch: profile?.family_branch ?? "",
+          dateOfBirth: privateDetails?.date_of_birth ?? "",
         }}
       />
     </main>
