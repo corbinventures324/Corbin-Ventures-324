@@ -9,11 +9,12 @@ export default async function CapitalPage(){
  const roles=(assignments??[]).filter(a=>!a.expires_at||new Date(a.expires_at).getTime()>Date.now()).map(a=>a.role as string);
  if(!roles.some(r=>viewRoles.includes(r)))redirect("/divisions");
  const canManage=roles.some(r=>["principal","finance_administrator"].includes(r));
+ const canVerify=roles.some(r=>["principal","finance_administrator"].includes(r));
  const[{data:assets,error},{data:entities}]=await Promise.all([
-  supabase.from("capital_assets").select("id,asset_name,asset_type,division_key,legal_owner_label,location_label,description,valuation_amount,currency_code,valuation_status,valuation_date,valuation_basis,asset_status,acquired_on").order("asset_name"),
+  supabase.from("capital_assets").select("id,asset_name,asset_type,division_key,legal_owner_label,location_label,description,valuation_amount,currency_code,valuation_status,valuation_date,valuation_basis,evidence_note,asset_status,acquired_on,valuation_verified_at").order("asset_name"),
   supabase.from("business_entities").select("id,display_name").order("display_name")
  ]);
  return <main className="wrap section cv-interior-page"><div className="eyebrow">CORBIN CAPITAL / RESTRICTED ASSET WORKSPACE</div><h1>Protect capital.<br/><em>Measure what matters.</em></h1><p className="page-lead">Maintain a traceable inventory of real estate, land, investments and other capital assets without overstating value or blending family, business and personal records.</p>
- {error?<div className="access-panel"><h2>Capital register unavailable</h2><p>Asset records could not be loaded under the current role permissions.</p></div>:<CapitalWorkspace userId={user.id} assets={(assets??[]) as Asset[]} entities={(entities??[]) as Entity[]} canManage={canManage}/>}
+ {error?<div className="access-panel"><h2>Capital register unavailable</h2><p>Asset records could not be loaded under the current role permissions.</p></div>:<CapitalWorkspace userId={user.id} assets={(assets??[]) as Asset[]} entities={(entities??[]) as Entity[]} canManage={canManage} canVerify={canVerify}/>}
  </main>;
 }
