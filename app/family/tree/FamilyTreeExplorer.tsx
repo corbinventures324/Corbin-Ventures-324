@@ -220,6 +220,8 @@ export default function FamilyTreeExplorer({
             <small>{selectedConnections.length} confirmed connection{selectedConnections.length === 1 ? "" : "s"}</small>
           </div>
           <div className="cv-tree-profile-actions">
+            <Link href={"/family/member/" + selected.id}>View family profile</Link>
+            <Link href="/family/archive">Explore family archive</Link>
             <Link href="/family">Manage connections</Link>
             <Link href="/directory">Family directory</Link>
           </div>
