@@ -14,7 +14,7 @@ export default async function StewardshipPage(){
  const[{data:profiles},{data:entities},{data:documents,error:docError},{data:policies,error:policyError},{data:plans,error:planError}]=await Promise.all([
   supabase.from("profiles").select("id,display_name,preferred_name").order("preferred_name"),
   supabase.from("business_entities").select("id,display_name").order("display_name"),
-  supabase.from("estate_documents").select("id,record_owner_user_id,document_type,document_title,custodian_label,last_reviewed_on,next_review_due,document_reference,record_status,verification_status,evidence_note,verified_at").order("next_review_due",{ascending:true}),
+  supabase.from("estate_documents").select("id,record_owner_user_id,document_type,document_title,custodian_label,last_reviewed_on,next_review_due,document_reference,record_status,verification_status,evidence_note,verified_at,storage_object_path,original_file_name,mime_type,file_size_bytes").order("next_review_due",{ascending:true}),
   supabase.from("insurance_policies").select("id,policy_owner_user_id,insured_user_id,policy_type,carrier_name,policy_reference_last4,coverage_amount,annual_premium,currency_code,renewal_date,coverage_start,coverage_end,beneficiary_notes,policy_status,verification_status,evidence_note,verified_at").order("renewal_date",{ascending:true}),
   supabase.from("succession_plans").select("id,business_entity_id,role_or_function,current_holder_label,proposed_successor_user_id,proposed_successor_label,readiness_status,plan_status,review_due_on,summary").order("review_due_on",{ascending:true})
  ]);
