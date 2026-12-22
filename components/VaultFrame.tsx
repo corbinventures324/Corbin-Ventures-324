@@ -6,6 +6,7 @@ import Link from "next/link";
 
 const links = [
   { href: "/about", label: "Our philosophy" },
+  { href: "/legacy", label: "Generational wealth" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/divisions", label: "Divisions" },
   { href: "/family", label: "Family" },
