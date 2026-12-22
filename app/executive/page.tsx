@@ -14,7 +14,7 @@ export default async function Executive() {
   if (!roles.some((role) => executiveRoles.includes(role))) redirect("/portal");
   const { data: updates } = await supabase.from("announcements").select("id,title,body,published_at").eq("status","published").eq("audience","executive").order("published_at",{ascending:false});
   return <main className="wrap section cv-access-page">
-    <div className="eyebrow">CORBIN VENTURES / EXECUTIVE HQ</div>
+    <div className="eyebrow">THE CORBIN FAMILY LEGACY / EXECUTIVE HQ</div>
     <h1>Lead with clarity.<br/><em>Govern with purpose.</em></h1>
     <p className="page-lead">Restricted executive workspace. Access to governance, portfolio oversight and risk controls follows the roles assigned to your account.</p>
     <section className="cv-member-grid">
