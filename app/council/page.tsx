@@ -1,7 +1,6 @@
 import {redirect} from "next/navigation";
 import {createClient} from "@/utils/supabase/server";
 import CouncilWorkspace,{type CouncilDocument,type CouncilMeeting,type Consultation,type Response} from "./CouncilWorkspace";
-const viewRoles=["principal","executive_leadership","family_administrator","governance_administrator"];
 export default async function CouncilPage(){
  const supabase=await createClient();const{data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
  const{data:membership}=await supabase.from("family_memberships").select("status").eq("user_id",user.id).maybeSingle();if(membership?.status!=="active")redirect("/portal");
