@@ -536,3 +536,12 @@ body{background:var(--cv-paper);color:var(--cv-ink);font-family:var(--cv-body)}
 .cv-guardian-consent-form button:disabled,.cv-secondary-button:disabled{opacity:.5;cursor:not-allowed}
 .cv-secondary-button{margin-top:1rem;background:#5a3333}
 @media(max-width:760px){.cv-pathway-grid{grid-template-columns:1fr}}
+
+
+/* Verification evidence, ownership interests and stewardship records */
+.cv-ownership-form{max-width:850px;margin:2.4rem 0}
+.cv-verify-panel{display:grid;gap:10px;margin-top:1rem;padding:14px;border:1px solid rgba(190,163,111,.28);background:rgba(190,163,111,.055)}
+.cv-verify-panel label{display:grid;gap:7px;color:#c6cdd1;font-size:.8rem}
+.cv-verify-panel textarea{width:100%;padding:10px;border:1px solid rgba(190,163,111,.25);border-radius:5px;background:#101a22;color:#f0ece3;font:inherit;font-size:.85rem;resize:vertical}
+.cv-verify-panel button{justify-self:start;padding:.7rem 1rem;border:1px solid var(--gold);border-radius:999px;background:transparent;color:#e4d5b2;font:inherit;font-size:.78rem;cursor:pointer}
+.cv-verify-panel button:disabled{opacity:.45;cursor:not-allowed}
