@@ -15,7 +15,7 @@ export default async function ProfilePage() {
 
   if (membership?.status !== "active") redirect("/portal");
 
-  const { data: profile } = await supabase
+  const [{ data: profile }, { data: privateDetails }] = await Promise.all([supabase
     .from("profiles")
     .select("display_name,preferred_name,city,region,country,bio,interests,skills,directory_visibility,generation_label,family_branch")
     .eq("id", user.id)
@@ -37,7 +37,7 @@ export default async function ProfilePage() {
           bio: profile?.bio ?? "",
           interests: profile?.interests ?? [],
           skills: profile?.skills ?? [],
-          directoryVisibility: profile?.directory_visibility ?? false,\n          generationLabel: profile?.generation_label ?? "",\n          familyBranch: profile?.family_branch ?? "",
+          directoryVisibility: profile?.directory_visibility ?? false,\n          generationLabel: profile?.generation_label ?? "",\n          familyBranch: profile?.family_branch ?? "",\n          dateOfBirth: privateDetails?.date_of_birth ?? "",
         }}
       />
     </main>
