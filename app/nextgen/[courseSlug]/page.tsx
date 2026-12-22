@@ -24,7 +24,8 @@ export default async function CoursePage({params}:{params:Promise<{courseSlug:st
   const age=privateDetails?.date_of_birth?ageOnToday(privateDetails.date_of_birth):null;
   const ageEligible=age!==null && age>=course.min_age && age<=course.max_age;
   const hasGuardianConsent=(guardianConsents??[]).some(consent=>consent.consent_scope?.includes("course_enrollment"));
-  const canEnroll=ageEligible && (age!>=18 || hasGuardianConsent);\n  const canAccessLessons=canEnroll;
+  const canEnroll=ageEligible && (age!>=18 || hasGuardianConsent);
+  const canAccessLessons=canEnroll;
   const [{data:modules},{data:enrollment}]=await Promise.all([
     supabase.from("course_modules").select("id,title,summary,sort_order").eq("course_id",course.id).order("sort_order"),
     supabase.from("course_enrollments").select("id,status,progress_percent").eq("user_id",user.id).eq("course_id",course.id).maybeSingle(),
