@@ -545,3 +545,34 @@ body{background:var(--cv-paper);color:var(--cv-ink);font-family:var(--cv-body)}
 .cv-verify-panel textarea{width:100%;padding:10px;border:1px solid rgba(190,163,111,.25);border-radius:5px;background:#101a22;color:#f0ece3;font:inherit;font-size:.85rem;resize:vertical}
 .cv-verify-panel button{justify-self:start;padding:.7rem 1rem;border:1px solid var(--gold);border-radius:999px;background:transparent;color:#e4d5b2;font:inherit;font-size:.78rem;cursor:pointer}
 .cv-verify-panel button:disabled{opacity:.45;cursor:not-allowed}
+
+
+/* Family Office, Council and private legal-document vault */
+.cv-stewardship-workspace,.cv-council-workspace{margin:2.5rem 0}
+.cv-stewardship-workspace>.cv-workspace-form,.cv-council-workspace>.cv-workspace-form{margin:2rem 0}
+.cv-stewardship-workspace>.cv-workspace-form>h2,.cv-council-workspace>.cv-workspace-form>h2{margin:.5rem 0 1rem}
+.cv-council-admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start}
+.cv-council-admin-grid .cv-workspace-form{min-width:0}
+.cv-council-admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:1rem}
+.cv-council-admin-actions button,.cv-consultation-response button{border:0;border-radius:999px;background:#17212b;color:white;padding:.7rem 1rem;font:inherit;font-size:.8rem;cursor:pointer}
+.cv-consultation-response{display:grid;gap:12px;margin-top:1rem;padding:14px;border:1px solid var(--line)}
+.cv-consultation-response fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+.cv-consultation-response legend{font-size:.82rem;color:var(--gold-light);margin-bottom:8px}
+.cv-consultation-response fieldset label{display:flex;align-items:flex-start;gap:10px;font-size:.84rem;color:#d6d9dc;line-height:1.5}
+.cv-consultation-response fieldset input{margin-top:3px;accent-color:var(--gold)}
+.cv-consultation-response>label{display:grid;gap:6px;font-size:.8rem;color:var(--muted)}
+.cv-consultation-response textarea{padding:10px;background:#101a22;color:#fff;border:1px solid var(--line);border-radius:5px;font:inherit}
+.cv-consultation-submitted{margin-top:1rem;padding:12px;border:1px solid rgba(80,140,105,.4);background:rgba(80,140,105,.08)}
+.cv-consultation-submitted strong{color:#d7e8dc}.cv-consultation-submitted p{margin:.4rem 0 0;color:#c5d5ca}
+.cv-consultation-results{margin-top:1rem;border-top:1px solid var(--line);padding-top:12px}
+.cv-consultation-results>strong{font-size:.82rem;color:var(--gold-light)}
+.cv-consultation-result{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(190,163,111,.14);font-size:.78rem}
+.cv-consultation-results>small{display:block;margin-top:9px;color:var(--muted);font-size:.7rem}
+.cv-vault-upload-note{display:block;color:var(--muted);font-size:.74rem}
+.cv-vault-file-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:.7rem 0;padding:10px;border:1px solid var(--line);font-size:.78rem;color:#cbd0d4}
+.cv-vault-file-row button{padding:.55rem .9rem!important;border:1px solid var(--gold)!important;background:transparent!important;color:var(--gold-light)!important;font-size:.75rem!important}
+.cv-stewardship-link{max-width:780px;margin:2rem 0;padding:1.5rem;border:1px solid var(--line);background:rgba(190,163,111,.06)}
+.cv-stewardship-link h2{margin:.5rem 0;font-size:1.35rem}
+.cv-stewardship-link p{color:var(--muted);font-size:.9rem;line-height:1.6}
+.cv-stewardship-link a{display:inline-block;color:var(--gold-light);border-bottom:1px solid var(--line);padding-bottom:4px}
+@media(max-width:760px){.cv-council-admin-grid{grid-template-columns:1fr}.cv-vault-file-row{align-items:flex-start;flex-direction:column}}
