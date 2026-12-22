@@ -23,7 +23,7 @@ export default async function MembershipApplicationPage() {
       <div className="eyebrow">CORBIN VENTURES / MEMBERSHIP</div>
       <h1>A considered path<br/>to <em>belonging.</em></h1>
       <p className="page-lead">Membership is reviewed individually. Submitting an application does not automatically grant access to private family resources.</p>
-      {application ? (
+      {application && application.status !== "declined" ? (
         <section className="cv-application-status">
           <span className="eyebrow">APPLICATION STATUS</span>
           <h2>{application.status.replaceAll("_", " ")}</h2>
@@ -33,6 +33,7 @@ export default async function MembershipApplicationPage() {
         </section>
       ) : (
         <>
+          {application?.status === "declined" && <p className="cv-member-note">Your previous application was declined. You may submit a new application with updated information.</p>}
           <ApplicationForm userId={user.id} />
           <p className="cv-member-note">Your application details are visible to authorized membership reviewers. Do not include sensitive financial, medical or identity-document information.</p>
         </>
