@@ -22,7 +22,7 @@ export default function GuardianConsentManager({guardianUserId,links,consents}:{
  const active = new Set(consents.filter(c=>!c.revoked_at).map(c=>c.learner_user_id));
  const eligibleLinks=links.filter(l=>!active.has(l.related_person_id));
  return <div className="cv-guardian-workspace">
-  <div className="cv-finance-scope-note"><span className="eyebrow">PARENT & GUARDIAN CONTROLS</span><p>This in-platform affirmation records a guardian's authorization for NextGen participation. The family relationship must already be confirmed by an administrator. It does not replace legal guardianship documents or external legal requirements.</p></div>
+  <div className="cv-finance-scope-note"><span className="eyebrow">PARENT & GUARDIAN CONTROLS</span><p>This in-platform affirmation records a guardian&apos;s authorization for NextGen participation. The family relationship must already be confirmed by an administrator. It does not replace legal guardianship documents or external legal requirements.</p></div>
   <section className="cv-workspace-form"><div className="cv-section-label">LEARNING CONSENT</div><h2>Authorize a learner</h2>
    {eligibleLinks.length?<div className="cv-guardian-consent-form">
     <label>Learner<select value={learner} onChange={e=>setLearner(e.target.value)}><option value="">Choose an approved family relationship</option>{eligibleLinks.map(l=><option key={l.id} value={l.related_person_id}>{l.display_name} · {l.relationship_type.replaceAll("_"," ")}</option>)}</select></label>

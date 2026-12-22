@@ -64,6 +64,7 @@ export default function StewardshipWorkspace({userId,members,entities,documents,
   setBusy(false);if(e){setError("Succession planning record could not be saved. Confirm the assigned governance or administrative role.");return;}setMessage("Draft succession-planning record created. It carries no legal or ownership authority.");f.reset();router.refresh();
  }
  return <div className="cv-stewardship-workspace">
+  {message?<p role="status" className="cv-success-message">{message}</p>:null}{error?<p role="alert" className="cv-error-message">{error}</p>:null}
   <div className="cv-finance-scope-note"><span className="eyebrow">FAMILY OFFICE RECORDING RULE</span><p>This workspace stores metadata and review reminders—not legal documents themselves. Do not upload or enter full account numbers, government identifiers, passwords or private document contents into notes. A status of verified means the supporting reference was reviewed; it is not legal advice or a determination of validity.</p></div>
   <section className="cv-workspace-form"><div className="cv-section-label">ESTATE DOCUMENT REGISTER</div><h2>Track important documents</h2><p>Record document type, owner, custodian and review dates. Optional PDF files are stored in a private, role-restricted vault and shared only through short-lived signed links.</p>
    {canManage?<form onSubmit={addDocument}>

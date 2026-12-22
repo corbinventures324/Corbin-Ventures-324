@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 const links = [
   { href: "/about", label: "Our philosophy" },
@@ -18,7 +19,7 @@ const links = [
 ];
 
 function Brand() {
-  return <a className="vault-brand" href="/"><span className="brand-seal">C</span><span>THE CORBIN FAMILY LEGACY<small>ONE FAMILY · MULTIPLE GENERATIONS</small></span></a>;
+  return <Link className="vault-brand" href="/"><span className="brand-seal">C</span><span>THE CORBIN FAMILY LEGACY<small>ONE FAMILY · MULTIPLE GENERATIONS</small></span></Link>;
 }
 
 export default function VaultFrame({ children }: { children: ReactNode }) {
@@ -30,11 +31,11 @@ export default function VaultFrame({ children }: { children: ReactNode }) {
       <Brand />
       <button className="mobile-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="interior-navigation" onClick={() => setMenuOpen(value => !value)}>{menuOpen ? "Close" : "Menu"}</button>
       <nav id="interior-navigation" className={menuOpen ? "is-open" : ""} aria-label="Main navigation">
-        {links.map(item => <a key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setMenuOpen(false)}>{item.label}</a>)}
-        <a className="interior-access-link" href="/profile" onClick={() => setMenuOpen(false)}>My profile</a>
+        {links.map(item => <Link key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setMenuOpen(false)}>{item.label}</Link>)}
+        <Link className="interior-access-link" href="/profile" onClick={() => setMenuOpen(false)}>My profile</Link>
       </nav>
     </header>
-    <div className="interior-breadcrumb"><a href="/">THE CORBIN FAMILY LEGACY</a><span>/</span><span>{pathname.replace("/", "").replace("-", " ").toUpperCase()}</span></div>
+    <div className="interior-breadcrumb"><Link href="/">THE CORBIN FAMILY LEGACY</Link><span>/</span><span>{pathname.replace("/", "").replace("-", " ").toUpperCase()}</span></div>
     <div className="interior-content">{children}</div>
     <footer className="interior-footer"><Brand/><span>BUILDING A LEGACY THAT MOVES FORWARD.</span><span>© {new Date().getFullYear()} THE CORBIN FAMILY LEGACY</span></footer>
   </div>;

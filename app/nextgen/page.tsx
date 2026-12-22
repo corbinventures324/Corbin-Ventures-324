@@ -55,7 +55,7 @@ export default async function NextGen() {
     {currentPathway?<div className="cv-age-access-notice"><strong>Your current pathway: {currentPathway.label}</strong><p>{age!==null && age<18 && !hasGuardianConsent?"A parent or guardian must record consent before you can enroll in a course.":"Courses are available according to their published age range and your enrollment permissions."}</p>{age!==null && age<18 && !hasGuardianConsent?<Link href="/nextgen/guardian">Parent / guardian consent information →</Link>:null}</div>:null}
     <section className="cv-nextgen-pathways">
       <div className="cv-section-label">THE NEXTGEN AGE PATHWAYS</div><h2>Learning for every stage.</h2>
-      <p className="cv-member-note">Age bands are guidance for curriculum design. Course access is checked against the course's published minimum and maximum age.</p>
+      <p className="cv-member-note">Age bands are guidance for curriculum design. Course access is checked against the course&apos;s published minimum and maximum age.</p>
       <div className="cv-pathway-grid">
         {(pathways??[]).map((pathway,index)=>{
           const relevant=(courses??[]).filter(c=>c.max_age>=pathway.min_age && (pathway.max_age===null || c.min_age<=pathway.max_age));
