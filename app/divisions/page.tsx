@@ -7,8 +7,8 @@ const routes: Record<string,{href:string;label:string}> = {
   corbin_capital:{href:"/capital",label:"Open capital center"},
   corbin_nextgen:{href:"/nextgen",label:"Explore learning"},
   corbin_foundation:{href:"/foundation",label:"Open foundation"},
-  family_office:{href:"/finance",label:"Open family office"},
-  family_council:{href:"/executive",label:"Open family council"}
+  family_office:{href:"/finance/stewardship",label:"Open Family Office"},
+  family_council:{href:"/council",label:"Open family council"}
 };
 
 export default async function DivisionsPage() {
