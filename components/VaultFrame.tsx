@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const links = [
   { href: "/about", label: "Our philosophy" },
   { href: "/portfolio", label: "Portfolio" },
+  { href: "/divisions", label: "Divisions" },
   { href: "/nextgen", label: "NextGen" },
   { href: "/events", label: "Gatherings" },
   { href: "/opportunities", label: "Opportunities" },
@@ -30,8 +31,8 @@ export default function VaultFrame({ children }: { children: ReactNode }) {
         <a className="interior-access-link" href="/profile" onClick={() => setMenuOpen(false)}>My profile</a>
       </nav>
     </header>
-    <div className="interior-breadcrumb"><a href="/">CORBIN VENTURES</a><span>/</span><span>{pathname.replace("/", "").replace("-", " ").toUpperCase()}</span></div>
+    <div className="interior-breadcrumb"><a href="/">THE CORBIN FAMILY LEGACY</a><span>/</span><span>{pathname.replace("/", "").replace("-", " ").toUpperCase()}</span></div>
     <div className="interior-content">{children}</div>
-    <footer className="interior-footer"><Brand/><span>BUILDING A LEGACY THAT MOVES FORWARD.</span><span>© {new Date().getFullYear()} CORBIN VENTURES</span></footer>
+    <footer className="interior-footer"><Brand/><span>BUILDING A LEGACY THAT MOVES FORWARD.</span><span>© {new Date().getFullYear()} THE CORBIN FAMILY LEGACY</span></footer>
   </div>;
 }
