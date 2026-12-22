@@ -12,7 +12,7 @@ type ProfileValues = {
   bio: string;
   interests: string[];
   skills: string[];
-  directoryVisibility: boolean;\n  generationLabel: string;\n  familyBranch: string;
+  directoryVisibility: boolean;\n  generationLabel: string;\n  familyBranch: string;\n  dateOfBirth: string;
 };
 
 export default function ProfileEditor({ userId, initial }: { userId: string; initial: ProfileValues }) {
