@@ -98,7 +98,7 @@ export default function FamilyArchive({currentUserId,canReview,items,members}:{c
       <section className="cv-archive-form-panel">
         <div className="cv-section-label">CONTRIBUTE TO THE RECORD</div>
         <h2>Add a family memory</h2>
-        <p>Share a story or contribute a scanned record. Please add only material you have permission to share, and avoid uploading another person's sensitive information without consent.</p>
+        <p>Share a story or contribute a scanned record. Please add only material you have permission to share, and avoid uploading another person&apos;s sensitive information without consent.</p>
         <form onSubmit={submit}>
           <label>Record title<input name="title" required minLength={2} maxLength={180} placeholder="e.g. Corbin family reunion, 1987"/></label>
           <div className="cv-archive-form-grid">
