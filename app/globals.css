@@ -506,3 +506,33 @@ body{background:var(--cv-paper);color:var(--cv-ink);font-family:var(--cv-body)}
 .cv-family-records .cv-admin-actions button:disabled{opacity:.55;cursor:wait}
 .cv-portfolio-workspace .cv-workspace-form,.cv-capital-workspace .cv-workspace-form,.cv-foundation-workspace .cv-workspace-form,.cv-family-records .cv-workspace-form{margin-bottom:1rem}
 @media(max-width:760px){.cv-division-grid,.cv-venture-grid,.cv-family-forms{grid-template-columns:1fr}.cv-division-card{min-height:0}}
+
+
+/* Age pathways and private learner-consent controls */
+.cv-nextgen-pathways,.cv-nextgen-course-library,.cv-guardian-workspace{margin:3rem 0}
+.cv-nextgen-pathways>h2,.cv-nextgen-course-library>h2{margin:12px 0 10px}
+.cv-pathway-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:1.5rem}
+.cv-pathway-card{position:relative;padding:22px;border:1px solid var(--line);background:rgba(255,255,255,.025);min-width:0}
+.cv-pathway-card h3{font-size:1.25rem;margin:.8rem 0 .55rem;color:#f0ece3}
+.cv-pathway-card>p{margin:0;color:#aeb7be;font-size:.88rem;line-height:1.65}
+.cv-pathway-courses{display:grid;gap:0;margin-top:1rem;border-top:1px solid var(--line)}
+.cv-pathway-courses a{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:.7rem 0;border-bottom:1px solid rgba(190,163,111,.16);font-size:.82rem}
+.cv-pathway-courses a:hover{color:var(--gold-light)}
+.cv-pathway-courses small{white-space:nowrap;color:var(--muted)}
+.cv-pathway-coming{display:block;margin-top:1.2rem;color:var(--gold-light);font-size:.78rem}
+.cv-pathway-current{display:inline-block;margin-top:1rem;padding:6px 8px;border:1px solid var(--gold);color:var(--gold-light);font-size:9px;letter-spacing:.15em}
+.cv-age-access-notice{padding:20px 22px;margin:18px 0;border:1px solid rgba(190,163,111,.3);background:rgba(190,163,111,.07)}
+.cv-age-access-notice strong{display:block;color:#e7d7b3;font-size:1rem}
+.cv-age-access-notice p{margin:.45rem 0;color:#b8c0c5;font-size:.86rem;line-height:1.65}
+.cv-age-access-notice a{display:inline-block;margin-top:.4rem;color:var(--gold-light);font-size:.84rem;border-bottom:1px solid var(--line);padding-bottom:4px}
+.cv-nextgen-support-links{margin:2rem 0}
+.cv-nextgen-support-links a{color:var(--gold-light);font-size:.9rem}
+.cv-guardian-consent-form{display:grid;gap:1rem}
+.cv-guardian-consent-form>label:first-child{display:grid;gap:.5rem;color:#33414a;font-size:.86rem}
+.cv-guardian-consent-form select{width:100%;padding:.8rem;border:1px solid #d8dee5;border-radius:6px;background:#fff;color:#15202b;font:inherit}
+.cv-guardian-affirm{display:flex;align-items:flex-start;gap:12px;padding:14px;border:1px solid #d8dee5;background:#fff;color:#35424a;font-size:.84rem;line-height:1.65}
+.cv-guardian-affirm input{flex:0 0 18px;width:18px;height:18px;margin-top:3px;accent-color:#17212b}
+.cv-guardian-consent-form button,.cv-secondary-button{justify-self:start;border:0;border-radius:999px;background:#17212b;color:#fff;padding:.85rem 1.35rem;font:inherit;font-size:.9rem;cursor:pointer}
+.cv-guardian-consent-form button:disabled,.cv-secondary-button:disabled{opacity:.5;cursor:not-allowed}
+.cv-secondary-button{margin-top:1rem;background:#5a3333}
+@media(max-width:760px){.cv-pathway-grid{grid-template-columns:1fr}}
