@@ -11,6 +11,7 @@ const links = [
   { href: "/divisions", label: "Divisions" },
   { href: "/family", label: "Family" },
   { href: "/family/tree", label: "Family tree" },
+  { href: "/family/archive", label: "Family archive" },
   { href: "/council", label: "Family Council" },
   { href: "/finance/stewardship", label: "Family Office" },
   { href: "/nextgen", label: "NextGen" },
