@@ -12,7 +12,7 @@ type ProfileValues = {
   bio: string;
   interests: string[];
   skills: string[];
-  directoryVisibility: boolean;
+  directoryVisibility: boolean;\n  generationLabel: string;\n  familyBranch: string;
 };
 
 export default function ProfileEditor({ userId, initial }: { userId: string; initial: ProfileValues }) {
@@ -42,7 +42,7 @@ export default function ProfileEditor({ userId, initial }: { userId: string; ini
       bio: values.bio.trim() || null,
       interests: values.interests,
       skills: values.skills,
-      directory_visibility: values.directoryVisibility,
+      directory_visibility: values.directoryVisibility,\n      generation_label: values.generationLabel.trim() || null,\n      family_branch: values.familyBranch.trim() || null,
     }).eq("id", userId);
     setSaving(false);
     setMessage(error ? "Your profile could not be saved. Please try again." : "Profile saved.");
@@ -74,7 +74,7 @@ export default function ProfileEditor({ userId, initial }: { userId: string; ini
         </div>
       </div>
       <div className="cv-profile-privacy">
-        <div><span className="eyebrow">04 / DIRECTORY PRIVACY</span><h2>Appear in the family directory</h2><p>When enabled, active members can see the profile details above. Your email, phone number and date of birth are not shown.</p></div>
+        <div><span className="eyebrow">05 / DIRECTORY PRIVACY</span><h2>Appear in the family directory</h2><p>When enabled, active members can see the profile details above. Your email, phone number and date of birth are not shown.</p></div>
         <label className="cv-profile-toggle"><input type="checkbox" checked={values.directoryVisibility} onChange={(event) => update("directoryVisibility", event.target.checked)} /><span>{values.directoryVisibility ? "Visible to active members" : "Not listed"}</span></label>
       </div>
       <div className="cv-profile-actions"><button type="submit" disabled={saving}>{saving ? "Saving…" : "Save profile"}</button>{message && <p role="status">{message}</p>}</div>
