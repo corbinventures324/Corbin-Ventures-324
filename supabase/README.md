@@ -3,7 +3,7 @@
 Project: `kwvvvuszpdgawgjatwnw` (us-east-1, PostgreSQL 17)
 Last checked: 2026-12-22
 
-The live migration history currently contains 40 applied migrations. The migration inventory below is the remote ledger order, not a replacement for source migration SQL.
+The live migration history currently contains 44 applied migrations. The migration inventory below is the remote ledger order, not a replacement for source migration SQL.
 
 | Version | Migration |
 |---|---|
@@ -47,6 +47,10 @@ The live migration history currently contains 40 applied migrations. The migrati
 | `20261222153427` | `phase2_seed_unverified_venture_brand_directory` |
 | `20261222153637` | `phase4_validate_succession_successor_membership_in_rls` |
 | `20261222153741` | `phase2_lock_verified_business_capital_and_stewardship_records` |
+| `20261222153909` | `phase1_require_active_membership_for_all_privileged_roles_and_expand_course_rpc` |
+| `20261222154058` | `phase5_principal_role_management_with_expiry_and_membership_controls` |
+| `20261222154113` | `phase5_break_role_policy_recursion_with_principal_boolean_helper` |
+| `20261222154128` | `phase5_require_active_membership_for_principal_admin_read_helper` |
 
 ## Schema source and deployment safety
 
