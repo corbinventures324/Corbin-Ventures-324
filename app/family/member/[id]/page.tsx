@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
-import "./member-profile.css";
+import "../member-profile.css";
 
 type Profile = {
   id: string;
@@ -21,7 +21,7 @@ type Milestone = {
   id: string;
   title: string;
   milestone_type: string;
-  milestone_date: string;
+  milestone_date: string | null;
   description: string | null;
 };
 
@@ -93,7 +93,7 @@ export default async function FamilyMemberPage({ params }: { params: Promise<{ i
         <div className="cv-member-timeline-head"><div><div className="cv-section-label">A LIFE IN MOMENTS</div><h2>Family milestones</h2></div><span>{events.length} shared record{events.length === 1 ? "" : "s"}</span></div>
         {events.length ? <div className="cv-member-timeline-list">{events.map(event => (
           <article className="cv-member-timeline-item" key={event.id}>
-            <span className="cv-member-timeline-date">{new Date(event.milestone_date + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</span>
+            <span className="cv-member-timeline-date">{event.milestone_date ? new Date(event.milestone_date + "T12:00:00").toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : "Date not recorded"}</span>
             <div><span className="cv-section-label">{event.milestone_type.replaceAll("_", " ")}</span><h3>{event.title}</h3>{event.description ? <p>{event.description}</p> : null}</div>
           </article>
         ))}</div> : <div className="cv-member-timeline-empty"><h3>The story is still being written.</h3><p>Shared family milestones will appear here as the family adds births, education, service, career achievements and meaningful moments.</p><Link href="/family">Record a family milestone →</Link></div>}
