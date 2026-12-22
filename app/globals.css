@@ -415,3 +415,8 @@ body{background:var(--cv-paper);color:var(--cv-ink);font-family:var(--cv-body)}
 .cv-admin-message,.cv-admin-error{padding:13px 16px;border-left:3px solid #34715b;background:#f2f7f4;color:#1f4937;font-size:14px}
 .cv-admin-error{border-left-color:#a54c4c;background:#fbf3f3;color:#762f2f}
 @media(max-width:760px){.cv-admin-list{grid-template-columns:1fr}.cv-admin-toolbar,.cv-admin-queue-row{align-items:flex-start;flex-direction:column}.cv-admin-form-grid,.cv-admin-form-grid:has(label:nth-child(3)){grid-template-columns:1fr}.cv-admin-form{padding:17px}}
+
+.cv-application-status{margin:40px 0;padding:28px;border:1px solid rgba(20,30,38,.14);background:#fbfcfc;max-width:760px}
+.cv-application-status h2{font-size:25px;text-transform:capitalize;margin:12px 0}
+.cv-application-status p{color:#59666e;line-height:1.7}
+.cv-application-form .cv-profile-field select{width:100%;min-height:48px;border:1px solid #cbd1d4;border-radius:2px;padding:12px;background:#fff;color:#18232a;font:inherit}
