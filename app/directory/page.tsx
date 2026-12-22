@@ -16,7 +16,7 @@ export default async function DirectoryPage() {
 
   const { data: members, error } = await supabase
     .from("profiles")
-    .select("id,preferred_name,display_name,city,region,country,bio,interests,skills")
+    .select("id,preferred_name,display_name,city,region,country,bio,interests,skills,generation_label,family_branch")
     .eq("directory_visibility", true)
     .order("preferred_name", { ascending: true })
     .limit(100);
@@ -32,8 +32,9 @@ export default async function DirectoryPage() {
         <div className="cv-directory-grid">
           {members.map((member) => (
             <article className="cv-directory-card" key={member.id}>
-              <span className="eyebrow">FAMILY MEMBER</span>
+              <span className="eyebrow">{member.generation_label || "FAMILY MEMBER"}</span>
               <h2>{member.preferred_name || member.display_name || "Member"}</h2>
+              {member.family_branch && <p className="cv-directory-location">{member.family_branch}</p>}
               {(member.city || member.region || member.country) && <p className="cv-directory-location">{[member.city, member.region, member.country].filter(Boolean).join(", ")}</p>}
               {member.bio && <p>{member.bio}</p>}
               {!!member.skills?.length && <div className="cv-directory-tags"><span>SKILLS</span><p>{member.skills.join(" · ")}</p></div>}
