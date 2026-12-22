@@ -14,7 +14,7 @@ const links = [
 ];
 
 function Brand() {
-  return <a className="vault-brand" href="/"><span className="brand-seal">CV</span><span>CORBIN VENTURES<small>PRIVATE FAMILY ENTERPRISE</small></span></a>;
+  return <a className="vault-brand" href="/"><span className="brand-seal">C</span><span>THE CORBIN FAMILY LEGACY<small>ONE FAMILY · MULTIPLE GENERATIONS</small></span></a>;
 }
 
 export default function VaultFrame({ children }: { children: ReactNode }) {
