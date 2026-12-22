@@ -39,7 +39,7 @@ export default async function AdminPage() {
 
   return (
     <main className="wrap section cv-access-page">
-      <div className="eyebrow">CORBIN VENTURES / ADMINISTRATION</div>
+      <div className="eyebrow">THE CORBIN FAMILY LEGACY / ADMINISTRATION</div>
       <h1>Operate with clarity.<br/><em>Keep the standards.</em></h1>
       <p className="page-lead">A restricted operating workspace. Available controls are determined by the active roles assigned to your account.</p>
       <AdminWorkspace
