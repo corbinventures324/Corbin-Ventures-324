@@ -9,6 +9,7 @@ const links = [
   { href: "/nextgen", label: "NextGen" },
   { href: "/events", label: "Gatherings" },
   { href: "/opportunities", label: "Opportunities" },
+  { href: "/directory", label: "Directory" },
   { href: "/announcements", label: "Updates" },
 ];
 
@@ -26,7 +27,7 @@ export default function VaultFrame({ children }: { children: ReactNode }) {
       <button className="mobile-menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="interior-navigation" onClick={() => setMenuOpen(value => !value)}>{menuOpen ? "Close" : "Menu"}</button>
       <nav id="interior-navigation" className={menuOpen ? "is-open" : ""} aria-label="Main navigation">
         {links.map(item => <a key={item.href} href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setMenuOpen(false)}>{item.label}</a>)}
-        <a className="interior-access-link" href="/login" onClick={() => setMenuOpen(false)}>Family access</a>
+        <a className="interior-access-link" href="/profile" onClick={() => setMenuOpen(false)}>My profile</a>
       </nav>
     </header>
     <div className="interior-breadcrumb"><a href="/">CORBIN VENTURES</a><span>/</span><span>{pathname.replace("/", "").replace("-", " ").toUpperCase()}</span></div>
