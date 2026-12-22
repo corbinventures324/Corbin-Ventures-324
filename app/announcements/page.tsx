@@ -12,7 +12,7 @@ export default async function Announcements() {
     .from("announcements")
     .select("id,title,body,audience,published_at")
     .eq("status", "published")
-    .in("audience", ["public", "family"])
+    .in("audience", ["public", "family", "nextgen"])
     .order("published_at", { ascending: false });
 
   return (
@@ -23,7 +23,7 @@ export default async function Announcements() {
       <div className="cv-event-list">
         {(items ?? []).map((item) => (
           <article className="cv-event" key={item.id}><div>
-            <span className="eyebrow">{item.audience === "family" ? "FAMILY UPDATE" : "PUBLIC UPDATE"}</span>
+            <span className="eyebrow">{item.audience.toUpperCase()} UPDATE</span>
             <h2>{item.title}</h2><p>{item.body}</p>
             {item.published_at && <small>{new Date(item.published_at).toLocaleDateString("en-US", { dateStyle: "long" })}</small>}
           </div></article>
