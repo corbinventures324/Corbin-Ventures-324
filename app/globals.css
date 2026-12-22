@@ -602,3 +602,54 @@ body{background:var(--cv-paper);color:var(--cv-ink);font-family:var(--cv-body)}
 .cv-role-form-fields button{justify-self:start;border:0;border-radius:999px;background:#17212b;color:#fff;padding:.85rem 1.35rem;font:inherit;font-size:.9rem;cursor:pointer}
 .cv-role-form-fields button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:650px){.cv-role-form-fields{grid-template-columns:1fr}}
+
+
+/* Generational wealth philosophy */
+.cv-legacy-page{max-width:1180px}
+.cv-legacy-page>h1{max-width:900px}
+.cv-legacy-definition{margin:3rem 0 4rem;padding:clamp(26px,5vw,54px);background:#111a22;color:#f4f0e8;border-left:3px solid #c5ad7b}
+.cv-legacy-definition h2{font-size:clamp(27px,4vw,44px);font-weight:500;margin:18px 0}
+.cv-legacy-definition p{max-width:850px;color:#c7cbd0;line-height:1.85}
+.cv-legacy-section{padding:3.5rem 0;border-top:1px solid #e4e5e6}
+.cv-legacy-section>h2{font-size:clamp(26px,4vw,40px);font-weight:500;max-width:780px;margin:15px 0 28px}
+.cv-legacy-asset-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.cv-legacy-card{padding:23px 20px;border:1px solid #e0e3e5;background:#fff;min-height:205px}
+.cv-legacy-card>span{font-size:10px;letter-spacing:.16em;color:#9b8357}
+.cv-legacy-card h3{font-size:18px;font-weight:600;margin:20px 0 10px;color:#18232c}
+.cv-legacy-card p,.cv-legacy-practice-list p{font-size:13px;line-height:1.8;color:#59636b}
+.cv-legacy-transfer{background:#f3f4f4;padding:clamp(28px,5vw,54px);margin:0 -20px}
+.cv-legacy-practice-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+.cv-legacy-practice-list article{display:grid;grid-template-columns:40px 1fr;gap:14px}
+.cv-legacy-practice-list article>span{font-size:12px;color:#9b8357;letter-spacing:.12em}
+.cv-legacy-practice-list h3{margin:0 0 8px;font-size:18px;font-weight:600}
+.cv-legacy-practice-list p{margin:0}
+.cv-legacy-tax{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;padding:clamp(28px,5vw,52px);margin:3.5rem 0;background:#17232d;color:#f4f0e8}
+.cv-legacy-tax h2{font-size:clamp(48px,7vw,76px);margin:8px 0;font-weight:500;color:#d5c29b}
+.cv-legacy-tax p{color:#cbd0d4;font-size:13px;line-height:1.8}
+.cv-legacy-tax-detail h3{font-size:20px;margin:0 0 12px;font-weight:600}
+.cv-legacy-tax a,.cv-legacy-sources a,.cv-legacy-stat a{display:inline-block;color:#d5c29b;font-size:12px;text-decoration:underline;text-underline-offset:4px;margin:7px 16px 0 0}
+.cv-legacy-caution{font-size:12px!important;color:#8b969e!important;line-height:1.75}
+.cv-legacy-legal-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cv-legacy-reality{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.7fr);gap:36px;padding:clamp(28px,5vw,50px);background:#f1f2f1;margin:2rem 0}
+.cv-legacy-reality h2{font-size:clamp(26px,3.8vw,39px);line-height:1.2;font-weight:500;margin:15px 0}
+.cv-legacy-reality p{font-size:13px;line-height:1.85;color:#56616a}
+.cv-legacy-sources{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:15px}
+.cv-legacy-stat{padding:25px;background:#fff;display:flex;flex-direction:column;align-items:flex-start}
+.cv-legacy-stat strong{font-size:46px;font-weight:500;color:#17232d;line-height:1.15;margin-top:8px}
+.cv-legacy-stat span{font-size:12px;color:#58636b;line-height:1.6}
+.cv-legacy-stat i{width:100%;height:1px;background:#e2e5e7;margin:17px 0}
+.cv-legacy-stat small{font-size:10px;color:#8a9298;line-height:1.6;margin-top:15px}
+.cv-legacy-stat a{color:#8c744b}
+.cv-legacy-commitment{padding:clamp(30px,5vw,56px);background:#111a22;color:#f4f0e8;margin-top:3rem}
+.cv-legacy-commitment h2{font-size:clamp(28px,4.5vw,46px);font-weight:500;max-width:720px;margin:15px 0}
+.cv-legacy-commitment p{max-width:780px;color:#c2c9ce;line-height:1.8;font-size:14px}
+.cv-legacy-actions{display:flex;gap:12px 25px;flex-wrap:wrap;margin-top:25px}
+.cv-legacy-actions a{color:#d5c29b;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.cv-legacy-disclaimer{font-size:11px;color:#858e95;line-height:1.7;margin:28px 0}
+.cv-legacy-teaser{padding:clamp(32px,6vw,65px) clamp(22px,7vw,85px);display:grid;grid-template-columns:1fr 1fr;gap:12px 45px;align-items:center;background:#f0f1f0}
+.cv-legacy-teaser h2{font-size:clamp(27px,4vw,42px);font-weight:500;line-height:1.2;margin:12px 0}
+.cv-legacy-teaser h2 span{color:#9b8357}
+.cv-legacy-teaser p{font-size:14px;line-height:1.8;color:#58636b}
+.cv-legacy-teaser>a{grid-column:2;color:#8d754b;font-size:13px}
+@media(max-width:900px){.cv-legacy-asset-grid,.cv-legacy-legal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cv-legacy-tax,.cv-legacy-reality{grid-template-columns:1fr}}
+@media(max-width:600px){.cv-legacy-asset-grid,.cv-legacy-legal-grid,.cv-legacy-practice-list{grid-template-columns:1fr}.cv-legacy-teaser{grid-template-columns:1fr}.cv-legacy-teaser>a{grid-column:1}.cv-legacy-transfer{margin:0 -10px}}
