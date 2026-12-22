@@ -1,4 +1,5 @@
 import Link from "next/link";
+import "./home-legacy.css";
 
 const ventures=[
   {name:"HiFi Wireless",type:"Technology",description:"Connectivity, devices and practical technology services.",tone:"hifi",initials:"HIFI",url:"https://www.hifiwireless.net"},
