@@ -478,3 +478,31 @@ body{background:var(--cv-paper);color:var(--cv-ink);font-family:var(--cv-body)}
 .cv-finance-entry>span{font-size:.85rem;white-space:nowrap}.cv-finance-entry .is-expense{color:#9b2c2c}.cv-finance-entry .is-income{color:#276749}
 @media(max-width:820px){.cv-register-workspace,.cv-finance-top-grid{grid-template-columns:1fr}.cv-course-progress{grid-template-columns:1fr}.cv-course-progress .cv-learning-action{grid-column:1/-1}}
 @media(max-width:620px){.cv-learning-grid,.cv-finance-account-grid,.cv-learning-overview,.cv-course-overview{grid-template-columns:1fr}.cv-lesson-finish,.cv-register-list-head{align-items:flex-start;flex-direction:column}.cv-course-lesson-row{align-items:flex-start}.cv-course-lesson-row>a,.cv-course-lesson-row>span{font-size:.78rem}.cv-form-grid{grid-template-columns:1fr}.cv-register-card-bottom{align-items:flex-start;flex-direction:column}}
+
+
+/* Corbin Family Legacy: division, family, venture, capital and foundation workspaces */
+.cv-division-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cv-division-card{padding:28px;border:1px solid rgba(190,163,111,.25);background:rgba(10,16,22,.72);min-height:290px}
+.cv-division-card h2{margin:18px 0 12px;color:#f0ece3;font-size:clamp(24px,3vw,32px)}
+.cv-division-card>p{margin:0;color:#b5bdc3;line-height:1.75;font-size:13px}
+.cv-division-focus{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+.cv-division-focus span{padding:7px 9px;border:1px solid rgba(190,163,111,.22);font-size:10px;color:#d5c49d}
+.cv-division-restricted{display:block;margin-top:20px;color:#aab2b9;font-size:11px;line-height:1.6}
+.cv-portfolio-workspace,.cv-capital-workspace,.cv-foundation-workspace,.cv-family-records{margin:2.5rem 0}
+.cv-venture-form{max-width:760px;margin-bottom:2.4rem}
+.cv-venture-list{margin:3.2rem 0}
+.cv-venture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.4rem}
+.cv-register-link{display:inline-block;margin:.25rem 0 .65rem;color:#d6c398;font-size:.82rem}
+.cv-entity-verification{display:flex;justify-content:space-between;gap:16px;padding:.7rem 0;border-top:1px solid rgba(190,163,111,.2);font-size:.78rem}
+.cv-entity-verification span{color:var(--muted)}
+.cv-entity-verification strong{font-weight:600;text-align:right;color:#e4d5b2;text-transform:capitalize}
+.cv-empty-register{padding:26px;border:1px dashed rgba(190,163,111,.35);margin-top:1.4rem}
+.cv-empty-register h3{margin:0 0 .55rem;font-size:1.15rem}
+.cv-empty-register p{margin:0;font-size:.9rem;line-height:1.7;color:var(--muted)}
+.cv-family-forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start;margin:2rem 0}
+.cv-family-records .cv-workspace-form{min-width:0}
+.cv-family-records .cv-admin-actions{margin-top:1rem}
+.cv-family-records .cv-admin-actions button{cursor:pointer}
+.cv-family-records .cv-admin-actions button:disabled{opacity:.55;cursor:wait}
+.cv-portfolio-workspace .cv-workspace-form,.cv-capital-workspace .cv-workspace-form,.cv-foundation-workspace .cv-workspace-form,.cv-family-records .cv-workspace-form{margin-bottom:1rem}
+@media(max-width:760px){.cv-division-grid,.cv-venture-grid,.cv-family-forms{grid-template-columns:1fr}.cv-division-card{min-height:0}}
