@@ -2046,10 +2046,6 @@ export type Database = {
         Args: { p_roles: Database["public"]["Enums"]["portal_role"][] }
         Returns: boolean
       }
-      current_user_is_principal: {
-        Args: Record<PropertyKey, never>
-        Returns: boolean
-      }
     }
     Enums: {
       course_status: "draft" | "published" | "archived"
