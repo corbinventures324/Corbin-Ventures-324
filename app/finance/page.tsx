@@ -1,0 +1,13 @@
+import {redirect} from "next/navigation";import {createClient} from "@/utils/supabase/server";import FinanceWorkspace from "./FinanceWorkspace";
+export default async function FinancePage(){
+ const supabase=await createClient();const{data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
+ const{data:membership}=await supabase.from("family_memberships").select("status").eq("user_id",user.id).maybeSingle();if(membership?.status!=="active")redirect("/portal");
+ const{data:assignments}=await supabase.from("role_assignments").select("role,expires_at").eq("user_id",user.id);
+ const roles=(assignments??[]).filter(a=>!a.expires_at||new Date(a.expires_at).getTime()>Date.now()).map(a=>a.role as string);
+ const canManageShared=roles.some(r=>["principal","finance_administrator"].includes(r)),canViewEnterprise=canManageShared||roles.includes("executive_leadership");
+ const{data:accounts,error}=await supabase.from("financial_accounts").select("id,scope,account_name,institution_label,account_type,currency_code,opening_balance,is_active,created_at").order("scope").order("account_name");
+ const ids=(accounts??[]).map(a=>a.id);const{data:entries}=ids.length?await supabase.from("financial_entries").select("id,account_id,entry_date,description,category,entry_type,amount,memo,created_at").in("account_id",ids).order("entry_date",{ascending:false}).limit(250):{data:[]};
+ return <main className="wrap section cv-interior-page"><div className="eyebrow">PRIVATE MEMBER ENVIRONMENT / FINANCIAL CENTER</div><h1>Clarity across<br/><em>what we manage.</em></h1><p className="page-lead">Personal, family and enterprise records are kept in distinct scopes with separate access. This workspace is an organizer and record ledger, not a bank connection or an investment recommendation.</p>
+ {error?<div className="cv-access-panel"><h2>Financial workspace unavailable</h2><p>Records could not be loaded under the current permissions.</p></div>:<FinanceWorkspace userId={user.id} accounts={(accounts??[]) as unknown as {id:string;scope:string;account_name:string;institution_label:string|null;account_type:string;currency_code:string;opening_balance:number|string;is_active:boolean}[]} entries={(entries??[]) as unknown as {id:string;account_id:string;entry_date:string;description:string;category:string;entry_type:string;amount:number|string;memo:string|null}[]} canManageShared={canManageShared} canViewEnterprise={canViewEnterprise}/>}
+ <p className="cv-member-note">Do not store account numbers, passwords, tax IDs, Social Security numbers or authentication codes here. Personal accounts are visible only to their owner. Shared family and enterprise records are limited to authorized finance and executive roles.</p></main>;
+}
