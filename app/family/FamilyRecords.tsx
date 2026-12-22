@@ -2,9 +2,9 @@
 import {useState,type FormEvent} from "react";
 import {useRouter} from "next/navigation";
 import {createClient} from "@/utils/supabase/client";
-type Member={id:string;preferred_name:string|null;display_name:string|null};
-type Relationship={id:string;person_id:string;related_person_id:string;relationship_type:string;status:string;notes:string|null;created_at:string};
-type Milestone={id:string;subject_user_id:string|null;title:string;milestone_type:string;milestone_date:string;description:string|null;visibility:string;created_by:string;created_at:string};
+export type Member={id:string;preferred_name:string|null;display_name:string|null};
+export type Relationship={id:string;person_id:string;related_person_id:string;relationship_type:string;status:string;notes:string|null;created_at:string};
+export type Milestone={id:string;subject_user_id:string|null;title:string;milestone_type:string;milestone_date:string;description:string|null;visibility:string;created_by:string;created_at:string};
 const relationshipTypes=["parent","child","spouse","sibling","grandparent","grandchild","aunt_uncle","niece_nephew","cousin","adoptive_parent","adopted_child","guardian","other"];
 const milestoneTypes=["birth","education","career","business","service","family","other"];
 const label=(v:string)=>v.replaceAll("_"," ");
