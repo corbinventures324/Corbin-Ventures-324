@@ -374,3 +374,44 @@ body{background:var(--cv-paper);color:var(--cv-ink);font-family:var(--cv-body)}
 .cv-profile-actions button:disabled{opacity:.55;cursor:wait}
 .cv-profile-actions p{color:#31414a;font-size:14px}
 @media(max-width:720px){.cv-directory-grid,.cv-profile-fields,.cv-profile-fields-three{grid-template-columns:1fr}.cv-profile-privacy{align-items:flex-start;flex-direction:column}.cv-profile-actions{align-items:flex-start;flex-direction:column}}
+
+
+/* Phase 3: restricted administration workspace */
+.cv-admin-workspace{margin-top:42px}
+.cv-admin-toolbar{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:18px 0;border-top:1px solid rgba(20,30,38,.14);border-bottom:1px solid rgba(20,30,38,.14)}
+.cv-admin-toolbar p{margin:7px 0 0;font-size:13px;color:#53616a;text-transform:capitalize}
+.cv-admin-toolbar>a{font-size:13px;color:#1b3546;text-decoration:none}
+.cv-admin-section{padding:42px 0;border-bottom:1px solid rgba(20,30,38,.16)}
+.cv-admin-heading{margin-bottom:24px}
+.cv-admin-heading h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.035em;margin:10px 0}
+.cv-admin-heading>p{max-width:720px;color:#59666e;line-height:1.7}
+.cv-admin-subsection{margin-top:34px;padding-top:24px;border-top:1px solid rgba(20,30,38,.12)}
+.cv-admin-subsection h3,.cv-admin-form h3{font-size:20px;letter-spacing:-.02em;margin:0 0 18px}
+.cv-admin-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cv-admin-list.compact{margin-top:26px}
+.cv-admin-record{border:1px solid rgba(20,30,38,.13);background:#fff;padding:22px}
+.cv-admin-record h3{font-size:19px;margin:0 0 6px}
+.cv-admin-record p{color:#59666e;font-size:14px;line-height:1.65;margin:10px 0}
+.cv-admin-record-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.cv-admin-record-head span,.cv-admin-record-head small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#68757d}
+.cv-admin-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.cv-admin-actions button,.cv-admin-form>button,.cv-admin-queue-row button{border:0;background:#142a3a;color:#fff;padding:11px 16px;font:inherit;font-size:13px;cursor:pointer}
+.cv-admin-actions button.secondary{background:#eef1f2;color:#23343e}
+.cv-admin-actions button:disabled,.cv-admin-form>button:disabled,.cv-admin-queue-row button:disabled{opacity:.5;cursor:wait}
+.cv-admin-empty{padding:18px 0;color:#69757d;font-size:14px}
+.cv-admin-queue-row{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:15px 0;border-bottom:1px solid rgba(20,30,38,.1)}
+.cv-admin-queue-row div{display:flex;flex-direction:column;gap:5px}
+.cv-admin-queue-row span{font-size:12px;color:#68757d;text-transform:capitalize}
+.cv-admin-form{display:grid;gap:15px;max-width:860px;padding:24px;margin:22px 0;border:1px solid rgba(20,30,38,.14);background:#fbfcfc}
+.cv-admin-form label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:600;color:#2b3942}
+.cv-admin-form input,.cv-admin-form textarea,.cv-admin-form select{width:100%;min-width:0;border:1px solid #cbd1d4;border-radius:2px;background:#fff;padding:11px 12px;font:inherit;font-weight:400;color:#18252c}
+.cv-admin-form textarea{resize:vertical;line-height:1.6}
+.cv-admin-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cv-admin-form-grid:has(label:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.cv-admin-check{display:flex!important;flex-direction:row!important;align-items:center;gap:10px!important}
+.cv-admin-check input{width:17px;height:17px;accent-color:#142a3a}
+.cv-admin-summary{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:16px 0;color:#52616a;font-size:13px}
+.cv-admin-summary strong{font-size:24px;color:#162d3d;margin-left:10px}
+.cv-admin-message,.cv-admin-error{padding:13px 16px;border-left:3px solid #34715b;background:#f2f7f4;color:#1f4937;font-size:14px}
+.cv-admin-error{border-left-color:#a54c4c;background:#fbf3f3;color:#762f2f}
+@media(max-width:760px){.cv-admin-list{grid-template-columns:1fr}.cv-admin-toolbar,.cv-admin-queue-row{align-items:flex-start;flex-direction:column}.cv-admin-form-grid,.cv-admin-form-grid:has(label:nth-child(3)){grid-template-columns:1fr}.cv-admin-form{padding:17px}}
