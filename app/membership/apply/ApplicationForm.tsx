@@ -10,11 +10,12 @@ const categories = [
   ["descendant", "Descendant"],
   ["extended_family", "Extended family"],
   ["special_membership", "Special membership"],
-];
+] as const;
+type MembershipCategory = (typeof categories)[number][0];
 
 export default function ApplicationForm({ userId }: { userId: string }) {
   const router = useRouter();
-  const [category, setCategory] = useState("core_corbin");
+  const [category, setCategory] = useState<MembershipCategory>("core_corbin");
   const [relationship, setRelationship] = useState("");
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -49,7 +50,7 @@ export default function ApplicationForm({ userId }: { userId: string }) {
       <div className="cv-profile-section">
         <span className="eyebrow">01 / MEMBERSHIP CATEGORY</span>
         <label className="cv-profile-field">Select the category that best describes your relationship
-          <select value={category} onChange={(event) => setCategory(event.target.value)} required>
+          <select value={category} onChange={(event) => setCategory(event.target.value as MembershipCategory)} required>
             {categories.map(([value,label]) => <option key={value} value={value}>{label}</option>)}
           </select>
         </label>
