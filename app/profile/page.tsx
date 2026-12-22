@@ -17,7 +17,7 @@ export default async function ProfilePage() {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("display_name,preferred_name,city,region,country,bio,interests,skills,directory_visibility")
+    .select("display_name,preferred_name,city,region,country,bio,interests,skills,directory_visibility,generation_label,family_branch")
     .eq("id", user.id)
     .maybeSingle();
 
@@ -37,7 +37,7 @@ export default async function ProfilePage() {
           bio: profile?.bio ?? "",
           interests: profile?.interests ?? [],
           skills: profile?.skills ?? [],
-          directoryVisibility: profile?.directory_visibility ?? false,
+          directoryVisibility: profile?.directory_visibility ?? false,\n          generationLabel: profile?.generation_label ?? "",\n          familyBranch: profile?.family_branch ?? "",
         }}
       />
     </main>
