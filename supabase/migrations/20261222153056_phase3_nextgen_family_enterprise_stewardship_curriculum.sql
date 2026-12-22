@@ -1,0 +1,29 @@
+-- Recovered verbatim from the Supabase migration ledger.
+-- Version: 20261222153056
+-- Name: phase3_nextgen_family_enterprise_stewardship_curriculum
+
+
+do $$
+declare c uuid; m uuid;
+begin
+ insert into public.courses(school_id,slug,title,summary,description,min_age,max_age,estimated_hours,status,learning_objectives)
+ values('a074e977-8c99-4d90-b6cd-54f3d47b4e8c','family-enterprise-stewardship-and-governance','Family Enterprise Stewardship & Governance','Explore governance, risk, succession and responsible multigenerational leadership.','An advanced pathway for adults involved in family leadership or enterprise stewardship. It introduces the separation of family participation, legal ownership and decision authority, and emphasizes evidence, professional advice and accountable succession planning.',30,120,5,'published',array['Distinguish family membership, ownership, management and governance authority.','Understand governance documents and accountability.','Identify family and enterprise risks and practical controls.','Prepare for succession through documented development plans.','Use verified evidence and transparent reporting.'])
+ on conflict(slug) do update set title=excluded.title,summary=excluded.summary,description=excluded.description,min_age=excluded.min_age,max_age=excluded.max_age,estimated_hours=excluded.estimated_hours,status='published',learning_objectives=excluded.learning_objectives returning id into c;
+ insert into public.course_modules(course_id,title,summary,sort_order) select c,'Stewardship & Governance','Separate family, ownership, management and formal authority.',1 where not exists(select 1 from public.course_modules where course_id=c and sort_order=1);
+ select id into m from public.course_modules where course_id=c and sort_order=1;
+ insert into public.lessons(module_id,title,content_markdown,activity_markdown,duration_minutes,sort_order)
+ select m,x.title,x.body,x.activity,40,x.n from (values
+ (1,'Four Different Relationships to an Enterprise','Family membership, legal ownership, employment and governance authority are distinct. A person may be a family member without owning an entity, may own an interest without managing operations, or may be an employee without voting rights. Governing documents and applicable law determine rights attached to shares, units, offices and fiduciary roles.','Create a responsibility map for a hypothetical family company. List participation, ownership, management and governance separately. Identify which documents establish each relationship.'),
+ (2,'The Role of a Family Constitution','A family constitution is a governance framework that may describe shared values, participation, decision processes and the relationship between family and business systems. It does not automatically override company agreements, trusts, wills, statutes or other legal documents. Develop it collaboratively and obtain qualified legal review before adoption.','Draft questions a family constitution should answer. Mark which require family consensus and which require legal advice.'),
+ (3,'Controls and Accountable Decisions','Good governance uses clear responsibilities, documented decisions, conflict-of-interest disclosure, review dates and reliable records. Financial information should be scoped to the appropriate legal owner and verified from primary evidence. Independent review may be appropriate for decisions affecting multiple branches or related entities.','Design a decision log with the question, authority source, options considered, owner, conflicts disclosed, evidence and next review date.')
+ ) x(n,title,body,activity) where not exists(select 1 from public.lessons l where l.module_id=m and l.sort_order=x.n);
+ insert into public.course_modules(course_id,title,summary,sort_order) select c,'Succession & Continuity','Prepare people, systems and records for transitions across generations.',2 where not exists(select 1 from public.course_modules where course_id=c and sort_order=2);
+ select id into m from public.course_modules where course_id=c and sort_order=2;
+ insert into public.lessons(module_id,title,content_markdown,activity_markdown,duration_minutes,sort_order)
+ select m,x.title,x.body,x.activity,40,x.n from (values
+ (1,'Leadership Readiness','Succession is more than naming a replacement. It involves developing capability, documenting responsibilities, setting performance expectations and preparing for an orderly transfer of authority. A successor label in a planning register does not itself appoint a legal representative or transfer ownership.','Choose a hypothetical leadership role. Define five capabilities, two development experiences and an objective readiness-review method.'),
+ (2,'Estate and Business Continuity Records','Continuity planning may involve wills, trusts, powers of attorney, healthcare directives, beneficiary designations, shareholder agreements, insurance and business-continuity plans. Each document has a different purpose and legal effect. Keep originals and sensitive copies with the appropriate custodian; record only metadata in ordinary systems unless secure document storage is approved.','Create a checklist of documents a qualified estate attorney should discuss. Add an owner, custodian and review date without entering private document contents.'),
+ (3,'A Multigenerational Review Cycle','Long-term stewardship requires regular review. Families can periodically examine strategy, people development, asset records, risks, philanthropy and governance documents. Changes in law, family circumstances or business operations may require professional review and updated records.','Create an annual review calendar with a responsible owner, evidence source and review output for governance, insurance, estate coordination, NextGen development and business strategy.')
+ ) x(n,title,body,activity) where not exists(select 1 from public.lessons l where l.module_id=m and l.sort_order=x.n);
+end $$;
+

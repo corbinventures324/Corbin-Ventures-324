@@ -3,7 +3,7 @@
 Project: `kwvvvuszpdgawgjatwnw` (us-east-1, PostgreSQL 17)
 Last checked: 2026-12-22
 
-The live migration history currently contains 48 applied migrations. The migration inventory below is the remote ledger order, not a replacement for source migration SQL.
+The live migration history contains 50 applied migrations. The SQL files under `supabase/migrations/` are exact source-history copies recovered from the database migration ledger. Use them as the versioned source of truth for future reviewed schema changes.
 
 | Version | Migration |
 |---|---|
@@ -55,12 +55,14 @@ The live migration history currently contains 48 applied migrations. The migrati
 | `20261222154331` | `phase5_move_principal_rls_helper_to_private_schema` |
 | `20261222154809` | `phase1_grant_profile_generation_and_branch_columns` |
 | `20261222154827` | `phase3_align_guardian_consent_with_requester_relationship_direction` |
+| `20261222155119` | `phase1_lock_relationship_review_to_single_pending_transition` |
+| `20261222155849` | `phase3_align_admin_rpc_optional_fields_with_generated_types` |
 
 ## Schema source and deployment safety
 
 - `types/database.types.ts` is generated from the current live public schema and describes the current PostgREST-visible table and enum types.
-- The deployed project's historical migration SQL was applied through the connected Supabase migration service. This repository did not contain a `supabase/migrations` directory at the time of this inventory, so the complete historical SQL source has not been reconstructed here.
-- Do not run `supabase db push`, `db reset`, or a baseline migration against production from this repository until the historical SQL has been recovered or a reviewed baseline has been prepared and reconciled with the remote migration ledger.
+- The 50 historical SQL files were restored from `supabase_migrations.schema_migrations.statements` and stored with their recorded version and migration name.
+- Before running a future `supabase db push`, compare local and remote migration versions and review the proposed diff. Never reset or recreate the production database from a client workflow.
 - All client-facing public tables should retain row-level security. The `audit_logs` and `membership_invitations` tables are intentionally sealed and have no client policies.
 - Never commit Supabase service-role keys, database passwords, JWT signing secrets, or private family data.
 
