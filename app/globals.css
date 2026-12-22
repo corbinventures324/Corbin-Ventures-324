@@ -591,3 +591,14 @@ body{background:var(--cv-paper);color:var(--cv-ink);font-family:var(--cv-body)}
 .cv-division-ownership-note{max-width:1200px;margin:22px auto 0;padding-top:17px;border-top:1px solid rgba(202,177,124,.2);color:#b6bec4;font-size:11px;line-height:1.7}
 @media(max-width:900px){.cv-division-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.cv-division-overview-grid{grid-template-columns:1fr}.cv-public-division{min-height:0}}
+
+
+/* Principal role management */
+.cv-role-manager{margin:2.5rem 0}
+.cv-role-form{max-width:900px;margin-bottom:2.2rem}
+.cv-role-form-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:end}
+.cv-role-form-fields label{display:grid;gap:7px;color:#33414a;font-size:.86rem}
+.cv-role-form-fields select,.cv-role-form-fields input{width:100%;padding:.8rem;border:1px solid #d8dee5;border-radius:6px;background:#fff;color:#15202b;font:inherit}
+.cv-role-form-fields button{justify-self:start;border:0;border-radius:999px;background:#17212b;color:#fff;padding:.85rem 1.35rem;font:inherit;font-size:.9rem;cursor:pointer}
+.cv-role-form-fields button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:650px){.cv-role-form-fields{grid-template-columns:1fr}}
