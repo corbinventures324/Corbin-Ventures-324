@@ -26,6 +26,7 @@ export default async function Executive() {
       {(updates ?? []).length ? (updates ?? []).map((item)=><article className="cv-event" key={item.id}><h3>{item.title}</h3><p>{item.body}</p>{item.published_at && <small>{new Date(item.published_at).toLocaleDateString()}</small>}</article>) : <p className="cv-member-note">No executive updates have been published.</p>}
     </section>
     <p className="cv-member-note">Authorized role(s): {roles.filter((role)=>executiveRoles.includes(role)).join(", ")}</p>
-    <Link className="cv-member-link" href="/executive/admin">Open administration →</Link>\n    {roles.includes("principal")?<Link className="cv-member-link" href="/executive/roles">Manage operational roles →</Link>:null}
+    <Link className="cv-member-link" href="/executive/admin">Open administration →</Link>
+    {roles.includes("principal")?<Link className="cv-member-link" href="/executive/roles">Manage operational roles →</Link>:null}
   </main>;
 }
