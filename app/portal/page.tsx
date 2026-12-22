@@ -18,9 +18,10 @@ export default async function Portal() {
   ]);
   const firstName = profile?.preferred_name || profile?.display_name || "Member";
   const executiveRoles = ["principal", "executive_leadership", "family_administrator", "finance_administrator", "governance_administrator"];
-  const hasExecutiveAccess = (roleAssignments ?? []).some((assignment) =>
-    executiveRoles.includes(assignment.role) && (!assignment.expires_at || new Date(assignment.expires_at).getTime() > Date.now())
-  );
+  const activeRoles = (roleAssignments ?? []).filter((assignment) => !assignment.expires_at || new Date(assignment.expires_at).getTime() > Date.now()).map((assignment) => assignment.role);
+  const hasExecutiveAccess = activeRoles.some((role) => executiveRoles.includes(role));
+  const adminRoles = ["principal", "executive_leadership", "family_administrator", "governance_administrator", "nextgen_coordinator"];
+  const hasAdminAccess = activeRoles.some((role) => adminRoles.includes(role));
 
   return (
     <main className="wrap section cv-access-page">
@@ -35,6 +36,7 @@ export default async function Portal() {
         <Link href="/announcements"><span>05 / UPDATES</span><h2>Family updates</h2><p>Read approved announcements and updates for members.</p><b>Read updates →</b></Link>
         <Link href="/profile"><span>06 / IDENTITY</span><h2>My profile</h2><p>Manage your member details and directory visibility.</p><b>Manage profile →</b></Link>
         {hasExecutiveAccess && <Link href="/executive"><span>07 / LEADERSHIP</span><h2>Executive HQ</h2><p>Open restricted governance and enterprise oversight resources.</p><b>Open Executive HQ →</b></Link>}
+        {hasAdminAccess && <Link href="/executive/admin"><span>08 / OPERATIONS</span><h2>Administration</h2><p>Review member applications, manage curriculum and publish family communications.</p><b>Open administration →</b></Link>}
       </section>
       <p className="cv-member-note">Your access is governed by your active membership and the permissions assigned to your account. Executive access remains separately role-restricted.</p>
       <Link href="/auth/signout" className="cv-member-link">Sign out <span aria-hidden="true">→</span></Link>
