@@ -108,7 +108,7 @@ export default function AdminWorkspace(props:Props) {
           <label>Academy school<select name="school_id" required>{props.schools.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
           <div className="cv-admin-form-grid"><label>Course title<input name="title" required /></label><label>URL slug<input name="slug" required /></label></div>
           <label>Summary<input name="summary" required /></label><label>Description<textarea name="description" rows={3}/></label>
-          <div className="cv-admin-form-grid"><label>Minimum age<input type="number" name="min_age" min="6" max="24" defaultValue="12" required /></label><label>Maximum age<input type="number" name="max_age" min="6" max="24" defaultValue="18" required /></label><label>Estimated hours<input type="number" name="estimated_hours" step="0.5" min="0" /></label></div>
+          <div className="cv-admin-form-grid"><label>Minimum age<input type="number" name="min_age" min="5" max="120" defaultValue="12" required /></label><label>Maximum age<input type="number" name="max_age" min="5" max="120" defaultValue="18" required /></label><label>Estimated hours<input type="number" name="estimated_hours" step="0.5" min="0" /></label></div>
           <label>Learning objectives (one per line)<textarea name="learning_objectives" rows={3}/></label>
           <label>Publication<select name="status" defaultValue="draft"><option value="draft">Draft</option><option value="published">Publish now</option></select></label>
           <button type="submit" disabled={!!busy}>Save course</button>
