@@ -1,5 +1,3 @@
-"use client";
-
 const seats = [
   { number: "01", title: "Founding seat", detail: "Intended for the founder", status: "Pending family ratification", tone: "founder" },
   { number: "02", title: "Council seat", detail: "Founder nomination and family approval", status: "Unappointed", tone: "open" },
@@ -79,7 +77,7 @@ export default function GovernanceOverview() {
             </article>
           ))}
         </div>
-        <p className="cv-gov-caution">No Council appointments have been recorded here. The founder's initial seat and all other nominations remain subject to the founding family approval process.</p>
+        <p className="cv-gov-caution">No Council appointments have been recorded here. The founder&apos;s initial seat and all other nominations remain subject to the founding family approval process.</p>
       </div>
 
       <div className="cv-gov-block">
