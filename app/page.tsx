@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const ventures=[
   {name:"HiFi Wireless",type:"Technology",description:"Connectivity, devices and practical technology services.",tone:"hifi",initials:"HIFI",url:"https://www.hifiwireless.net"},
@@ -28,7 +29,7 @@ function VentureDetails({venture}:{venture:typeof ventures[number]}){
 export default function Home(){
  return <main className="cv-modern">
   <header className="cv-topbar">
-   <Link className="cv-wordmark" href="/" aria-label="The Corbin Family Legacy home"><span className="cv-mark">C</span><span>THE CORBIN FAMILY LEGACY</span></Link>
+   <Link className="cv-wordmark" href="/" aria-label="The Corbin Family Legacy home"><span className="cv-mark"><Image src="/corbin-seal-mark.svg" alt="" width={52} height={52} priority /></span><span>THE CORBIN FAMILY LEGACY</span></Link>
    <nav aria-label="Main navigation"><Link href="/about">Our approach</Link><Link href="/legacy">Generational wealth</Link><Link href="/portfolio">Ventures</Link><Link href="/nextgen">NextGen</Link><Link href="/events">Events</Link><Link href="/opportunities">Opportunities</Link><Link className="cv-nav-access" href="/login">Family access</Link></nav>
   </header>
   <section className="cv-hero">
