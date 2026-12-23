@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { getAuthRedirectUrl } from "@/utils/auth-redirect";
@@ -53,8 +54,9 @@ export default function RegisterForm() {
     return (
       <div className="cv-login-form" role="status">
         <h3>Check your email.</h3>
-        <p>We sent a verification link to <strong>{email}</strong>. Confirm your email address to finish creating your account.</p>
-        <p>After verification, sign in and submit your separate membership application. Private access remains restricted until approval.</p>
+        <p>If this address is eligible for a new account, a verification link will arrive at <strong>{email}</strong>. Confirm your email address to finish creating your account.</p>
+        <p>Already have an account? <Link href="/login">Sign in</Link> or <Link href="/forgot-password">reset your password</Link>.</p>
+        <p>After verification, submit your separate membership application. Private access remains restricted until approval.</p>
       </div>
     );
   }
