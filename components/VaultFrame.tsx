@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 
 const links = [
   { href: "/about", label: "Our philosophy" },
@@ -20,7 +21,7 @@ const links = [
 ];
 
 function Brand() {
-  return <Link className="vault-brand" href="/"><span className="brand-seal">C</span><span>THE CORBIN FAMILY LEGACY<small>ONE FAMILY · MULTIPLE GENERATIONS</small></span></Link>;
+  return <Link className="vault-brand" href="/"><span className="brand-seal"><Image src="/corbin-seal-mark.svg" alt="" width={46} height={46} priority /></span><span>THE CORBIN FAMILY LEGACY<small>ONE FAMILY · MULTIPLE GENERATIONS</small></span></Link>;
 }
 
 export default function VaultFrame({ children }: { children: ReactNode }) {
