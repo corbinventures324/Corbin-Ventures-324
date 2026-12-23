@@ -653,3 +653,89 @@ body{background:var(--cv-paper);color:var(--cv-ink);font-family:var(--cv-body)}
 .cv-legacy-teaser>a{grid-column:2;color:#8d754b;font-size:13px}
 @media(max-width:900px){.cv-legacy-asset-grid,.cv-legacy-legal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cv-legacy-tax,.cv-legacy-reality{grid-template-columns:1fr}}
 @media(max-width:600px){.cv-legacy-asset-grid,.cv-legacy-legal-grid,.cv-legacy-practice-list{grid-template-columns:1fr}.cv-legacy-teaser{grid-template-columns:1fr}.cv-legacy-teaser>a{grid-column:1}.cv-legacy-transfer{margin:0 -10px}}
+
+
+/* Unified Corbin identity: midnight navy, antique gold, and warm ivory. */
+:root{
+  --cv-midnight:#080d15;
+  --cv-navy:#101925;
+  --cv-navy-raised:#172332;
+  --cv-gold:#c49a4a;
+  --cv-gold-light:#f0d9a2;
+  --cv-ivory:#f4f0e7;
+  --cv-muted:#aeb6bf;
+  --gold:var(--cv-gold);
+  --gold-light:var(--cv-gold-light);
+  --black:var(--cv-midnight);
+}
+body{background:var(--cv-midnight);color:var(--cv-ivory)}
+.cv-mark,.brand-seal{
+  width:48px;height:48px;display:grid;place-items:center;flex:0 0 48px;
+  border:0;background:transparent;overflow:visible;
+}
+.cv-mark img,.brand-seal img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35))}
+.cv-wordmark,.vault-brand{color:var(--cv-ivory)}
+.cv-topbar,.interior-nav,.vault-nav{
+  background:rgba(8,13,21,.96);
+  border-bottom:1px solid rgba(196,154,74,.34);
+}
+.cv-topbar nav a:hover,.interior-nav nav a:hover,.vault-nav nav a:hover{color:var(--cv-gold-light)}
+.cv-nav-access,.interior-access-link,.access-link{
+  border-color:rgba(196,154,74,.55)!important;color:var(--cv-gold-light)!important;
+}
+.cv-button,.cv-button-light,.gold-button,.unlock-button{
+  background:linear-gradient(135deg,#f0d9a2 0%,#c49a4a 55%,#98702e 100%);
+  border:1px solid #f1dcae;color:#111820;
+}
+.cv-section-label,.cv-eyebrow,.cv-hero-foot,.cv-visual-caption,
+.cv-principle>span,.cv-public-division>span{color:var(--cv-gold-light)}
+.cv-modern,.site-interior{background:var(--cv-midnight);color:var(--cv-ivory)}
+.cv-statement,.cv-principles,.cv-portfolio,.cv-divisions-overview,
+.cv-nextgen,.cv-closing,.interior-content{
+  background-color:var(--cv-midnight);
+}
+.cv-legacy-teaser,.cv-nextgen{border-color:rgba(196,154,74,.26)}
+.cv-legacy-teaser{background:linear-gradient(120deg,#121d29,#0b121b);color:var(--cv-ivory)}
+.cv-legacy-teaser p,.cv-section-head>p,.cv-statement p{color:#b9c1c9}
+.cv-legacy-teaser h2 span,.cv-closing h2 span{color:var(--cv-gold-light)}
+.cv-principle,.cv-public-division,.cv-venture{
+  border-color:rgba(196,154,74,.3);
+}
+.cv-public-division{background:linear-gradient(145deg,#172332,#0d151f)}
+.cv-footer,.interior-footer{
+  background:#060a10;border-top:1px solid rgba(196,154,74,.32);
+}
+.interior-breadcrumb{color:#9da7b1}
+.interior-breadcrumb a{color:var(--cv-gold-light)}
+.interior-content h1,.interior-content h2,.interior-content h3{color:var(--cv-ivory)}
+.interior-content p{color:#b9c1c9}
+.interior-content .tile,.cv-legacy-card,.cv-legacy-stat{
+  background:linear-gradient(145deg,#172332,#101925);
+  border:1px solid rgba(196,154,74,.28);
+}
+.interior-content .tile h3,.cv-legacy-card h3,.cv-legacy-stat strong{color:var(--cv-gold-light)}
+.cv-legacy-definition,.cv-legacy-commitment,.cv-legacy-tax,.cv-legacy-reality,.cv-legacy-transfer{
+  background:linear-gradient(135deg,#172332,#0d151f);color:var(--cv-ivory);
+  border-color:rgba(196,154,74,.32);
+}
+.cv-legacy-section{border-color:rgba(196,154,74,.22)}
+.cv-legacy-card p,.cv-legacy-practice-list p,.cv-legacy-reality p{color:#b9c1c9}
+.cv-legacy-reality h2,.cv-legacy-stat span{color:var(--cv-ivory)}
+.cv-legacy-teaser>a,.cv-legacy-actions a,.cv-legacy-sources a,.cv-legacy-stat a{color:var(--cv-gold-light)}
+@media(max-width:760px){
+  .cv-mark,.brand-seal{width:42px;height:42px;flex-basis:42px}
+  .cv-topbar nav,.interior-nav nav{background:#0c1420}
+}
+
+
+/* Contrast pass: keep all shared brand surfaces readable. */
+.cv-topbar nav{color:#d8dde2}
+.cv-topbar nav a{color:#d8dde2}
+.cv-hero{background:#0b121b;color:var(--cv-ivory)}
+.cv-hero-copy h1{color:var(--cv-ivory)}
+.cv-hero-copy p{color:#c0c8cf}
+.cv-button,.cv-button-light{color:#111820!important}
+.cv-footer .cv-wordmark{color:var(--cv-ivory)!important}
+.cv-directory-card{background:linear-gradient(145deg,#172332,#101925)!important;color:var(--cv-ivory)!important;border-color:rgba(196,154,74,.3)!important}
+.cv-directory-card h2,.cv-directory-card h3,.cv-directory-card strong{color:var(--cv-ivory)!important}
+.cv-directory-card p,.cv-directory-card small,.cv-directory-card span{color:#b9c1c9}
