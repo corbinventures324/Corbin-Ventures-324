@@ -1,5 +1,5 @@
 -- Open account registration while keeping all private access approval-gated.
--- The founding Principal is bootstrapped only for the exact verified founder email.
+-- The founding Principal is bootstrapped only after the founder verifies email.
 
 create or replace function private.handle_new_user()
 returns trigger
@@ -15,7 +15,22 @@ begin
   )
   on conflict (id) do nothing;
 
-  if lower(coalesce(new.email, '')) = 'devaughncorbin@gmail.com' then
+  return new;
+end;
+$$;
+
+revoke all on function private.handle_new_user() from public, anon, authenticated;
+
+create or replace function private.bootstrap_verified_founder()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if old.email_confirmed_at is null
+     and new.email_confirmed_at is not null
+     and lower(coalesce(new.email, '')) = 'devaughncorbin@gmail.com' then
     insert into public.family_memberships (
       user_id, category, status, relationship_description,
       verified_by, verified_at, approved_at, joined_at
@@ -41,4 +56,11 @@ begin
 end;
 $$;
 
-revoke all on function private.handle_new_user() from public, anon, authenticated;
+revoke all on function private.bootstrap_verified_founder() from public, anon, authenticated;
+
+drop trigger if exists on_auth_user_confirmed_bootstrap_founder on auth.users;
+create trigger on_auth_user_confirmed_bootstrap_founder
+  after update of email_confirmed_at on auth.users
+  for each row
+  when (old.email_confirmed_at is null and new.email_confirmed_at is not null)
+  execute function private.bootstrap_verified_founder();
