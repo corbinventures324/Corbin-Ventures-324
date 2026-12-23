@@ -36,7 +36,7 @@ Learning is available throughout life. Age bands guide instructional design; the
 | Mentorship & Continuity | 60–79 | Continued learning, mentoring, institutional knowledge, community contribution and transition planning |
 | Legacy & Lifelong Learning | 80–120 | Meaningful learning, family stories, wisdom-sharing, historical preservation and continuity |
 
-Age pathways are instructional guidance. Course eligibility is checked using the published minimum and maximum ages and the learner's private date-of-birth record.
+Age pathways and each course's suggested age range are instructional guidance only. All published courses and lessons are free and publicly readable without an account, membership, age verification or enrollment.
 
 ## 4. Published course catalogue
 
@@ -160,7 +160,7 @@ At the time of this curriculum version, the Supabase catalogue contains:
 - 64 course modules;
 - 134 lessons, each with expanded teaching content and practical activity guidance.
 
-The platform retains its existing learner enrollment, lesson progress, private age verification and guardian-consent controls. The catalogue and learner interface are being aligned through the NextGen lifelong-learning development branch.
+The platform makes published course content publicly readable. Personal progress remains private to active family accounts, with guardian consent required for learners under 18. The catalogue and learner interface are being aligned through the NextGen lifelong-learning development branch.
 
 ---
 **Institutional principle:** A Corbin family member should be able to enter the academy at age five, return to it at any later age, and continue learning, building, mentoring and stewarding the family legacy throughout life.

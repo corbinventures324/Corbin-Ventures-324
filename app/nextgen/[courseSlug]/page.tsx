@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 import CourseEnrollmentButton from "./CourseEnrollmentButton";
 
@@ -83,42 +83,37 @@ const courseModulePresentation: Record<string, {title:string;summary:string}[]> 
 
 export default async function CoursePage({params}:{params:Promise<{courseSlug:string}>}) {
   const {courseSlug}=await params;const supabase=await createClient();
-  const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
-  const {data:membership}=await supabase.from("family_memberships").select("status").eq("user_id",user.id).maybeSingle();
-  if(membership?.status!=="active")redirect("/portal");
+  const {data:{user}}=await supabase.auth.getUser();
+  const {data:membership}=user?await supabase.from("family_memberships").select("status").eq("user_id",user.id).maybeSingle():{data:null};
+  const isActiveMember=membership?.status==="active";
   const {data:course}=await supabase.from("courses").select("id,school_id,slug,title,summary,description,min_age,max_age,estimated_hours,learning_objectives").eq("slug",courseSlug).eq("status","published").maybeSingle();
   if(!course)notFound();
-  const [{data:school},{data:privateDetails},{data:guardianConsents}]=await Promise.all([
+  const [{data:school},{data:privateDetails},{data:guardianConsents},{data:modules},{data:enrollment}]=await Promise.all([
     supabase.from("academy_schools").select("name").eq("id",course.school_id).maybeSingle(),
-    supabase.from("private_profile_details").select("date_of_birth").eq("user_id",user.id).maybeSingle(),
-    supabase.from("nextgen_guardian_consents").select("consent_scope").eq("learner_user_id",user.id).is("revoked_at",null),
+    user&&isActiveMember?supabase.from("private_profile_details").select("date_of_birth").eq("user_id",user.id).maybeSingle():Promise.resolve({data:null}),
+    user&&isActiveMember?supabase.from("nextgen_guardian_consents").select("consent_scope").eq("learner_user_id",user.id).is("revoked_at",null):Promise.resolve({data:[]}),
+    supabase.from("course_modules").select("id,title,summary,sort_order").eq("course_id",course.id).order("sort_order"),
+    user&&isActiveMember?supabase.from("course_enrollments").select("id,status,progress_percent").eq("user_id",user.id).eq("course_id",course.id).maybeSingle():Promise.resolve({data:null}),
   ]);
   const age=privateDetails?.date_of_birth?ageOnToday(privateDetails.date_of_birth):null;
-  const ageEligible=age!==null && age>=course.min_age && age<=course.max_age;
   const hasGuardianConsent=(guardianConsents??[]).some(consent=>consent.consent_scope?.includes("course_enrollment"));
-  const canEnroll=ageEligible && (age!>=18 || hasGuardianConsent);
-  const canAccessLessons=canEnroll;
-  const [{data:modules},{data:enrollment}]=await Promise.all([
-    supabase.from("course_modules").select("id,title,summary,sort_order").eq("course_id",course.id).order("sort_order"),
-    supabase.from("course_enrollments").select("id,status,progress_percent").eq("user_id",user.id).eq("course_id",course.id).maybeSingle(),
-  ]);
+  const canTrackProgress=!!user&&isActiveMember&&age!==null&&(age>=18||hasGuardianConsent);
   const moduleIds=(modules??[]).map(m=>m.id);
   const {data:lessons}=moduleIds.length?await supabase.from("lessons").select("id,module_id,title,duration_minutes,sort_order").in("module_id",moduleIds).order("sort_order"):{data:[]};
   const lessonIds=(lessons??[]).map(l=>l.id);
-  const {data:progress}=lessonIds.length?await supabase.from("lesson_progress").select("lesson_id,completed_at").eq("user_id",user.id).in("lesson_id",lessonIds).not("completed_at","is",null):{data:[]};
+  const {data:progress}=lessonIds.length&&enrollment&&user?await supabase.from("lesson_progress").select("lesson_id,completed_at").eq("user_id",user.id).in("lesson_id",lessonIds).not("completed_at","is",null):{data:[]};
   const completed=new Set((progress??[]).map(p=>p.lesson_id));
   const total=lessons?.length??0,done=completed.size,percent=total?Math.round(done/total*100):Number(enrollment?.progress_percent??0);
   return <main className="wrap section cv-interior-page">
     <div className="eyebrow"><Link href="/nextgen">CORBIN NEXTGEN</Link> / COURSE</div><h1>{course.title}</h1><p className="page-lead">{course.summary}</p>
-    <section className="cv-course-overview"><div><span className="eyebrow">LEARNING SCHOOL</span><strong>{school?.name ?? "Corbin Academy"}</strong></div><div><span className="eyebrow">GUIDANCE</span><strong>Ages {course.min_age}–{course.max_age}</strong></div><div><span className="eyebrow">ESTIMATED TIME</span><strong>{course.estimated_hours?`${course.estimated_hours} hours`:"Self-paced"}</strong></div></section>
+    <section className="cv-course-overview"><div><span className="eyebrow">LEARNING SCHOOL</span><strong>{school?.name ?? "Corbin Academy"}</strong></div><div><span className="eyebrow">GUIDANCE</span><strong>Suggested ages {course.min_age}–{course.max_age}</strong></div><div><span className="eyebrow">ESTIMATED TIME</span><strong>{course.estimated_hours?`${course.estimated_hours} hours`:"Self-paced"}</strong></div></section>
     {course.description?<p className="cv-course-description">{course.description}</p>:null}
     {course.learning_objectives?.length?<section className="cv-course-objectives"><span className="eyebrow">WHAT YOU WILL EXPLORE</span><ul>{course.learning_objectives.map((o:string)=><li key={o}>{o}</li>)}</ul></section>:null}
-    <section className="cv-course-progress"><div><span className="eyebrow">YOUR PROGRESS</span><strong>{enrollment ? String(percent)+"% complete" : "Not started"}</strong><p>{enrollment ? String(done)+" of "+String(total)+" lessons completed" : "Enrollment is needed to save progress and complete lessons."}</p></div><div className="cv-progress-track"><span style={{width:(enrollment?percent:0)+"%"}}/></div>{!enrollment && canEnroll?<CourseEnrollmentButton userId={user.id} courseId={course.id}/>:null}</section>
-    {!privateDetails?.date_of_birth?<div className="cv-age-access-notice"><strong>Private age details required.</strong><p>Set your date of birth in Profile settings to confirm this course age range. It is not displayed in the family directory.</p><Link href="/profile">Update private profile →</Link></div>:!ageEligible?<div className="cv-age-access-notice"><strong>This course is outside your age pathway.</strong><p>This course is designed for ages {course.min_age}–{course.max_age}. Browse the NextGen pathways for age-appropriate learning.</p><Link href="/nextgen">Review age pathways →</Link></div>:age!==null && age<18 && !hasGuardianConsent?<div className="cv-age-access-notice"><strong>Parent or guardian consent is required.</strong><p>A reviewed parent, adoptive-parent or guardian relationship and active consent are required before a learner under 18 can enroll.</p><Link href="/nextgen/guardian">Parent / guardian consent controls →</Link></div>:null}
+    <section className="cv-course-progress"><div><span className="eyebrow">FREE PUBLIC TRAINING</span><strong>Open to everyone</strong><p>No payment, membership, age verification or enrollment is required to read the lessons.</p></div>{canTrackProgress?<div><span className="eyebrow">YOUR PROGRESS</span><strong>{enrollment?String(percent)+"% complete":"Not started"}</strong><p>{enrollment?String(done)+" of "+String(total)+" lessons completed":"Start tracking progress with your family account."}</p>{!enrollment&&user?<CourseEnrollmentButton userId={user.id} courseId={course.id}/>:null}</div>:null}</section>
     <section className="cv-course-curriculum"><div className="cv-section-label">COURSE CURRICULUM</div><h2>Learn step by step.</h2>
       {(modules??[]).map((module,index)=>{const list=(lessons??[]).filter(l=>l.module_id===module.id);const presentation=courseModulePresentation[course.slug]?.[index];return <article className="cv-course-module" key={module.id}>
-        <div className="cv-course-module-head"><div><span className="eyebrow">MODULE {String(index+1).padStart(2,"0")}</span><h3>{presentation?.title??module.title}</h3>{(presentation?.summary??module.summary)?<p>{presentation?.summary??module.summary}</p>:null}</div><small>{canAccessLessons?String(list.length)+" lessons":"Age / guardian check required"}</small></div>
-        {list.map(lesson=><div className="cv-course-lesson-row" key={lesson.id}><div><span className={completed.has(lesson.id)?"cv-lesson-check is-complete":"cv-lesson-check"}>{completed.has(lesson.id)?"✓":""}</span><div><strong>{lesson.title}</strong><small>{lesson.duration_minutes?`${lesson.duration_minutes} minutes`:"Self-paced"}</small></div></div>{enrollment && canAccessLessons?<Link href={`/nextgen/${course.slug}/lesson/${lesson.id}`}>Open lesson →</Link>:<span className="cv-lesson-locked">{canAccessLessons?"Enroll to begin":"Age and guardian check required"}</span>}</div>)}
+        <div className="cv-course-module-head"><div><span className="eyebrow">MODULE {String(index+1).padStart(2,"0")}</span><h3>{presentation?.title??module.title}</h3>{(presentation?.summary??module.summary)?<p>{presentation?.summary??module.summary}</p>:null}</div><small>{String(list.length)+" lessons"}</small></div>
+        {list.map(lesson=><div className="cv-course-lesson-row" key={lesson.id}><div><span className={completed.has(lesson.id)?"cv-lesson-check is-complete":"cv-lesson-check"}>{completed.has(lesson.id)?"✓":""}</span><div><strong>{lesson.title}</strong><small>{lesson.duration_minutes?`${lesson.duration_minutes} minutes`:"Self-paced"}</small></div></div><Link href={`/nextgen/${course.slug}/lesson/${lesson.id}`}>Open free lesson →</Link></div>)}
       </article>})}
       {!modules?.length?<p className="cv-member-note">This course does not have published modules yet.</p>:null}
     </section><Link className="cv-member-link" href="/nextgen">← Back to all courses</Link>
