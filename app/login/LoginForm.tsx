@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 
@@ -9,11 +10,11 @@ export default function LoginForm() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); setBusy(true); setError("");
+    event.preventDefault(); setBusy(true); setError(""); setSent(false);
     try {
       const supabase = createClient();
       const { error: authError } = await supabase.auth.signInWithOtp({
-        email: email.trim(),
+        email: email.trim().toLowerCase(),
         options: { shouldCreateUser: false, emailRedirectTo: `${window.location.origin}/auth/callback?next=/portal` },
       });
       if (authError) throw authError;
@@ -25,8 +26,9 @@ export default function LoginForm() {
     <label htmlFor="member-email">Email address</label>
     <input id="member-email" type="email" autoComplete="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" />
     <button type="submit" disabled={busy}>{busy ? "Sending secure link…" : "Send secure sign-in link"}</button>
-    {sent && <p role="status">If this address is eligible for access, a sign-in link has been sent. Check your inbox.</p>}
+    {sent && <p role="status">If an account exists for this address, a sign-in link has been sent. Check your inbox.</p>}
     {error && <p role="alert">{error}</p>}
-    <small>Access is limited to approved, active family members. A sign-in link does not grant membership.</small>
+    <small>Only approved, active family members can enter the private member environment.</small>
+    <p className="cv-login-register">New to the family platform? <Link href="/register">Create an account and apply for membership</Link>.</p>
   </form>;
 }
