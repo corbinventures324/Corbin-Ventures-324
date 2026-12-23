@@ -1,15 +1,6 @@
 import Link from "next/link";
 import { createClient } from "@/utils/supabase/server";
 
-function ageOnToday(value:string) {
-  const birth=new Date(value+"T00:00:00.000Z");
-  const now=new Date();
-  let age=now.getUTCFullYear()-birth.getUTCFullYear();
-  const beforeBirthday=now.getUTCMonth()<birth.getUTCMonth() || (now.getUTCMonth()===birth.getUTCMonth() && now.getUTCDate()<birth.getUTCDate());
-  if(beforeBirthday) age--;
-  return age;
-}
-
 export default async function NextGen() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
