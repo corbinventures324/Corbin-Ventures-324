@@ -910,3 +910,6 @@ body{background:var(--cv-midnight);color:var(--cv-ivory)}
 @media(prefers-reduced-motion:reduce){
   .cv-modern .cv-venture,.cv-portfolio-page .cv-business-card{transition:none;transform:none}
 }
+
+/* Keep the inset glass highlight visible above the hero photograph. */
+.cv-modern .cv-hero-photo:after{display:block}
