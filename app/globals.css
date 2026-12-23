@@ -726,3 +726,16 @@ body{background:var(--cv-midnight);color:var(--cv-ivory)}
   .cv-mark,.brand-seal{width:42px;height:42px;flex-basis:42px}
   .cv-topbar nav,.interior-nav nav{background:#0c1420}
 }
+
+
+/* Contrast pass: keep all shared brand surfaces readable. */
+.cv-topbar nav{color:#d8dde2}
+.cv-topbar nav a{color:#d8dde2}
+.cv-hero{background:#0b121b;color:var(--cv-ivory)}
+.cv-hero-copy h1{color:var(--cv-ivory)}
+.cv-hero-copy p{color:#c0c8cf}
+.cv-button,.cv-button-light{color:#111820!important}
+.cv-footer .cv-wordmark{color:var(--cv-ivory)!important}
+.cv-directory-card{background:linear-gradient(145deg,#172332,#101925)!important;color:var(--cv-ivory)!important;border-color:rgba(196,154,74,.3)!important}
+.cv-directory-card h2,.cv-directory-card h3,.cv-directory-card strong{color:var(--cv-ivory)!important}
+.cv-directory-card p,.cv-directory-card small,.cv-directory-card span{color:#b9c1c9}
