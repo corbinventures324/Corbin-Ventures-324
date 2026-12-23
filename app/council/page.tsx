@@ -1,6 +1,8 @@
 import {redirect} from "next/navigation";
 import {createClient} from "@/utils/supabase/server";
 import CouncilWorkspace,{type CouncilDocument,type CouncilMeeting,type Consultation,type Response} from "./CouncilWorkspace";
+import GovernanceOverview from "./GovernanceOverview";
+import "./governance-overview.css";
 const viewRoles=["principal","executive_leadership","family_administrator","governance_administrator"];
 export default async function CouncilPage(){
  const supabase=await createClient();const{data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
@@ -17,7 +19,8 @@ export default async function CouncilPage(){
   supabase.from("council_consultation_responses").select("id,consultation_id,respondent_user_id,response_value,comments,submitted_at")
  ]);
  const error=docError||meetingError||consultationError||responseError;
- return <main className="wrap section cv-interior-page"><div className="eyebrow">CORBIN FAMILY COUNCIL / GOVERNANCE & STRATEGY</div><h1>One family voice.<br/><em>Clear standards.</em></h1><p className="page-lead">A private governance workspace for documenting family principles, meetings, proposals and non-binding consultations—designed to support a future family constitution and a responsible decision process.</p>
- {error?<div className="access-panel"><h2>Council workspace unavailable</h2><p>One or more governance records could not be loaded under the current permissions.</p></div>:<CouncilWorkspace userId={user.id} documents={(documents??[]) as CouncilDocument[]} meetings={(meetings??[]) as CouncilMeeting[]} consultations={(consultations??[]) as Consultation[]} responses={(responses??[]) as Response[]} canManage={canManage} canApprove={canApprove} canViewResults={canViewResults}/>}
+ return <main className="wrap section cv-interior-page"><div className="eyebrow">CORBIN FAMILY COUNCIL / GOVERNANCE & STRATEGY</div><h1>Governance.<br/><em>Built for generations.</em></h1><p className="page-lead">The institutional workspace for family governance, constitutional records, meetings, committee work and long-term leadership continuity.</p>
+  <GovernanceOverview/>
+  {error?<div className="access-panel"><h2>Council workspace unavailable</h2><p>One or more governance records could not be loaded under the current permissions.</p></div>:<CouncilWorkspace userId={user.id} documents={(documents??[]) as CouncilDocument[]} meetings={(meetings??[]) as CouncilMeeting[]} consultations={(consultations??[]) as Consultation[]} responses={(responses??[]) as Response[]} canManage={canManage} canApprove={canApprove} canViewResults={canViewResults}/>}
  </main>;
 }
