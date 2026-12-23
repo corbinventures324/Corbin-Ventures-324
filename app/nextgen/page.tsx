@@ -32,6 +32,8 @@ export default async function NextGen() {
   const hasGuardianConsent=(guardianConsents??[]).some(c=>c.consent_scope?.includes("course_enrollment"));
   const lessonAccessPending=age===null || (age<18 && !hasGuardianConsent);
   const schoolNames=new Map((schools??[]).map(s=>[s.id,s.name]));
+  const schoolCourseCounts=new Map<string,number>();
+  for(const course of courses??[])schoolCourseCounts.set(course.school_id,(schoolCourseCounts.get(course.school_id)??0)+1);
   const enrollMap=new Map((enrollments??[]).map(e=>[e.course_id,e]));
   const courseIds=(courses??[]).map(c=>c.id);
   const {data:modules}=courseIds.length?await supabase.from("course_modules").select("id,course_id").in("course_id",courseIds):{data:[]};
@@ -45,17 +47,32 @@ export default async function NextGen() {
   return <main className="wrap section cv-interior-page">
     <div className="eyebrow">03 / CORBIN NEXTGEN</div><h1>Prepare for a future<br/>you can <em>shape.</em></h1>
     <p className="page-lead">A structured learning environment for building practical understanding, confidence and informed decision-making—from early money habits through enterprise leadership and family stewardship.</p>
-    <section className="nextgen-banner cv-nextgen-banner"><div className="eyebrow">LEARNING · LEADERSHIP · OPPORTUNITY</div><h2>Start with the tools.<br/>Grow into the possibility.</h2><p>Explore age-guided learning in financial foundations, entrepreneurship, education planning, leadership and enterprise.</p></section>
-    <section className="cv-learning-overview">
-      <div><span className="eyebrow">YOUR LEARNING</span><strong>{enrollments?.length??0}</strong><p>Courses started</p></div>
+    <section className="nextgen-banner cv-nextgen-banner"><div className="eyebrow">LEARNING · LEADERSHIP · OPPORTUNITY</div><h2>Start with the tools.<br/>Grow into the possibility.</h2><p>A lifelong learning institution for family members ages 5–120, with pathways in financial capability, entrepreneurship, education, enterprise, leadership and legacy.</p></section>
+    <section className="cv-learning-overview cv-nextgen-stat-grid">
+      <div><span className="eyebrow">ACADEMIC SCHOOLS</span><strong>{schools?.length??0}</strong><p>Connected areas of learning</p></div>
+      <div><span className="eyebrow">AGE PATHWAYS</span><strong>{pathways?.length??0}</strong><p>Learning from ages 5–120</p></div>
       <div><span className="eyebrow">PUBLISHED CURRICULUM</span><strong>{courses?.length??0}</strong><p>Available courses</p></div>
       <div><span className="eyebrow">LESSON LIBRARY</span><strong>{lessons?.length??0}</strong><p>Lessons available</p></div>
+      <div><span className="eyebrow">YOUR LEARNING</span><strong>{enrollments?.length??0}</strong><p>Courses started</p></div>
     </section>
     {!privateDetails?.date_of_birth?<div className="cv-age-access-notice"><strong>Complete your private age details.</strong><p>Enter your date of birth in Profile settings to identify the appropriate learning pathway. This date is not displayed in the family directory.</p><Link href="/profile">Open private profile settings →</Link></div>:null}
     {currentPathway?<div className="cv-age-access-notice"><strong>Your current pathway: {currentPathway.label}</strong><p>{age!==null && age<18 && !hasGuardianConsent?"A parent or guardian must record consent before you can enroll in a course.":"Courses are available according to their published age range and your enrollment permissions."}</p>{age!==null && age<18 && !hasGuardianConsent?<Link href="/nextgen/guardian">Parent / guardian consent information →</Link>:null}</div>:null}
+    <section className="cv-nextgen-schools">
+      <div className="cv-section-label">THE EIGHT ACADEMIC SCHOOLS</div>
+      <h2>One academy. Eight connected schools.</h2>
+      <p className="cv-member-note">Explore the academic areas that support personal capability, financial confidence, enterprise, leadership and the preservation of family knowledge.</p>
+      <div className="cv-nextgen-school-grid">
+        {(schools??[]).map((school,index)=><article className="cv-nextgen-school-card" key={school.id}>
+          <div className="cv-nextgen-school-top"><span>SCHOOL {String(index+1).padStart(2,"0")}</span><small>{schoolCourseCounts.get(school.id)??0} courses</small></div>
+          <h3>{school.name}</h3>
+          <p>{school.description}</p>
+          <small>{schoolCourseCounts.get(school.id)??0} published learning paths</small>
+        </article>)}
+      </div>
+    </section>
     <section className="cv-nextgen-pathways">
-      <div className="cv-section-label">THE NEXTGEN AGE PATHWAYS</div><h2>Learning for every stage.</h2>
-      <p className="cv-member-note">Age bands are guidance for curriculum design. Course access is checked against the course&apos;s published minimum and maximum age.</p>
+      <div className="cv-section-label">THE NINE LIFELONG AGE PATHWAYS</div><h2>Learning for every stage.</h2>
+      <p className="cv-member-note">Pathways guide the sequence and teaching approach. Individual course access still follows the published age range, private age verification and guardian-consent rules for learners under 18.</p>
       <div className="cv-pathway-grid">
         {(pathways??[]).map((pathway,index)=>{
           const relevant=(courses??[]).filter(c=>c.max_age>=pathway.min_age && (pathway.max_age===null || c.min_age<=pathway.max_age));
