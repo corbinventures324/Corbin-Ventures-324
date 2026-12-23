@@ -1,4 +1,29 @@
 import Link from "next/link";
 import LoginForm from "./LoginForm";
 
-export default function Login(){return <main className="wrap section cv-access-page"><div className="eyebrow">THE CORBIN FAMILY LEGACY / PRIVATE ENVIRONMENT</div><h1>A private space<br/>for <em>family progress.</em></h1><p className="page-lead">A secure place to learn, connect, discover opportunities and support the long-term work of the family enterprise.</p><section className="cv-access-intro"><div><span className="eyebrow">MEMBER ACCESS</span><h2>Built around trust.<br/>Designed with purpose.</h2><p>Sign in with a one-time email link. New applicants can create an account and submit a membership application; private access remains restricted until approval.</p><LoginForm /></div><div className="cv-access-status"><span className="cv-status-dot"/><span>PRIVATE ENVIRONMENT</span><strong>Identity verification enabled</strong><small>Member access remains subject to an active membership record and database permissions.</small></div></section><section className="cv-access-steps"><article><span>01</span><h3>Verify identity</h3><p>Confirm the email address through a secure, one-time sign-in link.</p></article><article><span>02</span><h3>Apply for membership</h3><p>New accounts remain pending until an authorized administrator approves the application.</p></article><article><span>03</span><h3>Protect information</h3><p>Database policies continue to control which records each member can access.</p></article></section><div className="cv-access-bottom"><p>New applicant? <Link href="/register">Create an account</Link>.</p><Link href="/">Return to The Corbin Family Legacy <span aria-hidden="true">→</span></Link></div></main>}
+export default function Login() {
+  return (
+    <main className="wrap section cv-access-page">
+      <div className="eyebrow">THE CORBIN FAMILY LEGACY / PRIVATE ENVIRONMENT</div>
+      <h1>Welcome<br /> <em>back.</em></h1>
+      <p className="page-lead">Sign in to continue to the Corbin family platform.</p>
+      <section className="cv-access-intro">
+        <div>
+          <span className="eyebrow">MEMBER ACCESS</span>
+          <h2>Sign in to your account.</h2>
+          <LoginForm />
+        </div>
+        <div className="cv-access-status">
+          <span className="cv-status-dot" />
+          <span>PRIVATE ENVIRONMENT</span>
+          <strong>Membership approval remains separate</strong>
+          <small>Signing in verifies your identity. Access to private family resources still requires an active membership and the appropriate permissions.</small>
+        </div>
+      </section>
+      <div className="cv-access-bottom">
+        <p>New here? <Link href="/register">Create an account</Link>.</p>
+        <Link href="/">Return to The Corbin Family Legacy <span aria-hidden="true">→</span></Link>
+      </div>
+    </main>
+  );
+}
