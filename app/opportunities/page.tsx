@@ -12,7 +12,7 @@ const money = (min: number | null, max: number | null, period: string | null) =>
 export default async function Opportunities({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams;
   const supabase = await createClient();
-  const { data: listings, error } = await supabase
+  const { data: listings, error } = await (supabase as any)
     .from("opportunities")
     .select("id,title,summary,description,category,employer,location_type,city,region,country,min_age,max_age,pay_min,pay_max,pay_period,employment_type,schedule,experience_level,school_friendly,application_url,source_url,source_name,listing_kind,last_verified_at,expires_at,featured")
     .eq("status", "published")
