@@ -62,7 +62,7 @@
 .cv-wealth-callout h3{font-size:1.35rem;letter-spacing:-.025em;margin:9px 0}
 .cv-wealth-callout>p{font-size:.88rem;line-height:1.75;color:#4e5e6c;margin:8px 0 0}
 .cv-institution-distinction{border-left:3px solid #527d9e}
-.cv-provider-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:26px 0}
+.cv-provider-directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0}
 .cv-directory-column{padding:20px;border:1px solid var(--border,#dce2e8);border-radius:16px;background:var(--card,#fff)}
 .cv-directory-column h3{font-size:1.1rem;letter-spacing:-.02em;margin:9px 0 13px}
 .cv-directory-column>a{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--border,#e7eaee);text-decoration:none;color:inherit}

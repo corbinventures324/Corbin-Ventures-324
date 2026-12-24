@@ -234,6 +234,12 @@ const brokerageLinks = [
   { name: "E*TRADE", href: "https://us.etrade.com/", note: "Self-directed brokerage and retirement accounts" }
 ];
 
+const investmentBankLinks = [
+  { name: "J.P. Morgan", href: "https://www.jpmorgan.com/investment-banking", note: "Mergers and acquisitions, capital markets and corporate finance" },
+  { name: "Goldman Sachs", href: "https://www.goldmansachs.com/what-we-do/investment-banking", note: "Corporate advisory, M&A and capital solutions" },
+  { name: "Morgan Stanley", href: "https://www.morganstanley.com/what-we-do/investment-banking/", note: "Investment banking, capital raising and strategic advisory" }
+];
+
 function dateLabel(value: string | null) {
   if (!value) return "Date not listed";
   return new Date(value).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
@@ -356,6 +362,12 @@ export default async function LegacyWealthPage() {
             <div className="cv-section-label">BROKERAGE AND RETIREMENT PROVIDERS</div>
             <h3>Study the fees and the service.</h3>
             {brokerageLinks.map((item) => <a href={item.href} target="_blank" rel="noopener noreferrer" key={item.name}><span><strong>{item.name}</strong><small>{item.note}</small></span><span aria-hidden="true">↗</span></a>)}
+          </div>
+          <div className="cv-directory-column">
+            <div className="cv-section-label">INVESTMENT BANKING & CAPITAL MARKETS</div>
+            <h3>Explore institutional finance.</h3>
+            <p>These firms advise corporations, institutions and governments on capital raising, mergers, acquisitions and major transactions. They are not ordinary personal brokerage accounts or consumer checking promotions.</p>
+            {investmentBankLinks.map((item) => <a href={item.href} target="_blank" rel="noopener noreferrer" key={item.name}><span><strong>{item.name}</strong><small>{item.note}</small></span><span aria-hidden="true">↗</span></a>)}
           </div>
         </div>
 
