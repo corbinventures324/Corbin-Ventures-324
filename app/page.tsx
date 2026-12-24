@@ -22,7 +22,6 @@ const principles=[
   {number:"02",title:"Enterprise",copy:"Ownership turns ideas into value through initiative, discipline and collaboration."},
   {number:"03",title:"Generational progress",copy:"We build systems, relationships and resources that give the next generation a stronger starting point."}
 ];
-const heroImage="https://d8j0ntlcm91z4.cloudfront.net/user_3MABmAJHjVJZ6fQO0DVZrjPoiWZ/hf_20261221_225937_b185006d-a975-4f75-ba5e-3cea780f5d46.c42c0d9efcc2ea401ff38af3ef3106d90f61be023ecaaa2add4cc1b54b673efc.png";
 
 function VentureDetails({venture}:{venture:Venture}){
   return <><div className="cv-venture-art"><span>{venture.initials}</span></div><div className="cv-venture-copy"><small>{venture.type}</small><h3>{venture.name}</h3><p>{venture.description}</p><div className="cv-venture-links">{venture.links?.length?venture.links.map(link=><a className="cv-learn" href={link.url} target="_blank" rel="noopener noreferrer" key={link.url}>{link.label}<span aria-hidden="true">↗</span></a>):<Link className="cv-learn" href="/portfolio">Explore venture <span aria-hidden="true">→</span></Link>}</div></div></>;
@@ -36,7 +35,7 @@ export default function Home(){
   </header>
   <section className="cv-hero">
    <div className="cv-hero-copy"><div className="cv-eyebrow">A MULTIGENERATIONAL FAMILY INSTITUTION</div><h1>Build what<br/>moves us <span>forward.</span></h1><p>Education. Enterprise. Opportunity. One family. One vision. Multiple generations. A legacy beyond our lifetime.</p><div className="cv-actions"><Link className="cv-button" href="/about">Discover the family legacy</Link><Link className="cv-text-link" href="/portfolio">Explore the portfolio</Link></div></div>
-   <div className="cv-hero-visual cv-hero-photo" style={{backgroundImage:`linear-gradient(180deg,rgba(13,18,23,.04) 35%,rgba(13,18,23,.62) 100%),url("${heroImage}")`}} role="img" aria-label="Contemporary luxury headquarters atrium with glass, stone and natural light"><div className="cv-visual-caption">THE CORBIN FAMILY LEGACY <span>EST. 2026</span></div></div>
+   <div className="cv-hero-visual cv-hero-photo" role="img" aria-label="Warm architectural composition in the Corbin family heritage palette"><div className="cv-visual-caption">THE CORBIN FAMILY LEGACY <span>EST. 2026</span></div></div>
    <div className="cv-hero-foot"><span>BETTER EVERY DAY. SMARTER EVERY DAY.</span><span>STRONGER EVERY GENERATION.</span></div>
   </section>
   <section className="cv-statement"><div className="cv-section-label">THE BIGGER PICTURE</div><div><h2>More than a portfolio.<br/><span>A platform for progress.</span></h2><p>The Corbin Family Legacy brings family development, independent ventures and shared opportunity into one long-term vision. Six coordinated divisions give the family a clear structure for learning, building, stewarding resources and preparing future generations.</p></div></section>
