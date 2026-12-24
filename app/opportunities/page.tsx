@@ -27,7 +27,7 @@ const formatDate = (value: string | null) => {
   });
 };
 
-const kindLabel = (kind: string) => ({
+const kindLabels: Record<string, string> = {
   job: "Employment",
   internship: "Internship",
   apprenticeship: "Apprenticeship",
@@ -36,7 +36,9 @@ const kindLabel = (kind: string) => ({
   hbcu_opportunity: "HBCU Opportunity",
   college_course: "College Course",
   trade_training: "Trade & Technical Training",
-}[kind] ?? "Opportunity");
+};
+
+const kindLabel = (kind: string) => kindLabels[kind] ?? "Opportunity";
 
 export default async function Opportunities({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams;
