@@ -91,6 +91,112 @@ export default function About() {
         </p>
       </section>
 
+      <section className="interior-feature-row">
+        <div>
+          <div className="eyebrow">THE CORBIN STANDARD</div>
+          <h2>What it means<br /><em>to be a Corbin.</em></h2>
+        </div>
+        <p>
+          Being a Corbin is more than carrying a family name. It means carrying a responsibility: to treat one another with love, uphold our word, respect the dignity of others, protect the family bond and contribute something meaningful to the generations that follow. Our name should stand for character before status, service alongside success, and the discipline to do what is right even when no one is watching.
+        </p>
+      </section>
+
+      <section className="interior-feature-row">
+        <div>
+          <div className="eyebrow">OUR FAMILY VALUES</div>
+          <h2>The principles<br /><em>that hold us together.</em></h2>
+        </div>
+        <p>
+          These values are not slogans or privileges reserved for a few. They are standards every member is encouraged to practice, teach and pass forward. They shape how we treat family, how we conduct business, how we resolve disagreements and how we represent the Corbin name in the world.
+        </p>
+      </section>
+
+      <section className="interior-grid">
+        <article className="interior-card">
+          <span>01 / LOVE</span>
+          <h3>Lead with love.</h3>
+          <p>Show genuine care, compassion and patience. Make room for one another, protect the well-being of the family and let love guide our actions without excusing harmful behavior.</p>
+        </article>
+        <article className="interior-card">
+          <span>02 / HONOR</span>
+          <h3>Keep your word.</h3>
+          <p>Act in a way that brings dignity to the family name. Be accountable for your choices, recognize those who came before us and do not trade principle for convenience.</p>
+        </article>
+        <article className="interior-card">
+          <span>03 / RESPECT</span>
+          <h3>Recognize every person's dignity.</h3>
+          <p>Listen, speak thoughtfully, respect differences and treat elders, children, relatives, partners and neighbors with consideration. Respect is earned through conduct and given through basic human dignity.</p>
+        </article>
+        <article className="interior-card">
+          <span>04 / INTEGRITY</span>
+          <h3>Do right when it is difficult.</h3>
+          <p>Be truthful, transparent and consistent. Keep family and business dealings ethical, own mistakes, honor commitments and never use the family name to excuse wrongdoing.</p>
+        </article>
+        <article className="interior-card">
+          <span>05 / FAMILY</span>
+          <h3>Protect the bond. Build the future.</h3>
+          <p>Make time for one another, preserve our stories and traditions, support each other's growth and create a family culture where every generation has a place and a responsibility.</p>
+        </article>
+        <article className="interior-card">
+          <span>06 / LOYALTY</span>
+          <h3>Stand together with principle.</h3>
+          <p>Be dependable and present through both achievement and hardship. Loyalty means honest support and accountability—not silence, blind allegiance or protecting conduct that harms others.</p>
+        </article>
+        <article className="interior-card">
+          <span>07 / OWNERSHIP</span>
+          <h3>Take responsibility. Build assets.</h3>
+          <p>Own our decisions, our education and our future. Pursue businesses, property, knowledge and productive assets, while understanding that ownership brings duties to manage, protect and develop what we hold.</p>
+        </article>
+        <article className="interior-card">
+          <span>08 / POWER</span>
+          <h3>Build power with purpose.</h3>
+          <p>We understand power as the ability to shape our future through knowledge, economic ownership, strong institutions, collective action and capable leadership. Power is not domination; it is agency, protection and the capacity to create opportunity.</p>
+        </article>
+      </section>
+
+      <section className="interior-feature-row">
+        <div>
+          <div className="eyebrow">BLACK EXCELLENCE</div>
+          <h2>Excellence is a practice.<br /><em>Progress is shared.</em></h2>
+        </div>
+        <p>
+          We honor the breadth of Black achievement and the generations who built businesses, schools, professional networks, cultural institutions, movements and communities—often while facing barriers designed to limit their opportunity. Black excellence, to us, is not perfection or comparison. It is the pursuit of knowledge, mastery, creativity, self-determination and meaningful contribution, while opening doors for others.
+        </p>
+      </section>
+
+      <section className="interior-grid">
+        <article className="interior-card">
+          <span>EDUCATION & WISDOM</span>
+          <h3>Stay curious. Become capable.</h3>
+          <p>Value learning at every age, financial literacy, critical thinking, cultural knowledge and the wisdom to make informed decisions.</p>
+        </article>
+        <article className="interior-card">
+          <span>DISCIPLINE & RESILIENCE</span>
+          <h3>Prepare, persist and adapt.</h3>
+          <p>Practice consistency, patience and courage. Learn from setbacks without allowing them to define the limits of our future.</p>
+        </article>
+        <article className="interior-card">
+          <span>SELF-DETERMINATION</span>
+          <h3>Shape our own direction.</h3>
+          <p>Develop the confidence, skills and resources to make independent choices, create opportunity and participate fully in decisions that affect our lives.</p>
+        </article>
+        <article className="interior-card">
+          <span>ENTREPRENEURSHIP & INNOVATION</span>
+          <h3>Create, solve and build.</h3>
+          <p>Encourage enterprise, invention, professional excellence and the thoughtful use of technology to solve real problems and create lasting value.</p>
+        </article>
+        <article className="interior-card">
+          <span>CULTURE & IDENTITY</span>
+          <h3>Know our story. Carry it forward.</h3>
+          <p>Honor Black history, heritage, art, traditions and contributions while making space for new ideas and the voices of future generations.</p>
+        </article>
+        <article className="interior-card">
+          <span>SERVICE & COLLECTIVE UPLIFT</span>
+          <h3>Make progress reach further.</h3>
+          <p>Mentor, collaborate, invest in community and use our skills and resources to help create opportunity beyond our immediate household.</p>
+        </article>
+      </section>
+
       <section className="interior-grid">
         <article className="interior-card">
           <span>HISTORY</span>
