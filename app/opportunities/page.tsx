@@ -133,7 +133,7 @@ export default async function Opportunities({ searchParams }: { searchParams: Se
       <p className="page-lead">The suggested age or eligibility requirements belong to the provider, not Corbin NextGen. Browse freely and confirm requirements before registering.</p>
 
       <nav className="cv-opportunity-paths" aria-label="Opportunity pathways">
-        <a className="cv-opportunity-path" href="/opportunities?kind=job">
+        <Link className="cv-opportunity-path" href="/opportunities?kind=job">
           <strong>Jobs & Internships</strong>
           <span>First jobs, career moves, paid internships and remote roles.</span>
         </a>
