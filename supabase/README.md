@@ -1,9 +1,9 @@
 # Supabase database inventory
 
 Project: `kwvvvuszpdgawgjatwnw` (us-east-1, PostgreSQL 17)
-Last checked: 2026-12-22
+Last checked: 2026-12-24
 
-The live migration history contains 50 applied migrations. The SQL files under `supabase/migrations/` are exact source-history copies recovered from the database migration ledger. Use them as the versioned source of truth for future reviewed schema changes.
+The live migration history contains 51 applied migrations. The SQL files under `supabase/migrations/` are exact source-history copies recovered from the database migration ledger. Use them as the versioned source of truth for future reviewed schema changes.
 
 | Version | Migration |
 |---|---|
@@ -61,7 +61,7 @@ The live migration history contains 50 applied migrations. The SQL files under `
 ## Schema source and deployment safety
 
 - `types/database.types.ts` is generated from the current live public schema and describes the current PostgREST-visible table and enum types.
-- The 50 historical SQL files were restored from `supabase_migrations.schema_migrations.statements` and stored with their recorded version and migration name.
+- The 51 historical SQL files were restored from `supabase_migrations.schema_migrations.statements` and stored with their recorded version and migration name.
 - Before running a future `supabase db push`, compare local and remote migration versions and review the proposed diff. Never reset or recreate the production database from a client workflow.
 - All client-facing public tables should retain row-level security. The `audit_logs` and `membership_invitations` tables are intentionally sealed and have no client policies.
 - Never commit Supabase service-role keys, database passwords, JWT signing secrets, or private family data.
@@ -69,3 +69,10 @@ The live migration history contains 50 applied migrations. The SQL files under `
 ## Architecture boundaries
 
 Family membership, family relationship labels, legal guardianship, company ownership, voting authority, employment, inheritance and estate administration are separate concepts. Verified financial or ownership records require source evidence and reviewer identity. Unverified business directory entries are not legal proof of ownership.
+
+
+## Public opportunity directory
+
+The public opportunity directory is backed by `public.opportunities`. Published, unexpired listings can be read by signed-out visitors; insert/update controls remain restricted to approved family administration roles. Supported listing kinds include jobs, internships, apprenticeships, career programs, HBCU events and admissions opportunities, college courses, trade training, business programs, lifelong learning, and youth programs.
+
+The all-generations seed includes local Greater Richmond resources and a small number of age-specific programs. Provider age requirements, dates, costs, and registration availability must be reconfirmed on each official source before a family member acts on a listing.

@@ -74,6 +74,9 @@ const kindLabels: Record<string, string> = {
   hbcu_opportunity: "HBCU Opportunity",
   college_course: "College Course",
   trade_training: "Trade & Technical Training",
+  business_program: "Business & Entrepreneurship",
+  lifelong_learning: "Lifelong Learning",
+  youth_program: "Youth & Family Development",
 };
 
 const kindLabel = (kind: string) => kindLabels[kind] ?? "Opportunity";
@@ -108,7 +111,13 @@ export default async function Opportunities({ searchParams }: { searchParams: Se
       || (areaFilter === "local" ? item.location_type !== "remote" : item.location_type === "remote");
     const kind = kindFilter;
     const matchesKind = kind === "all"
-      || (kind === "career" ? ["job", "internship"].includes(item.listing_kind) : kind === "hbcu" ? ["hbcu_event", "hbcu_opportunity"].includes(item.listing_kind) : kind === "trades" ? ["trade_training", "apprenticeship"].includes(item.listing_kind) : item.listing_kind === kind);
+      || (kind === "career" ? ["job", "internship"].includes(item.listing_kind)
+      : kind === "hbcu" ? ["hbcu_event", "hbcu_opportunity"].includes(item.listing_kind)
+      : kind === "trades" ? ["trade_training", "apprenticeship"].includes(item.listing_kind)
+      : kind === "business" ? item.listing_kind === "business_program"
+      : kind === "lifelong" ? item.listing_kind === "lifelong_learning"
+      : kind === "youth" ? item.listing_kind === "youth_program"
+      : item.listing_kind === kind);
     const age = Number(ageFilter);
     const matchesAge = !ageFilter || !Number.isFinite(age)
       || ((item.min_age == null || item.min_age <= age) && (item.max_age == null || item.max_age >= age));
@@ -117,6 +126,7 @@ export default async function Opportunities({ searchParams }: { searchParams: Se
 
   const hbcuCount = current.filter((item) => ["hbcu_event", "hbcu_opportunity"].includes(item.listing_kind)).length;
   const learningCount = current.filter((item) => ["college_course", "trade_training"].includes(item.listing_kind)).length;
+  const communityCount = current.filter((item) => ["business_program", "lifelong_learning", "youth_program"].includes(item.listing_kind)).length;
 
   return (
     <main className="wrap section cv-opportunities-page">
@@ -128,11 +138,11 @@ export default async function Opportunities({ searchParams }: { searchParams: Se
         .cv-jobs-hero h1{font-size:clamp(2.5rem,6vw,5rem);line-height:.98;letter-spacing:-.055em;max-width:850px;margin:14px 0}
         .cv-jobs-hero p{max-width:700px;color:rgba(255,255,255,.78);font-size:1.05rem;line-height:1.7}
         .cv-jobs-kicker{font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;font-weight:700;color:#9cc6e6}
-        .cv-jobs-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 34px}
+        .cv-jobs-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 34px}
         .cv-jobs-stat{border:1px solid var(--border,#d9dee6);border-radius:16px;padding:18px 20px;background:var(--card,#fff)}
         .cv-jobs-stat strong{display:block;font-size:1.8rem;letter-spacing:-.04em}
         .cv-jobs-stat span{font-size:.82rem;color:var(--muted,#667085)}
-        .cv-opportunity-paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 30px}
+        .cv-opportunity-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 30px}
         .cv-opportunity-path{display:flex;flex-direction:column;gap:8px;min-height:128px;padding:18px;border:1px solid var(--border,#d9dee6);border-radius:16px;background:var(--card,#fff);color:inherit;text-decoration:none;transition:transform .18s ease,border-color .18s ease}
         .cv-opportunity-path:hover{transform:translateY(-2px);border-color:#7fa5c3}
         .cv-opportunity-path strong{font-size:1rem;letter-spacing:-.02em}
@@ -157,7 +167,7 @@ export default async function Opportunities({ searchParams }: { searchParams: Se
         .cv-job-note{font-size:.72rem;color:var(--muted,#667085);line-height:1.5}
         .cv-jobs-safety{margin:28px 0;padding:20px 22px;border-radius:16px;background:var(--surface-secondary,#f2f4f7);font-size:.88rem;line-height:1.65}
         .cv-jobs-empty{padding:42px 20px;text-align:center;border:1px dashed var(--border,#d0d5dd);border-radius:18px}
-        @media(max-width:900px){.cv-opportunity-paths{grid-template-columns:repeat(2,minmax(0,1fr))}.cv-jobs-filter{grid-template-columns:1fr 1fr}.cv-jobs-filter label:first-child{grid-column:1/-1}.cv-jobs-grid{grid-template-columns:1fr}}
+        @media(max-width:900px){.cv-jobs-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cv-opportunity-paths{grid-template-columns:repeat(2,minmax(0,1fr))}.cv-jobs-filter{grid-template-columns:1fr 1fr}.cv-jobs-filter label:first-child{grid-column:1/-1}.cv-jobs-grid{grid-template-columns:1fr}}
         @media(max-width:520px){.cv-jobs-stats{grid-template-columns:1fr}.cv-opportunity-paths{grid-template-columns:1fr 1fr}.cv-jobs-filter{grid-template-columns:1fr}.cv-jobs-filter label:first-child{grid-column:auto}.cv-job-bottom{align-items:flex-start;flex-direction:column}}
       `}</style>
 
@@ -173,11 +183,12 @@ export default async function Opportunities({ searchParams }: { searchParams: Se
         <div className="cv-jobs-stat"><strong>{current.length}</strong><span>Current opportunities and learning resources</span></div>
         <div className="cv-jobs-stat"><strong>{hbcuCount}</strong><span>HBCU visits, events and access programs</span></div>
         <div className="cv-jobs-stat"><strong>{learningCount}</strong><span>College courses and technical training resources</span></div>
+        <div className="cv-jobs-stat"><strong>{communityCount}</strong><span>Business, lifelong learning and youth resources</span></div>
       </section>
 
       <div className="cv-section-label">EXPLORE BY PATHWAY</div>
       <h2>Find the next opportunity.</h2>
-      <p className="page-lead">The suggested age or eligibility requirements belong to the provider, not Corbin NextGen. Browse freely and confirm requirements before registering.</p>
+      <p className="page-lead">The directory is designed for the entire family, from early learning through later-life education. Provider age or eligibility requirements belong to the organization, not Corbin NextGen. Browse freely and confirm requirements before registering.</p>
 
       <nav className="cv-opportunity-paths" aria-label="Opportunity pathways">
         <Link className="cv-opportunity-path" href="/opportunities?kind=career">
@@ -196,14 +207,26 @@ export default async function Opportunities({ searchParams }: { searchParams: Se
           <strong>Skilled Trades</strong>
           <span>Hands-on training, certifications and earn-while-you-learn pathways.</span>
         </Link>
+        <Link className="cv-opportunity-path" href="/opportunities?kind=business">
+          <strong>Business & Entrepreneurship</strong>
+          <span>Free advising, business workshops, mentorship and startup resources.</span>
+        </Link>
+        <Link className="cv-opportunity-path" href="/opportunities?kind=lifelong">
+          <strong>Lifelong Learning</strong>
+          <span>Continuing education, enrichment and learning at every adult stage.</span>
+        </Link>
+        <Link className="cv-opportunity-path" href="/opportunities?kind=youth">
+          <strong>Youth & Family Development</strong>
+          <span>Hands-on youth programs, leadership and family learning experiences.</span>
+        </Link>
       </nav>
 
       <div className="cv-section-label">SEARCH THE DIRECTORY</div>
       <form className="cv-jobs-filter" method="get">
         <label>Search opportunities<input name="q" type="search" defaultValue={searchQuery} placeholder="Try Hampton, Excel, electrical, fiber optics..." /></label>
         <label>Location<select name="area" defaultValue={areaFilter || "all"}><option value="all">All locations</option><option value="local">In person / Virginia</option><option value="remote">Remote nationwide</option></select></label>
-        <label>Age guidance<select name="age" defaultValue={ageFilter}><option value="">Any age</option><option value="14">14+</option><option value="16">16+</option><option value="18">18+</option><option value="25">25+</option><option value="35">35+</option><option value="50">50+</option><option value="65">65+</option><option value="80">80+</option><option value="120">All adult ages</option></select></label>
-        <label>Pathway<select name="kind" defaultValue={kindFilter}><option value="all">All pathways</option><option value="career">Jobs & internships</option><option value="job">Jobs only</option><option value="internship">Internships</option><option value="apprenticeship">Apprenticeships</option><option value="program">Career programs</option><option value="hbcu">HBCU access & events</option><option value="college_course">College courses</option><option value="trades">Skilled trades & training</option></select></label>
+        <label>Age guidance<input name="age" type="number" min="5" max="120" defaultValue={ageFilter} placeholder="Any age (5–120)" /></label>
+        <label>Pathway<select name="kind" defaultValue={kindFilter}><option value="all">All pathways</option><option value="career">Jobs & internships</option><option value="job">Jobs only</option><option value="internship">Internships</option><option value="apprenticeship">Apprenticeships</option><option value="program">Career programs</option><option value="hbcu">HBCU access & events</option><option value="college_course">College courses</option><option value="trades">Skilled trades & training</option><option value="business">Business & entrepreneurship</option><option value="lifelong">Lifelong learning</option><option value="youth">Youth & family development</option></select></label>
         <button type="submit">Search</button>
       </form>
 
