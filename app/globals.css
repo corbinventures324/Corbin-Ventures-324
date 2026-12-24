@@ -1758,3 +1758,34 @@ button:focus-visible,a:focus-visible{outline-color:var(--cv-gold)!important}
  .interior-nav nav.is-open{background:#FAF6F0!important;border:1px solid var(--cv-border)!important;box-shadow:0 18px 42px rgba(64,39,22,.12)!important}
  .interior-nav nav a{border-color:var(--cv-border)!important}
 }
+
+
+/* FINAL REGAL HERITAGE CLEANUP — remove remaining cool/blue imagery and panels */
+.home-hero .hero-visual{
+  background-image:
+    radial-gradient(ellipse at 78% 48%,rgba(197,155,39,.13),transparent 42%),
+    linear-gradient(90deg,rgba(35,23,18,.94) 0%,rgba(35,23,18,.78) 34%,rgba(35,23,18,.34) 66%,rgba(35,23,18,.12) 100%),
+    linear-gradient(0deg,rgba(35,23,18,.20),transparent 45%)!important;
+  background-color:#8C4A27!important;
+}
+.nextgen-feature .nextgen-image{
+  background-image:linear-gradient(110deg,#F4ECE2 0%,rgba(244,236,226,.88) 48%,rgba(197,155,39,.10) 100%)!important;
+  background-color:#F4ECE2!important;
+  opacity:1!important;
+  filter:none!important;
+}
+.vault-entry .vault-stage{
+  filter:sepia(.52) saturate(.82) hue-rotate(350deg)!important;
+}
+.vault-entry .vault-art{filter:sepia(.35) saturate(.8)!important}
+.vault-entry .vault-hinge{background:linear-gradient(90deg,#704323,#D6B34F,#704323)!important}
+.site-interior,.vault-home,.interior-content,.home-intro,.home-pillars,
+.home-portfolio,.nextgen-feature,.home-manifesto{
+  background-color:#FAF6F0!important;
+}
+.site-interior .interior-content [class*="blue"],
+.site-interior .interior-content [class*="navy"],
+.site-interior .interior-content [class*="indigo"]{
+  background-color:#F3EADF!important;
+  border-color:var(--cv-border)!important;
+}
