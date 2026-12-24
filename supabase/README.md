@@ -3,7 +3,7 @@
 Project: `kwvvvuszpdgawgjatwnw` (us-east-1, PostgreSQL 17)
 Last checked: 2026-12-24
 
-The live migration history contains 52 applied migrations. The SQL files under `supabase/migrations/` are exact source-history copies recovered from the database migration ledger. Use them as the versioned source of truth for future reviewed schema changes.
+The live migration history contains 63 applied migrations. The SQL files under `supabase/migrations/` are exact source-history copies recovered from the database migration ledger. Use them as the versioned source of truth for future reviewed schema changes.
 
 | Version | Migration |
 |---|---|
@@ -57,11 +57,24 @@ The live migration history contains 52 applied migrations. The SQL files under `
 | `20261222154827` | `phase3_align_guardian_consent_with_requester_relationship_direction` |
 | `20261222155119` | `phase1_lock_relationship_review_to_single_pending_transition` |
 | `20261222155849` | `phase3_align_admin_rpc_optional_fields_with_generated_types` |
+| `20261222162359` | `phase6_family_history_archive` |
+| `20261222162536` | `phase6_allow_owner_cleanup_orphaned_family_history_uploads` |
+| `20261223183449` | `open_registration_approval_and_founder_bootstrap` |
+| `20261223212215` | `make_published_nextgen_courses_publicly_accessible` |
+| `20261223212228` | `remove_course_age_gates_keep_minor_progress_consent` |
+| `20261223212349` | `publish_nextgen_age_pathway_guidance` |
+| `20261224140932` | `nextgen_career_job_board_public_access` |
+| `20261224140944` | `seed_initial_nextgen_career_listings` |
+| `20261224141042` | `separate_public_and_admin_opportunity_read_policies` |
+| `20261224141618` | `expand_nextgen_opportunities_for_lifelong_learning` |
+| `20261224142137` | `add_brightpoint_college_and_apprenticeship_resources` |
+| `20261224144824` | `expand_opportunities_for_all_generations` |
+| `20261224145512` | `add_generational_wealth_financial_promotions` |
 
 ## Schema source and deployment safety
 
 - `types/database.types.ts` is generated from the current live public schema and describes the current PostgREST-visible table and enum types.
-- The 52 historical SQL files were restored from `supabase_migrations.schema_migrations.statements` and stored with their recorded version and migration name.
+- The 63 historical SQL files were restored from `supabase_migrations.schema_migrations.statements` and stored with their recorded version and migration name.
 - Before running a future `supabase db push`, compare local and remote migration versions and review the proposed diff. Never reset or recreate the production database from a client workflow.
 - All client-facing public tables should retain row-level security. The `audit_logs` and `membership_invitations` tables are intentionally sealed and have no client policies.
 - Never commit Supabase service-role keys, database passwords, JWT signing secrets, or private family data.
