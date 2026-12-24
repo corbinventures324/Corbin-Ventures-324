@@ -142,19 +142,19 @@ export default async function Opportunities({ searchParams }: { searchParams: Se
         <Link className="cv-opportunity-path" href="/opportunities?kind=career">
           <strong>Jobs & Internships</strong>
           <span>First jobs, career moves, paid internships and remote roles.</span>
-        </a>
-        <a className="cv-opportunity-path" href="/opportunities?kind=hbcu">
+        </Link>
+        <Link className="cv-opportunity-path" href="/opportunities?kind=hbcu">
           <strong>HBCU Access</strong>
           <span>Open houses, campus visits, admissions and college-preparation programs.</span>
-        </a>
-        <a className="cv-opportunity-path" href="/opportunities?kind=college_course">
+        </Link>
+        <Link className="cv-opportunity-path" href="/opportunities?kind=college_course">
           <strong>College Courses</strong>
           <span>Local college programs, continuing education and professional courses.</span>
-        </a>
-        <a className="cv-opportunity-path" href="/opportunities?kind=trades">
+        </Link>
+        <Link className="cv-opportunity-path" href="/opportunities?kind=trades">
           <strong>Skilled Trades</strong>
           <span>Hands-on training, certifications and earn-while-you-learn pathways.</span>
-        </a>
+        </Link>
       </nav>
 
       <div className="cv-section-label">SEARCH THE DIRECTORY</div>
