@@ -27,6 +27,9 @@ export default function AdminWorkspace(props:Props) {
   const [message,setMessage] = useState("");
   const [error,setError] = useState("");
   const supabase = createClient();
+  // Direct inserts still pass through the opportunities table's administrator-only RLS policy.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const promotionClient = supabase as any;
 
   type AdminRpcName = Extract<keyof Database["public"]["Functions"], `admin_${string}`>;
   async function run<Name extends AdminRpcName>(name:Name,args:Database["public"]["Functions"][Name]["Args"],success:string) {
@@ -50,6 +53,53 @@ export default function AdminWorkspace(props:Props) {
 
   const input = (form:FormData,key:string) => String(form.get(key) ?? "").trim();
   const dateValue = (value:string) => new Date(value).toISOString();
+
+  async function saveFinancialPromotion(event:FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
+    const sourceUrl = input(form,"source_url");
+    const expiresOn = input(form,"expires_on");
+    if (!sourceUrl || !expiresOn) {
+      setError("An official source URL and expiration date are required.");
+      setMessage("");
+      return;
+    }
+    const expiry = new Date(expiresOn + "T23:59:59");
+    if (Number.isNaN(expiry.getTime())) {
+      setError("Enter a valid expiration date.");
+      setMessage("");
+      return;
+    }
+    setBusy("financial_promotion"); setMessage(""); setError("");
+    const {error:saveError} = await promotionClient.from("opportunities").insert({
+      title:input(form,"title"),
+      summary:input(form,"summary"),
+      description:input(form,"description") || null,
+      category:input(form,"category"),
+      status:input(form,"status"),
+      employer:input(form,"institution"),
+      location_type:input(form,"location_type") || "local",
+      city:input(form,"city") || null,
+      region:input(form,"region") || null,
+      country:"United States",
+      application_url:input(form,"application_url") || sourceUrl,
+      source_url:sourceUrl,
+      source_name:input(form,"source_name") || input(form,"institution"),
+      listing_kind:"financial_promotion",
+      last_verified_at:new Date().toISOString(),
+      expires_at:expiry.toISOString(),
+      featured:form.get("featured")==="on",
+      cost_note:input(form,"cost_note") || null,
+      eligibility:input(form,"eligibility") || null,
+      modality:"See official provider terms"
+    });
+    setBusy("");
+    if (saveError) { setError(saveError.message || "The promotion could not be saved."); return; }
+    setMessage("Financial promotion saved. Published offers appear on Generational Wealth until their expiration date.");
+    formElement.reset();
+    router.refresh();
+  }
 
   return (
     <div className="cv-admin-workspace">
@@ -129,6 +179,21 @@ export default function AdminWorkspace(props:Props) {
         <div className="cv-admin-heading"><span className="eyebrow">05 / OPPORTUNITY EXCHANGE</span><h2>Publish a family opportunity</h2><p>Listings are visible only to active members after publication.</p></div>
         <form className="cv-admin-form" onSubmit={(e)=>submit(e,"admin_save_opportunity",(f)=>({p_title:input(f,"title"),p_summary:input(f,"summary"),p_description:input(f,"description"),p_category:input(f,"category"),p_status:input(f,"status")}),"Opportunity saved.")}>
           <label>Title<input name="title" required /></label><div className="cv-admin-form-grid"><label>Category<input name="category" placeholder="Career, mentorship, collaboration…" required /></label><label>Status<select name="status" defaultValue="draft"><option value="draft">Draft</option><option value="published">Publish now</option></select></label></div><label>Summary<input name="summary" required /></label><label>Details<textarea name="description" rows={4}/></label><button type="submit" disabled={!!busy}>Save opportunity</button>
+        </form>
+        <div className="cv-admin-subsection"><h3>Financial promotions</h3><p>Publish a promotion only after checking the provider's official terms. The public Generational Wealth page hides a promotion after its expiration date.</p></div>
+        <form className="cv-admin-form" onSubmit={saveFinancialPromotion}>
+          <div className="cv-admin-form-grid"><label>Promotion title<input name="title" maxLength={180} required /></label><label>Institution<input name="institution" maxLength={160} required /></label></div>
+          <div className="cv-admin-form-grid"><label>Promotion category<select name="category" defaultValue="Consumer checking promotion"><option>Consumer checking promotion</option><option>Business checking promotion</option><option>Brokerage account promotion</option><option>Investment or retirement promotion</option><option>Business lending offer</option><option>Other financial promotion</option></select></label><label>Publication<select name="status" defaultValue="draft"><option value="draft">Save as draft</option><option value="published">Publish now</option></select></label></div>
+          <label>Short summary<input name="summary" maxLength={500} required /></label>
+          <label>Terms and requirements<textarea name="description" rows={4} placeholder="Minimum balances, direct deposits, promo code, transaction requirements and restrictions."/></label>
+          <div className="cv-admin-form-grid"><label>Official source name<input name="source_name" placeholder="Bank or brokerage name" /></label><label>Expiration date<input name="expires_on" type="date" required /></label></div>
+          <label>Official terms URL<input name="source_url" type="url" placeholder="https://" required /></label>
+          <label>Application or offer URL (optional)<input name="application_url" type="url" placeholder="https://" /></label>
+          <div className="cv-admin-form-grid"><label>Market type<select name="location_type" defaultValue="local"><option value="local">Market / region specific</option><option value="remote">National / online</option><option value="hybrid">Online and local</option></select></label><label>City (optional)<input name="city" /></label><label>State / market<input name="region" placeholder="Texas, Virginia, nationwide…" /></label></div>
+          <label>Fees, minimums and balance notes<textarea name="cost_note" rows={2}/></label>
+          <label>Eligibility and restrictions<textarea name="eligibility" rows={2}/></label>
+          <label className="cv-admin-check"><input type="checkbox" name="featured" /> Feature this promotion</label>
+          <button type="submit" disabled={!!busy}>Save financial promotion</button>
         </form>
         <div className="cv-admin-list compact">{props.opportunities.map(item=><article className="cv-admin-record" key={item.id}><div className="cv-admin-record-head"><div><h3>{item.title}</h3><span>{item.category} · {item.status}</span></div></div><p>{item.summary}</p></article>)}</div>
       </section>}

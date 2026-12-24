@@ -32,6 +32,7 @@ Corbin Ventures is one division within the larger platform—not the platform's 
 - Family Office document metadata, restricted PDF storage, short-lived signed access links, insurance records and succession-planning records.
 - Family Council document registers, meeting planning and non-binding consultations.
 - Existing executive administration and financial account/entry workspaces.
+- Generational Wealth resource center with time-limited, source-verified bank and brokerage promotions, financial-institution education, business-structure guides, and financial fluency tools.
 
 ## Architecture and security
 
@@ -59,7 +60,7 @@ Never commit `.env.local`, service-role keys, database passwords, JWT secrets, p
 
 ## Database operations
 
-See [supabase/README.md](supabase/README.md) for the current live migration ledger, schema snapshot and production safety notes. The live project has 46 applied migrations at the time of this update. The repository did not previously contain the complete historical migration SQL; do not run `supabase db push`, `db reset` or a baseline migration against production until the historical source has been recovered or a reviewed baseline has been prepared and reconciled.
+See [supabase/README.md](supabase/README.md) for the current live migration ledger, schema snapshot and production safety notes. The live project has 52 applied migrations at the time of this update. The repository did not previously contain the complete historical migration SQL; do not run `supabase db push`, `db reset` or a baseline migration against production until the historical source has been recovered or a reviewed baseline has been prepared and reconciled.
 
 `types/database.types.ts` is generated from the live public schema and is a review/type reference. It is not currently wired into the existing Supabase client wrappers; application-wide generic typing is being held back until SDK compatibility is tested without breaking the build.
 

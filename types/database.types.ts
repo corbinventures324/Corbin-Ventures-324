@@ -1558,34 +1558,123 @@ export type Database = {
       }
       opportunities: {
         Row: {
+          application_url: string | null
           category: string
+          city: string | null
+          cost_max: number | null
+          cost_min: number | null
+          cost_note: string | null
+          country: string
           created_at: string
           created_by: string | null
+          credential: string | null
+          deadline_on: string | null
           description: string | null
+          employer: string | null
+          eligibility: string | null
+          ends_on: string | null
+          employment_type: string | null
+          experience_level: string | null
+          expires_at: string | null
+          featured: boolean
           id: string
+          last_verified_at: string | null
+          listing_kind: string
+          location_type: string
+          max_age: number | null
+          min_age: number | null
+          modality: string | null
+          pay_max: number | null
+          pay_min: number | null
+          pay_period: string | null
+          region: string | null
+          school_friendly: boolean
+          schedule: string | null
+          source_name: string | null
+          source_url: string | null
+          starts_on: string | null
           status: string
           summary: string
           title: string
           updated_at: string
         }
-        ComputedFields: never
         Insert: {
+          application_url?: string | null
           category: string
+          city?: string | null
+          cost_max?: number | null
+          cost_min?: number | null
+          cost_note?: string | null
+          country?: string
           created_at?: string
           created_by?: string | null
+          credential?: string | null
+          deadline_on?: string | null
           description?: string | null
+          employer?: string | null
+          eligibility?: string | null
+          ends_on?: string | null
+          employment_type?: string | null
+          experience_level?: string | null
+          expires_at?: string | null
+          featured?: boolean
           id?: string
+          last_verified_at?: string | null
+          listing_kind?: string
+          location_type?: string
+          max_age?: number | null
+          min_age?: number | null
+          modality?: string | null
+          pay_max?: number | null
+          pay_min?: number | null
+          pay_period?: string | null
+          region?: string | null
+          school_friendly?: boolean
+          schedule?: string | null
+          source_name?: string | null
+          source_url?: string | null
+          starts_on?: string | null
           status?: string
           summary: string
           title: string
           updated_at?: string
         }
         Update: {
+          application_url?: string | null
           category?: string
+          city?: string | null
+          cost_max?: number | null
+          cost_min?: number | null
+          cost_note?: string | null
+          country?: string
           created_at?: string
           created_by?: string | null
+          credential?: string | null
+          deadline_on?: string | null
           description?: string | null
+          employer?: string | null
+          eligibility?: string | null
+          ends_on?: string | null
+          employment_type?: string | null
+          experience_level?: string | null
+          expires_at?: string | null
+          featured?: boolean
           id?: string
+          last_verified_at?: string | null
+          listing_kind?: string
+          location_type?: string
+          max_age?: number | null
+          min_age?: number | null
+          modality?: string | null
+          pay_max?: number | null
+          pay_min?: number | null
+          pay_period?: string | null
+          region?: string | null
+          school_friendly?: boolean
+          schedule?: string | null
+          source_name?: string | null
+          source_url?: string | null
+          starts_on?: string | null
           status?: string
           summary?: string
           title?: string

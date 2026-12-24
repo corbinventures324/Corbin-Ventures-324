@@ -100,7 +100,7 @@ export default async function Opportunities({ searchParams }: { searchParams: Se
 
   const listings = (listingsData ?? []) as Opportunity[];
   const today = new Date();
-  const current = listings.filter((item) => !item.expires_at || new Date(item.expires_at) > today);
+  const current = listings.filter((item) => item.listing_kind !== "financial_promotion" && (!item.expires_at || new Date(item.expires_at) > today));
   const filtered = current.filter((item) => {
     const q = searchQuery.toLowerCase();
     const matchesQuery = !q || [
