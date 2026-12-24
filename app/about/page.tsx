@@ -124,7 +124,7 @@ export default function About() {
         </article>
         <article className="interior-card">
           <span>03 / RESPECT</span>
-          <h3>Recognize every person's dignity.</h3>
+          <h3>Recognize every person&apos;s dignity.</h3>
           <p>Listen, speak thoughtfully, respect differences and treat elders, children, relatives, partners and neighbors with consideration. Respect is earned through conduct and given through basic human dignity.</p>
         </article>
         <article className="interior-card">
@@ -135,7 +135,7 @@ export default function About() {
         <article className="interior-card">
           <span>05 / FAMILY</span>
           <h3>Protect the bond. Build the future.</h3>
-          <p>Make time for one another, preserve our stories and traditions, support each other's growth and create a family culture where every generation has a place and a responsibility.</p>
+          <p>Make time for one another, preserve our stories and traditions, support each other&apos;s growth and create a family culture where every generation has a place and a responsibility.</p>
         </article>
         <article className="interior-card">
           <span>06 / LOYALTY</span>
