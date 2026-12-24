@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { createClient } from "@/utils/supabase/server";
 
-type SearchParams = Promise<{ q?: string; area?: string; age?: string; kind?: string }>;
+type SearchParamValue = string | string[] | undefined;
+type SearchParams = Promise<{ q?: SearchParamValue; area?: SearchParamValue; age?: SearchParamValue; kind?: SearchParamValue }>;
 
 const money = (min: number | null, max: number | null, period: string | null) => {
   if (min == null && max == null) return "Pay not listed";
@@ -39,6 +40,11 @@ const kindLabel = (kind: string) => ({
 
 export default async function Opportunities({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams;
+  const firstParam = (value: SearchParamValue) => Array.isArray(value) ? value[0] ?? "" : value ?? "";
+  const searchQuery = firstParam(params.q).trim();
+  const areaFilter = firstParam(params.area);
+  const ageFilter = firstParam(params.age);
+  const kindFilter = firstParam(params.kind) || "all";
   const supabase = await createClient();
   // The generated Supabase type has not yet been regenerated for the opportunity metadata columns.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -52,18 +58,18 @@ export default async function Opportunities({ searchParams }: { searchParams: Se
   const today = new Date();
   const current = (listings ?? []).filter((item) => !item.expires_at || new Date(item.expires_at) > today);
   const filtered = current.filter((item) => {
-    const q = (params.q ?? "").trim().toLowerCase();
+    const q = searchQuery.toLowerCase();
     const matchesQuery = !q || [
       item.title, item.employer, item.summary, item.description, item.category,
       item.city, item.region, item.credential, item.eligibility,
     ].some((value) => String(value ?? "").toLowerCase().includes(q));
-    const matchesArea = !params.area || params.area === "all"
-      || (params.area === "local" ? item.location_type !== "remote" : item.location_type === "remote");
-    const kind = params.kind ?? "all";
+    const matchesArea = !areaFilter || areaFilter === "all"
+      || (areaFilter === "local" ? item.location_type !== "remote" : item.location_type === "remote");
+    const kind = kindFilter;
     const matchesKind = kind === "all"
-      || (kind === "hbcu" ? ["hbcu_event", "hbcu_opportunity"].includes(item.listing_kind) : kind === "trades" ? ["trade_training", "apprenticeship"].includes(item.listing_kind) : item.listing_kind === kind);
-    const age = Number(params.age);
-    const matchesAge = !params.age || !Number.isFinite(age)
+      || (kind === "career" ? ["job", "internship"].includes(item.listing_kind) : kind === "hbcu" ? ["hbcu_event", "hbcu_opportunity"].includes(item.listing_kind) : kind === "trades" ? ["trade_training", "apprenticeship"].includes(item.listing_kind) : item.listing_kind === kind);
+    const age = Number(ageFilter);
+    const matchesAge = !ageFilter || !Number.isFinite(age)
       || ((item.min_age == null || item.min_age <= age) && (item.max_age == null || item.max_age >= age));
     return matchesQuery && matchesArea && matchesKind && matchesAge;
   });
@@ -153,10 +159,10 @@ export default async function Opportunities({ searchParams }: { searchParams: Se
 
       <div className="cv-section-label">SEARCH THE DIRECTORY</div>
       <form className="cv-jobs-filter" method="get">
-        <label>Search opportunities<input name="q" type="search" defaultValue={params.q ?? ""} placeholder="Try Hampton, Excel, electrical, fiber optics..." /></label>
-        <label>Location<select name="area" defaultValue={params.area ?? "all"}><option value="all">All locations</option><option value="local">Greater Richmond area</option><option value="remote">Remote nationwide</option></select></label>
-        <label>Age guidance<select name="age" defaultValue={params.age ?? ""}><option value="">Any age</option><option value="14">14+</option><option value="16">16+</option><option value="18">18+</option><option value="25">25+</option><option value="35">35+</option><option value="50">50+</option><option value="65">65+</option><option value="80">80+</option><option value="120">All adult ages</option></select></label>
-        <label>Pathway<select name="kind" defaultValue={params.kind ?? "all"}><option value="all">All pathways</option><option value="job">Jobs</option><option value="internship">Internships</option><option value="apprenticeship">Apprenticeships</option><option value="program">Career programs</option><option value="hbcu">HBCU access & events</option><option value="college_course">College courses</option><option value="trades">Skilled trades & training</option></select></label>
+        <label>Search opportunities<input name="q" type="search" defaultValue={searchQuery} placeholder="Try Hampton, Excel, electrical, fiber optics..." /></label>
+        <label>Location<select name="area" defaultValue={areaFilter || "all"}><option value="all">All locations</option><option value="local">Greater Richmond area</option><option value="remote">Remote nationwide</option></select></label>
+        <label>Age guidance<select name="age" defaultValue={ageFilter}><option value="">Any age</option><option value="14">14+</option><option value="16">16+</option><option value="18">18+</option><option value="25">25+</option><option value="35">35+</option><option value="50">50+</option><option value="65">65+</option><option value="80">80+</option><option value="120">All adult ages</option></select></label>
+        <label>Pathway<select name="kind" defaultValue={kindFilter}><option value="all">All pathways</option><option value="career">Jobs & internships</option><option value="job">Jobs only</option><option value="internship">Internships</option><option value="apprenticeship">Apprenticeships</option><option value="program">Career programs</option><option value="hbcu">HBCU access & events</option><option value="college_course">College courses</option><option value="trades">Skilled trades & training</option></select></label>
         <button type="submit">Search</button>
       </form>
 
@@ -168,6 +174,7 @@ export default async function Opportunities({ searchParams }: { searchParams: Se
             const dateRange = item.starts_on && item.ends_on
               ? `${formatDate(item.starts_on)} – ${formatDate(item.ends_on)}`
               : formatDate(item.starts_on);
+            const destination = item.application_url ?? item.source_url;
             const location = item.location_type === "remote"
               ? "Remote · Nationwide"
               : [item.city, item.region].filter(Boolean).join(", ") || item.country || "Location provided by source";
@@ -188,6 +195,8 @@ export default async function Opportunities({ searchParams }: { searchParams: Se
                   {item.min_age ? <span>Provider minimum age: {item.min_age}+</span> : null}
                   {item.max_age ? <span>Provider maximum age: {item.max_age}</span> : null}
                   {item.employment_type ? <span>{item.employment_type}</span> : null}
+                  {item.schedule ? <span>{item.schedule}</span> : null}
+                  {item.experience_level ? <span>{item.experience_level}</span> : null}
                   {item.modality ? <span>{item.modality}</span> : null}
                   {item.school_friendly ? <span>May fit around school</span> : null}
                 </div>
@@ -197,7 +206,7 @@ export default async function Opportunities({ searchParams }: { searchParams: Se
                 {item.credential ? <p className="cv-job-details"><strong>Credential / outcome:</strong> {item.credential}</p> : null}
                 <div className="cv-job-bottom">
                   <span className="cv-job-note">Source: {item.source_name ?? "Provider"} · Checked {item.last_verified_at ? new Date(item.last_verified_at).toLocaleDateString("en-US") : "date unavailable"}</span>
-                  <a href={item.application_url ?? item.source_url ?? "#"} target="_blank" rel="noopener noreferrer">View official details</a>
+                  {destination ? <a href={destination} target="_blank" rel="noopener noreferrer">View official details</a> : <span className="cv-job-note">Contact the provider for current details</span>}
                 </div>
               </article>
             );
