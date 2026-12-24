@@ -294,7 +294,7 @@ export default async function LegacyWealthPage() {
         </div>
         <div className="cv-wealth-disclosure">
           <strong>Read the terms before chasing the bonus.</strong>
-          <p>Compare required balances, direct-deposit rules, transaction counts, monthly fees, early-closure penalties, account minimums, taxes and how long money must stay put. A promotional reward can be smaller than the cost of qualifying. The provider's official terms control.</p>
+          <p>Compare required balances, direct-deposit rules, transaction counts, monthly fees, early-closure penalties, account minimums, taxes and how long money must stay put. A promotional reward can be smaller than the cost of qualifying. The provider&apos;s official terms control.</p>
           <small>Listings are checked against the provider source and automatically disappear after the recorded expiration date. Provider terms can change before that date.</small>
         </div>
         {promotionError ? (
