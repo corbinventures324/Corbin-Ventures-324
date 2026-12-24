@@ -124,7 +124,7 @@ export default async function Opportunities({ searchParams }: { searchParams: Se
       <section className="cv-jobs-hero">
         <div className="cv-jobs-kicker">Learning · Education · Careers · Lifelong growth</div>
         <h1>Every generation deserves a next step.</h1>
-        <p>Explore work, HBCU access, college courses and skilled-trade training in one place. Whether someone is choosing a first career, returning to school, changing industries or earning a new credential, Corbin NextGen is a resource for every stage of life.</p>
+        <p>Explore work, HBCU access, college courses and skilled-trade training in one place. Find campus opportunities across Virginia, local courses throughout Greater Richmond, and remote career options nationwide. Whether someone is choosing a first career, returning to school, changing industries or earning a new credential, Corbin NextGen is a resource for every stage of life.</p>
         <p className="cv-jobs-kicker">Free to explore · Open to all ages · Eligibility varies by opportunity</p>
       </section>
 
@@ -139,7 +139,7 @@ export default async function Opportunities({ searchParams }: { searchParams: Se
       <p className="page-lead">The suggested age or eligibility requirements belong to the provider, not Corbin NextGen. Browse freely and confirm requirements before registering.</p>
 
       <nav className="cv-opportunity-paths" aria-label="Opportunity pathways">
-        <Link className="cv-opportunity-path" href="/opportunities?kind=job">
+        <Link className="cv-opportunity-path" href="/opportunities?kind=career">
           <strong>Jobs & Internships</strong>
           <span>First jobs, career moves, paid internships and remote roles.</span>
         </a>
@@ -160,7 +160,7 @@ export default async function Opportunities({ searchParams }: { searchParams: Se
       <div className="cv-section-label">SEARCH THE DIRECTORY</div>
       <form className="cv-jobs-filter" method="get">
         <label>Search opportunities<input name="q" type="search" defaultValue={searchQuery} placeholder="Try Hampton, Excel, electrical, fiber optics..." /></label>
-        <label>Location<select name="area" defaultValue={areaFilter || "all"}><option value="all">All locations</option><option value="local">Greater Richmond area</option><option value="remote">Remote nationwide</option></select></label>
+        <label>Location<select name="area" defaultValue={areaFilter || "all"}><option value="all">All locations</option><option value="local">In person / Virginia</option><option value="remote">Remote nationwide</option></select></label>
         <label>Age guidance<select name="age" defaultValue={ageFilter}><option value="">Any age</option><option value="14">14+</option><option value="16">16+</option><option value="18">18+</option><option value="25">25+</option><option value="35">35+</option><option value="50">50+</option><option value="65">65+</option><option value="80">80+</option><option value="120">All adult ages</option></select></label>
         <label>Pathway<select name="kind" defaultValue={kindFilter}><option value="all">All pathways</option><option value="career">Jobs & internships</option><option value="job">Jobs only</option><option value="internship">Internships</option><option value="apprenticeship">Apprenticeships</option><option value="program">Career programs</option><option value="hbcu">HBCU access & events</option><option value="college_course">College courses</option><option value="trades">Skilled trades & training</option></select></label>
         <button type="submit">Search</button>
