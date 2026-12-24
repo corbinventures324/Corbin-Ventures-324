@@ -4,6 +4,44 @@ import { createClient } from "@/utils/supabase/server";
 type SearchParamValue = string | string[] | undefined;
 type SearchParams = Promise<{ q?: SearchParamValue; area?: SearchParamValue; age?: SearchParamValue; kind?: SearchParamValue }>;
 
+type Opportunity = {
+  id: string;
+  title: string;
+  summary: string;
+  description: string | null;
+  category: string;
+  employer: string | null;
+  location_type: "local" | "remote" | "hybrid";
+  city: string | null;
+  region: string | null;
+  country: string | null;
+  min_age: number | null;
+  max_age: number | null;
+  pay_min: number | null;
+  pay_max: number | null;
+  pay_period: string | null;
+  employment_type: string | null;
+  schedule: string | null;
+  experience_level: string | null;
+  school_friendly: boolean;
+  application_url: string | null;
+  source_url: string | null;
+  source_name: string | null;
+  listing_kind: string;
+  last_verified_at: string | null;
+  expires_at: string | null;
+  featured: boolean;
+  starts_on: string | null;
+  ends_on: string | null;
+  deadline_on: string | null;
+  cost_min: number | null;
+  cost_max: number | null;
+  cost_note: string | null;
+  credential: string | null;
+  modality: string | null;
+  eligibility: string | null;
+};
+
 const money = (min: number | null, max: number | null, period: string | null) => {
   if (min == null && max == null) return "Pay not listed";
   const amount = min != null && max != null && min !== max
@@ -50,15 +88,16 @@ export default async function Opportunities({ searchParams }: { searchParams: Se
   const supabase = await createClient();
   // The generated Supabase type has not yet been regenerated for the opportunity metadata columns.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { data: listings, error } = await (supabase as any)
+  const { data: listingsData, error } = await (supabase as any)
     .from("opportunities")
     .select("id,title,summary,description,category,employer,location_type,city,region,country,min_age,max_age,pay_min,pay_max,pay_period,employment_type,schedule,experience_level,school_friendly,application_url,source_url,source_name,listing_kind,last_verified_at,expires_at,featured,starts_on,ends_on,deadline_on,cost_min,cost_max,cost_note,credential,modality,eligibility")
     .eq("status", "published")
     .order("featured", { ascending: false })
     .order("created_at", { ascending: false });
 
+  const listings = (listingsData ?? []) as Opportunity[];
   const today = new Date();
-  const current = (listings ?? []).filter((item) => !item.expires_at || new Date(item.expires_at) > today);
+  const current = listings.filter((item) => !item.expires_at || new Date(item.expires_at) > today);
   const filtered = current.filter((item) => {
     const q = searchQuery.toLowerCase();
     const matchesQuery = !q || [
