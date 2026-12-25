@@ -1,12 +1,55 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./luxury.css";
 import VaultFrame from "@/components/VaultFrame";
 
+const siteUrl = "https://www.corbinfamilylegacy.com";
+
 export const metadata: Metadata = {
-  title: "The Corbin Family Legacy | One Family. One Vision.",
-  description: "The digital headquarters for Corbin family enterprise, capital, education, governance and generational opportunity."
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Corbin Ventures | A Black Family Enterprise for Generational Wealth",
+    template: "%s | Corbin Ventures",
+  },
+  description:
+    "Corbin Ventures is building a multigenerational family institution grounded in ownership, education, enterprise and responsible stewardship.",
+  applicationName: "Corbin Ventures",
+  icons: {
+    icon: [{ url: "/corbin-seal-mark.svg", type: "image/svg+xml" }],
+    shortcut: ["/corbin-seal-mark.svg"],
+    apple: [{ url: "/corbin-seal-mark.svg" }],
+  },
+  openGraph: {
+    type: "website",
+    url: siteUrl,
+    siteName: "Corbin Ventures",
+    title: "Corbin Ventures | A Black Family Enterprise for Generational Wealth",
+    description:
+      "Education. Enterprise. Opportunity. One family vision carried forward across generations.",
+    images: [
+      {
+        url: "/family-legacy-hero.webp",
+        width: 1600,
+        height: 900,
+        alt: "An editorial portrait representing the Corbin family legacy vision",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Corbin Ventures | A Black Family Enterprise for Generational Wealth",
+    description:
+      "Education. Enterprise. Opportunity. One family vision carried forward across generations.",
+    images: ["/family-legacy-hero.webp"],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en"><body><VaultFrame>{children}</VaultFrame></body></html>;
+  return (
+    <html lang="en">
+      <body>
+        <VaultFrame>{children}</VaultFrame>
+      </body>
+    </html>
+  );
 }
