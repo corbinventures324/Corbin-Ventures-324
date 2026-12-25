@@ -28,9 +28,9 @@ export const metadata: Metadata = {
       "Education. Enterprise. Opportunity. One family vision carried forward across generations.",
     images: [
       {
-        url: "/family-legacy-hero.webp",
-        width: 1600,
-        height: 900,
+        url: "https://images.pexels.com/photos/40510900/pexels-photo-40510900.jpeg?cs=srgb&dl=pexels-victor-chijioke-350220031-40510900.jpg&fm=jpg",
+        width: 1200,
+        height: 1600,
         alt: "An editorial portrait representing the Corbin family legacy vision",
       },
     ],
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title: "Corbin Ventures | A Black Family Enterprise for Generational Wealth",
     description:
       "Education. Enterprise. Opportunity. One family vision carried forward across generations.",
-    images: ["/family-legacy-hero.webp"],
+    images: ["https://images.pexels.com/photos/40510900/pexels-photo-40510900.jpeg?cs=srgb&dl=pexels-victor-chijioke-350220031-40510900.jpg&fm=jpg"],
   },
 };
 
