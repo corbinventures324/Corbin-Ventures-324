@@ -4,10 +4,10 @@ import Image from "next/image";
 type VentureLink = {label:string;url:string};
 type Venture = {name:string;type:string;description:string;tone:string;initials:string;links?:VentureLink[]};
 const ventures:Venture[]=[
-  {name:"HiFi Wireless",type:"Technology",description:"Connectivity, devices and practical technology services.",tone:"hifi",initials:"HIFI",links:[{label:"Visit website",url:"https://www.hifiwireless.net"}]},
+  {name:"HiFi Da Plug",type:"Technology & electronics",description:"A modern storefront for mobile devices, accessories, audio, gaming and everyday electronics.",tone:"hifi",initials:"HIFI",links:[{label:"Visit HiFi Da Plug",url:"https://www.hifidaplug.com"}]},
   {name:"Rich City Hoops",type:"Sports & culture",description:"A platform for competition, community and the next generation of talent.",tone:"hoops",initials:"RCH",links:[{label:"Rich City Hoops",url:"https://richcityhoops.com"},{label:"Rich City League",url:"https://www.rich-city-league.com"}]},
   {name:"Lavender Love",type:"Consumer brand",description:"A family venture built around care, quality and thoughtful experiences.",tone:"lavender",initials:"LL"},
-  {name:"The Sweet Shop",type:"Consumer brand",description:"A playful business concept grounded in craft and shared experience.",tone:"sweet",initials:"SS"}
+  {name:"The Sweet Shop",type:"Mobile treats & experiences",description:"A mobile treat truck bringing sweet treats and a fun, welcoming experience to the community.",tone:"sweet",initials:"SS",links:[{label:"Visit The Sweet Shop",url:"https://www.thesweetshoptruck.com"}]}
 ];
 const divisions=[
   {number:"01",name:"Corbin Ventures",copy:"Build and operate businesses, develop brands and pursue responsible entrepreneurship."},
