@@ -125,17 +125,26 @@ export default function Home() {
           <Link href="/foundation">Foundation</Link>
           <Link href="/announcements">News</Link>
         </nav>
+        <details className="legacy-mobile-menu">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile main navigation">
+            <Link href="/#about">About</Link>
+            <Link href="/about">Our approach</Link>
+            <Link href="/portfolio">Ventures</Link>
+            <Link href="/opportunities">Opportunities</Link>
+            <Link href="/nextgen">NextGen</Link>
+            <Link href="/foundation">Foundation</Link>
+            <Link href="/announcements">News</Link>
+          </nav>
+        </details>
         <Link className="legacy-portal-link" href="/login">Member portal <span aria-hidden="true">↗</span></Link>
       </header>
 
       <section className="legacy-hero">
-        <Image
+        <div
           className="legacy-hero-image"
-          src="/family-legacy-hero.webp"
-          alt="An editorial portrait representing a multigenerational Black family and its shared legacy"
-          fill
-          priority
-          sizes="100vw"
+          role="img"
+          aria-label="A formal family portrait representing a multigenerational Black family and its shared legacy"
         />
         <div className="legacy-hero-overlay" />
         <div className="legacy-hero-content">
