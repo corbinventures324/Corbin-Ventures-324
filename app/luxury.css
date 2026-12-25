@@ -77,6 +77,15 @@ img { max-width: 100%; }
 .legacy-portal-link:hover { background: var(--lux-gold); color: var(--lux-ink); }
 .legacy-portal-link span { font-size: 13px; }
 .legacy-menu-toggle { display: none; }
+.legacy-mobile-menu { display: none; }
+.legacy-mobile-menu summary {
+  list-style: none; cursor: pointer; padding: 11px 14px;
+  border: 1px solid var(--lux-line); color: var(--lux-gold-light);
+  font: 700 9px var(--lux-sans); letter-spacing: .13em; text-transform: uppercase;
+}
+.legacy-mobile-menu summary::-webkit-details-marker { display: none; }
+.legacy-mobile-menu nav { display: flex; flex-direction: column; gap: 0; padding: 9px 0; }
+.legacy-mobile-menu nav a { padding: 12px 0; border-top: 1px solid rgba(185,148,80,.16); color: #ded4c4; font: 700 9px var(--lux-sans); letter-spacing: .12em; text-transform: uppercase; }
 
 .legacy-hero {
   min-height: min(790px, calc(100svh - 92px));
@@ -86,7 +95,12 @@ img { max-width: 100%; }
   background: #0a0806;
   border-bottom: 1px solid var(--lux-line);
 }
-.legacy-hero-image { position: absolute !important; inset: 0; z-index: -3; object-fit: cover; object-position: center 46%; }
+.legacy-hero-image {
+  position: absolute; inset: 0 0 0 36%; z-index: -3;
+  background-image: url("https://images.pexels.com/photos/40510900/pexels-photo-40510900.jpeg?cs=srgb&dl=pexels-victor-chijioke-350220031-40510900.jpg&fm=jpg");
+  background-size: cover; background-position: center 35%;
+  filter: sepia(.18) saturate(.78) contrast(1.06);
+}
 .legacy-hero-overlay {
   position: absolute; inset: 0; z-index: -2;
   background:
@@ -361,7 +375,7 @@ img { max-width: 100%; }
     background: linear-gradient(0deg, rgba(7,6,5,.98) 0%, rgba(7,6,5,.87) 38%, rgba(7,6,5,.32) 100%),
       linear-gradient(90deg, rgba(7,6,5,.2), rgba(7,6,5,.1));
   }
-  .legacy-hero-image { object-position: 57% center; }
+  .legacy-hero-image { inset: 0; background-position: center 35%; }
   .legacy-introduction { grid-template-columns: 1fr; gap: 28px; }
   .legacy-section-heading { grid-template-columns: 1fr; gap: 20px; }
   .legacy-approach-grid { grid-template-columns: repeat(2, 1fr); }
