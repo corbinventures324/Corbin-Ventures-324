@@ -112,3 +112,11 @@
 html:has(.cl-site){scroll-behavior:smooth;scroll-padding-top:90px}
 .cl-site section[id]{scroll-margin-top:96px}
 @media(prefers-reduced-motion:reduce){html:has(.cl-site){scroll-behavior:auto}}
+
+/* Home uses the same generated material asset as every interior route. */
+.cl-division-card,.cl-venture-card{background-image:linear-gradient(145deg,rgba(42,33,24,.91),rgba(19,24,25,.96)),url('/legacy-wood-texture.svg');background-size:cover,560px 374px;background-blend-mode:normal,soft-light}
+.cl-division-card:before,.cl-venture-card:before{opacity:.12}
+.cl-nav{position:sticky;top:0;z-index:70;background:rgba(9,11,13,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.cl-room-actions a:focus-visible,.cl-links a:focus-visible,.cl-menu-toggle:focus-visible{outline:2px solid #e4c78f;outline-offset:4px}
+.cl-site section[id]{scroll-margin-top:94px}
+@media(prefers-reduced-motion:reduce){.cl-division-card,.cl-venture-card,.cl-room-actions a{transition:none!important}}
