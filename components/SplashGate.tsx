@@ -34,7 +34,6 @@ export default function SplashGate({ children }: { children: ReactNode }) {
 
   return (
     <>
-      {children}
       {ready && visible && (
         <section className={closing ? "cl-splash is-closing" : "cl-splash"} aria-label="The Corbin Family Legacy introduction">
           <div className="cl-splash-panel">
@@ -50,6 +49,7 @@ export default function SplashGate({ children }: { children: ReactNode }) {
           <span className="cl-splash-corner cl-splash-corner-right">OWNERSHIP · KNOWLEDGE · CONTINUITY</span>
         </section>
       )}
+      {children}
     </>
   );
 }
