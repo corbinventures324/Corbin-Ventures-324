@@ -88,7 +88,7 @@ export default async function LessonPage({params}:{params:Promise<{courseSlug:st
   <article className="cv-lesson-content">{renderMarkdown(lesson.content_markdown)}</article>
   {lesson.activity_markdown?<section className="cv-lesson-activity"><span className="eyebrow">PUT IT INTO PRACTICE</span><h2>Activity</h2><div className="cv-lesson-activity-content">{renderMarkdown(lesson.activity_markdown)}</div></section>:null}
   {canTrackProgress?<section className="cv-lesson-finish"><div><span className="eyebrow">YOUR LEARNING RECORD</span><strong>{completed?.completed_at?"Lesson completed":"Ready to record completion?"}</strong><p>Completing this lesson updates your course progress.</p></div><LessonCompletionButton userId={user!.id} courseId={course.id} lessonId={lesson.id} totalLessons={ordered.length} nextLessonHref={next?`/nextgen/${course.slug}/lesson/${next.id}`:`/nextgen/${course.slug}`} alreadyCompleted={!!completed?.completed_at}/></section>:<p className="cv-member-note">You can read and complete this lesson without an account. Sign in with an active Corbin family account if you want to save personal course progress. Guardian consent is required only to save progress for learners under 18.</p>}
-  <Link className="cv-member-link" href={`/nextgen/${course.slug}`}>← Return to course curriculum</Link>
-  {next?<Link className="cv-member-link" href={`/nextgen/${course.slug}/lesson/${next.id}`}>Continue to next lesson →</Link>:null}
+  <Link className="cv-member-link" href={`/nextgen/${course.slug}`}>Return to course curriculum</Link>
+  {next?<Link className="cv-member-link" href={`/nextgen/${course.slug}/lesson/${next.id}`}>Continue to next lesson</Link>:null}
  </main>;
 }
