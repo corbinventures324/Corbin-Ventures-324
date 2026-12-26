@@ -127,3 +127,5 @@ html:has(.cl-site){scroll-behavior:smooth;scroll-padding-top:90px}
 .cl-links a{display:flex;min-height:46px;align-items:center;padding:10px 13px;border-bottom:1px solid rgba(198,163,106,.15);font-size:9px}
 .cl-menu-toggle{display:inline-flex}
 @media(max-width:760px){.cl-links{top:72px;left:0;right:0;width:100%;max-height:calc(100svh - 72px);grid-template-columns:1fr;padding:12px 20px 22px}.cl-links.is-open{display:grid}.cl-links a{min-height:48px;font-size:10px}}
+
+.cl-division-card:after,.cl-venture-card:after{content:"";position:absolute;top:0;right:0;width:34px;height:100%;opacity:.06;pointer-events:none;background:url('/legacy-brushed-brass.svg') center/cover;mix-blend-mode:screen}
