@@ -131,45 +131,48 @@ export default async function Opportunities({ searchParams }: { searchParams: Se
   return (
     <main className="wrap section cv-opportunities-page">
       <style>{`
-        .cv-opportunities-page{max-width:1180px}
-        .cv-jobs-hero{margin:30px 0 28px;padding:clamp(26px,5vw,58px);border-radius:24px;background:linear-gradient(135deg,#101e37 0%,#183d66 58%,#24618b 100%);color:#fff;position:relative;overflow:hidden}
-        .cv-jobs-hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(255,255,255,.16);border-radius:50%;right:-90px;top:-145px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025)}
-        .cv-jobs-hero>*{position:relative;z-index:1}
-        .cv-jobs-hero h1{font-size:clamp(2.5rem,6vw,5rem);line-height:.98;letter-spacing:-.055em;max-width:850px;margin:14px 0}
-        .cv-jobs-hero p{max-width:700px;color:rgba(255,255,255,.78);font-size:1.05rem;line-height:1.7}
-        .cv-jobs-kicker{font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;font-weight:700;color:#9cc6e6}
-        .cv-jobs-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 34px}
-        .cv-jobs-stat{border:1px solid var(--border,#d9dee6);border-radius:16px;padding:18px 20px;background:var(--card,#fff)}
-        .cv-jobs-stat strong{display:block;font-size:1.8rem;letter-spacing:-.04em}
-        .cv-jobs-stat span{font-size:.82rem;color:var(--muted,#667085)}
-        .cv-opportunity-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 30px}
-        .cv-opportunity-path{display:flex;flex-direction:column;gap:8px;min-height:128px;padding:18px;border:1px solid var(--border,#d9dee6);border-radius:16px;background:var(--card,#fff);color:inherit;text-decoration:none;transition:transform .18s ease,border-color .18s ease}
-        .cv-opportunity-path:hover{transform:translateY(-2px);border-color:#7fa5c3}
-        .cv-opportunity-path strong{font-size:1rem;letter-spacing:-.02em}
-        .cv-opportunity-path span{font-size:.82rem;line-height:1.5;color:var(--muted,#667085)}
-        .cv-jobs-filter{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr auto;gap:10px;align-items:end;padding:18px;border:1px solid var(--border,#d9dee6);border-radius:18px;margin:18px 0 24px;background:var(--card,#fff)}
-        .cv-jobs-filter label{display:grid;gap:7px;font-size:.76rem;font-weight:650;color:var(--muted,#667085)}
-        .cv-jobs-filter input,.cv-jobs-filter select{width:100%;min-height:44px;border:1px solid var(--border,#d0d5dd);border-radius:10px;padding:9px 11px;background:transparent;color:inherit}
-        .cv-jobs-filter button{min-height:44px;border:0;border-radius:10px;padding:0 20px;background:#173c63;color:#fff;font-weight:700;cursor:pointer}
-        .cv-jobs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-        .cv-job-card{border:1px solid var(--border,#d9dee6);border-radius:18px;padding:22px;background:var(--card,#fff);display:flex;flex-direction:column;min-height:300px}
-        .cv-job-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-        .cv-job-tag{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:750;color:#28577e}
-        .cv-job-featured{font-size:.68rem;padding:5px 9px;border-radius:99px;background:#eaf2f8;color:#244e70}
-        .cv-job-card h2{font-size:1.3rem;letter-spacing:-.025em;margin:14px 0 4px}
-        .cv-job-employer{font-size:.9rem;font-weight:650;color:var(--muted,#667085)}
-        .cv-job-summary{font-size:.92rem;line-height:1.6;margin:14px 0;color:var(--muted,#475467)}
-        .cv-job-facts{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 16px}
-        .cv-job-facts span{font-size:.75rem;padding:6px 9px;border-radius:8px;background:var(--surface-secondary,#f2f4f7);color:var(--muted,#475467)}
-        .cv-job-details{font-size:.82rem;line-height:1.6;color:var(--muted,#475467);margin:0 0 14px}
-        .cv-job-bottom{margin-top:auto;padding-top:14px;border-top:1px solid var(--border,#eaecf0);display:flex;justify-content:space-between;align-items:center;gap:12px}
-        .cv-job-bottom a{font-weight:700;color:#20577f;text-decoration:none}
-        .cv-job-note{font-size:.72rem;color:var(--muted,#667085);line-height:1.5}
-        .cv-jobs-safety{margin:28px 0;padding:20px 22px;border-radius:16px;background:var(--surface-secondary,#f2f4f7);font-size:.88rem;line-height:1.65}
-        .cv-jobs-empty{padding:42px 20px;text-align:center;border:1px dashed var(--border,#d0d5dd);border-radius:18px}
-        @media(max-width:900px){.cv-jobs-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cv-opportunity-paths{grid-template-columns:repeat(2,minmax(0,1fr))}.cv-jobs-filter{grid-template-columns:1fr 1fr}.cv-jobs-filter label:first-child{grid-column:1/-1}.cv-jobs-grid{grid-template-columns:1fr}}
-        @media(max-width:520px){.cv-jobs-stats{grid-template-columns:1fr}.cv-opportunity-paths{grid-template-columns:1fr 1fr}.cv-jobs-filter{grid-template-columns:1fr}.cv-jobs-filter label:first-child{grid-column:auto}.cv-job-bottom{align-items:flex-start;flex-direction:column}}
-      `}</style>
+.cv-opportunities-page{max-width:1180px}
+.cv-jobs-hero{margin:30px 0 28px;padding:clamp(24px,4vw,42px);border:1px solid #39362e;border-radius:2px;background:#171714;color:#eeeae1;position:relative;overflow:hidden;box-shadow:none}
+.cv-jobs-hero:after{content:none;display:none}
+.cv-jobs-hero>*{position:relative}
+.cv-jobs-hero h1{max-width:850px;margin:14px 0;color:#eeeae1;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.04;letter-spacing:-.025em}
+.cv-jobs-hero p{max-width:72ch;color:#c8c2b7;font-size:14px;line-height:1.8}
+.cv-jobs-kicker{color:#b99a61;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.cv-jobs-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 34px}
+.cv-jobs-stat{display:grid;align-content:start;gap:9px;min-width:0;padding:18px;border:1px solid #39362e;border-radius:2px;background:#171714;color:#d1cbc0;box-shadow:none}
+.cv-jobs-stat strong{color:#d0b77f;font-size:clamp(1.7rem,3vw,2.2rem);line-height:1}
+.cv-jobs-stat span{font-size:12px;line-height:1.6;color:#c8c2b7}
+.cv-opportunity-paths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 30px}
+.cv-opportunity-path{display:flex;min-width:0;min-height:124px;flex-direction:column;gap:10px;padding:18px;border:1px solid #39362e;border-radius:2px;background:#171714;color:#eeeae1;text-decoration:none;box-shadow:none;transition:border-color .15s ease}
+.cv-opportunity-path:hover{border-color:#b99a61}
+.cv-opportunity-path strong{color:#eeeae1;font-size:15px;line-height:1.4}
+.cv-opportunity-path span{color:#c8c2b7;font-size:13px;line-height:1.65}
+.cv-jobs-filter{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto;align-items:end;gap:12px;padding:18px;border:1px solid #39362e;border-radius:2px;margin:18px 0 24px;background:#171714}
+.cv-jobs-filter label{display:grid;min-width:0;gap:8px;color:#d8d2c7;font-size:12px;font-weight:600;line-height:1.5}
+.cv-jobs-filter input,.cv-jobs-filter select{display:block;width:100%;min-width:0;min-height:44px;border:1px solid #4b473d;border-radius:2px;padding:10px 12px;background:#10100e;color:#eeeae1;font:400 14px/1.5 'Manrope',Arial,sans-serif}
+.cv-jobs-filter input::placeholder{color:#898477;opacity:1}
+.cv-jobs-filter button{min-height:44px;border:1px solid #b99a61;border-radius:2px;padding:0 18px;background:#b99a61;color:#151512;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.cv-jobs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cv-job-card{display:flex;min-width:0;min-height:280px;flex-direction:column;padding:20px;border:1px solid #39362e;border-radius:2px;background:#171714;color:#eeeae1;box-shadow:none}
+.cv-job-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.cv-job-tag{color:#b99a61;font-size:10px;line-height:1.55;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.cv-job-featured{display:inline-block;padding:4px 8px;border:1px solid #62563e;border-radius:2px;background:#211d15;color:#ddc58f;font-size:10px;line-height:1.4}
+.cv-job-card h2{margin:13px 0 5px;color:#eeeae1;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;line-height:1.15;letter-spacing:0;overflow-wrap:anywhere}
+.cv-job-employer{color:#bdb5a7;font-size:12px;font-weight:600;line-height:1.6}
+.cv-job-summary{margin:12px 0;color:#d1cbc0;font-size:13px;line-height:1.75}
+.cv-job-facts{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 14px}
+.cv-job-facts span{display:inline-block;max-width:100%;padding:5px 8px;border:1px solid #39362e;border-radius:2px;background:#131310;color:#c8c2b7;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.cv-job-details{margin:0 0 12px;color:#c8c2b7;font-size:12px;line-height:1.7}
+.cv-job-details strong{color:#e0d6c4}
+.cv-job-bottom{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:auto;padding-top:13px;border-top:1px solid #39362e}
+.cv-job-bottom a{color:#e2c98f;font-size:12px;font-weight:700;line-height:1.55;text-decoration:underline;text-decoration-color:#82704d;text-underline-offset:4px}
+.cv-job-note{color:#aaa396;font-size:10px;line-height:1.6}
+.cv-jobs-safety{margin:26px 0;padding:18px;border:1px solid #39362e;border-left:2px solid #b99a61;border-radius:2px;background:#171714;color:#d1cbc0;font-size:13px;line-height:1.75}
+.cv-jobs-safety p{margin:8px 0 0;color:#c8c2b7}
+.cv-jobs-empty{padding:30px 18px;border:1px solid #39362e;border-radius:2px;background:#171714;color:#d1cbc0}
+@media(max-width:900px){.cv-jobs-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cv-opportunity-paths{grid-template-columns:repeat(2,minmax(0,1fr))}.cv-jobs-filter{grid-template-columns:repeat(2,minmax(0,1fr))}.cv-jobs-filter label:first-child{grid-column:1/-1}.cv-jobs-filter button{grid-column:1/-1}.cv-jobs-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.cv-jobs-stats{grid-template-columns:1fr}.cv-opportunity-paths{grid-template-columns:1fr}.cv-jobs-filter{grid-template-columns:minmax(0,1fr)}.cv-jobs-filter label:first-child{grid-column:auto}.cv-jobs-filter button{grid-column:auto;width:100%}.cv-job-bottom{align-items:flex-start;flex-direction:column}.cv-job-card{padding:18px}}
+`}</style>
 
       <div className="eyebrow">CORBIN NEXTGEN / OPPORTUNITIES</div>
       <section className="cv-jobs-hero">
