@@ -1,21 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 
 export default function ContactInquiryForm() {
   const [status,setStatus] = useState<"idle"|"sending"|"sent"|"error">("idle");
   const [message,setMessage] = useState("");
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus("sending");setMessage("");
-    const data = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;\n    const data = new FormData(formElement);
     const payload = Object.fromEntries(data.entries());
     try {
       const response = await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
       const result = await response.json();
       if(!response.ok) throw new Error(result.error || "Your inquiry could not be sent.");
       setStatus("sent");setMessage("Thank you. Your inquiry has been received.");
-      event.currentTarget.reset();
+      formElement.reset();
     } catch(error) {
       setStatus("error");setMessage(error instanceof Error ? error.message : "Your inquiry could not be sent. Please try again.");
     }
