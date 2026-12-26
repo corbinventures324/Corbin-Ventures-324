@@ -419,3 +419,8 @@ hr{border:0;border-top:1px solid var(--legacy-line)}
 .legacy-primary-nav.is-open{display:grid}
 .legacy-primary-nav a{display:flex;min-height:48px;align-items:center;padding:10px 13px;border-bottom:1px solid rgba(199,164,107,.15);font-size:9px}
 @media(max-width:760px){.legacy-primary-nav{top:70px;left:0;right:0;width:100%;max-height:calc(100svh - 70px);grid-template-columns:1fr;padding:10px 20px 22px}.legacy-primary-nav.is-open{display:grid}}
+
+/* Brushed brass material map: restrained specular highlights on card edges and marks. */
+.legacy-metal-card:after{content:"";position:absolute;top:0;right:0;width:42px;height:100%;opacity:.055;pointer-events:none;background:url('/legacy-brushed-brass.svg') center/cover;mix-blend-mode:screen}
+.legacy-brand-mark{background-image:linear-gradient(145deg,rgba(30,24,17,.84),rgba(12,15,16,.9)),url('/legacy-brushed-brass.svg');background-size:cover,cover;background-blend-mode:normal,screen}
+.legacy-page-header{background-image:linear-gradient(145deg,rgba(38,29,20,.96),rgba(22,27,28,.97) 55%,rgba(13,16,17,.98)),url('/legacy-wood-texture.svg'),url('/legacy-brushed-brass.svg');background-size:cover,560px 374px,160px 174px}
