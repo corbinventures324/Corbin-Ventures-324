@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { CrestMark } from "@/components/LegacyDesign";
+import CrestMark from "@/components/CrestMark";
 
 export default function SplashGate({ children }: { children: ReactNode }) {
   const [visible, setVisible] = useState(true);
