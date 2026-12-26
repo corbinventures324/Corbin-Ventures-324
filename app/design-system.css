@@ -2235,3 +2235,281 @@ hr{border:0;border-top:1px solid var(--legacy-line)}
     gap: 12px !important;
   }
 }
+
+
+/* Explicit semantic layouts for NextGen pathways and the family portfolio. */
+.cv-portfolio-page .cv-business-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 18px;
+  margin: 28px 0 38px;
+}
+.cv-portfolio-page .cv-business-card {
+  display: flex !important;
+  min-width: 0;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  overflow: hidden;
+  padding: 24px !important;
+  border: 1px solid #39362e !important;
+  border-radius: 2px !important;
+  background: #171714 !important;
+  color: #eeeae1 !important;
+  box-shadow: none !important;
+}
+.cv-portfolio-page .cv-business-art {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 20px !important;
+  padding: 0 0 14px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #39362e !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+.cv-portfolio-page .cv-business-mark {
+  display: none !important;
+}
+.cv-portfolio-page .cv-business-descriptor {
+  display: block !important;
+  min-width: 0;
+  color: #b99a61 !important;
+  font: 700 10px/1.55 'Manrope', Arial, sans-serif !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.cv-portfolio-page .cv-business-number {
+  display: block !important;
+  padding-left: 8px;
+  color: #a69c88 !important;
+  font: 500 11px/1.4 'Manrope', Arial, sans-serif !important;
+  letter-spacing: .12em !important;
+  white-space: nowrap;
+}
+.cv-portfolio-page .cv-business-info {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 12px !important;
+  width: 100%;
+  min-width: 0;
+}
+.cv-portfolio-page .cv-business-info > .eyebrow {
+  margin: 0 !important;
+  color: #b99a61 !important;
+  font-size: 10px !important;
+  line-height: 1.5 !important;
+}
+.cv-portfolio-page .cv-business-info h2 {
+  margin: 0 !important;
+  color: #eeeae1 !important;
+  font-size: clamp(25px, 3vw, 32px) !important;
+  line-height: 1.15 !important;
+  overflow-wrap: anywhere;
+}
+.cv-portfolio-page .cv-business-info p {
+  margin: 0 !important;
+  max-width: 58ch;
+  color: #d1cbc0 !important;
+  font-size: 14px !important;
+  line-height: 1.75 !important;
+}
+.cv-portfolio-page .cv-business-links {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 12px;
+  width: 100%;
+  margin: 8px 0 0 !important;
+}
+.cv-portfolio-page .cv-business-link {
+  display: block !important;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #e6dfd2 !important;
+  font: 500 14px/1.6 'Manrope', Arial, sans-serif !important;
+  text-decoration: underline !important;
+  text-decoration-color: #82704d !important;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.cv-portfolio-page .cv-business-link::before,
+.cv-portfolio-page .cv-business-link::after {
+  display: none !important;
+  content: none !important;
+}
+.cv-portfolio-page .cv-business-status {
+  display: block !important;
+  margin: 8px 0 0 !important;
+  color: #aaa396 !important;
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+}
+.cv-portfolio-page .cv-portfolio-principle {
+  display: grid;
+  gap: 12px;
+  margin: 36px 0 24px;
+}
+.cv-portfolio-page .cv-portfolio-principle > span {
+  color: #b99a61;
+  font: 700 10px/1.5 'Manrope', Arial, sans-serif;
+  letter-spacing: .13em;
+}
+.cv-portfolio-page .cv-portfolio-principle p {
+  margin: 0;
+  color: #d1cbc0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.legacy-shell-content .cv-pathway-topline {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 14px;
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #39362e;
+}
+.legacy-shell-content .cv-pathway-index {
+  color: #b99a61;
+  font: 700 10px/1.5 'Manrope', Arial, sans-serif;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+.legacy-shell-content .cv-pathway-status {
+  display: inline-block;
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 1px solid #4b463a;
+  color: #c9c1b3;
+  font: 600 10px/1.45 'Manrope', Arial, sans-serif;
+  letter-spacing: .03em;
+  text-align: right;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.legacy-shell-content .cv-pathway-courses {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px !important;
+  width: 100%;
+}
+.legacy-shell-content .cv-pathway-course {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start !important;
+  justify-content: start !important;
+  gap: 5px !important;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 13px !important;
+  border: 1px solid #39362e !important;
+  border-radius: 2px !important;
+  background: #131310 !important;
+  color: #eeeae1 !important;
+  text-decoration: none !important;
+}
+.legacy-shell-content .cv-pathway-course-title {
+  display: block;
+  min-width: 0;
+  color: #eeeae1 !important;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.legacy-shell-content .cv-pathway-course-ages {
+  display: block;
+  color: #b99a61 !important;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: .025em;
+}
+.legacy-shell-content .cv-pathway-course:hover {
+  border-color: #8f774c !important;
+  background: #191813 !important;
+}
+.legacy-shell-content .cv-nextgen-school-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+.legacy-shell-content .cv-nextgen-school-top small {
+  display: inline-block;
+  color: #b99a61;
+  line-height: 1.5;
+}
+.legacy-shell-content .cv-learning-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 12px;
+}
+.legacy-shell-content .cv-learning-card-top > span {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.legacy-shell-content .cv-learning-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+.legacy-shell-content .cv-learning-meta > span {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.legacy-shell-content .cv-progress-track {
+  display: block;
+  width: 100%;
+  height: 5px;
+  overflow: hidden;
+  background: #39362e;
+}
+.legacy-shell-content .cv-progress-track > span {
+  display: block;
+  height: 100%;
+  background: #b99a61;
+}
+@media (max-width: 760px) {
+  .cv-portfolio-page .cv-business-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .cv-portfolio-page .cv-business-card {
+    padding: 20px !important;
+  }
+  .cv-portfolio-page .cv-business-art {
+    margin-bottom: 16px !important;
+  }
+  .legacy-shell-content .cv-pathway-topline {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .legacy-shell-content .cv-pathway-course {
+    padding: 12px !important;
+  }
+}
+@media (max-width: 380px) {
+  .legacy-shell-content .cv-pathway-topline {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+  .legacy-shell-content .cv-pathway-status {
+    text-align: left;
+  }
+}
