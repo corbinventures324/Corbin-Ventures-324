@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { CrestMark } from "@/components/LegacyDesign";
 
 export default function SplashGate({ children }: { children: ReactNode }) {
   const [visible, setVisible] = useState(true);
@@ -37,7 +38,7 @@ export default function SplashGate({ children }: { children: ReactNode }) {
       {ready && visible && (
         <section className={closing ? "cl-splash is-closing" : "cl-splash"} aria-label="The Corbin Family Legacy introduction">
           <div className="cl-splash-panel">
-            <div className="cl-splash-crest"><img src="/corbin-crest-generated.svg" alt="" /></div>
+            <div className="cl-splash-crest"><CrestMark variant="standard" /></div>
             <p className="cl-splash-kicker">A MULTIGENERATIONAL FAMILY INSTITUTION</p>
             <p className="cl-splash-name">THE CORBIN<br /><span>FAMILY LEGACY</span></p>
             <p className="cl-splash-line">Built with purpose. Strengthened by generations.</p>
