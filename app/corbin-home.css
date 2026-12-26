@@ -193,3 +193,134 @@
   .cl-division-card p{font-size:9px;line-height:1.45;margin:0 0 9px}
   .cl-division-card b{font-size:7px;letter-spacing:.12em}
 }
+
+
+/* Refined entrance and transition: the vault artwork is scenery, never a screenshot of UI. */
+.cl-gate{
+  min-height:100svh;
+  background:
+    radial-gradient(ellipse at 70% 68%,rgba(121,75,26,.32),transparent 42%),
+    radial-gradient(ellipse at 12% 12%,rgba(81,52,21,.18),transparent 38%),
+    #090705;
+}
+.cl-gate:before{
+  z-index:0;
+  background:linear-gradient(180deg,rgba(4,3,2,.12),rgba(4,3,2,.34) 64%,rgba(4,3,2,.88));
+}
+.cl-gate-atmosphere{z-index:0;opacity:.08}
+.cl-gate-door{z-index:1}
+.cl-gate-copy{z-index:2}
+.cl-unlock{
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(117,73,27,.35),transparent 55%),
+    #070503;
+}
+.cl-unlock-image{
+  background-image:url('/corbin-vault-mobile.svg');
+  background-position:center;
+  background-size:cover;
+  filter:contrast(1.04) saturate(1.04);
+  animation:cl-vault-reveal 1.9s cubic-bezier(.2,.72,.2,1) both;
+}
+.cl-unlock:before{
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(circle at center,transparent 18%,rgba(5,3,2,.28) 64%,rgba(5,3,2,.88) 100%);
+  animation:cl-vault-vignette 1.9s ease both;
+}
+.cl-unlock:after{
+  z-index:2;
+  background:linear-gradient(0deg,rgba(5,4,3,.88),transparent 30%,rgba(5,4,3,.16));
+}
+.cl-unlock-caption{
+  z-index:3;
+  bottom:max(34px,env(safe-area-inset-bottom));
+  width:calc(100% - 36px);
+  color:#ead09a;
+  font-size:9px;
+  line-height:1.8;
+  letter-spacing:.2em;
+}
+@keyframes cl-vault-reveal{
+  0%{opacity:.35;transform:scale(.78);clip-path:circle(19% at 50% 50%);filter:brightness(.45) blur(5px)}
+  48%{opacity:1;filter:brightness(1.12) blur(0)}
+  100%{opacity:1;transform:scale(1.04);clip-path:circle(100% at 50% 50%);filter:brightness(1)}
+}
+@keyframes cl-vault-vignette{0%{opacity:1}55%{opacity:.45}100%{opacity:1}}
+@media(max-width:760px){
+  .cl-gate{
+    min-height:100svh;
+    height:auto;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-start;
+    padding:clamp(32px,6vh,54px) 22px max(74px,calc(env(safe-area-inset-bottom) + 60px));
+  }
+  .cl-gate-copy{
+    width:100%;
+    min-width:0;
+    max-width:520px;
+    margin:0 auto;
+    padding:0;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .cl-overline{font-size:9px;letter-spacing:.25em;margin-bottom:20px}
+  .cl-gate-copy h1{
+    font-size:clamp(48px,13vw,68px);
+    line-height:.88;
+    letter-spacing:.105em;
+    text-align:center;
+  }
+  .cl-gate-copy p{
+    margin:20px 0 22px;
+    font-size:10px;
+    line-height:1.8;
+    letter-spacing:.18em;
+  }
+  .cl-enter{
+    width:min(100%,290px);
+    min-height:52px;
+    height:auto;
+    padding:0 22px;
+    font-size:9px;
+  }
+  .cl-gate-door{
+    position:relative;
+    z-index:1;
+    top:auto;
+    right:auto;
+    bottom:auto;
+    transform:none;
+    width:min(100%,560px);
+    max-width:100%;
+    flex:0 0 auto;
+    aspect-ratio:578/292;
+    margin:24px auto 0;
+    opacity:1;
+    background-position:center;
+    background-size:contain;
+    filter:drop-shadow(0 14px 32px #000b) contrast(1.06) saturate(1.04);
+  }
+  .cl-gate-foot{
+    left:12px;
+    right:12px;
+    bottom:max(16px,env(safe-area-inset-bottom));
+    justify-content:center;
+    gap:8px;
+    font-size:7px;
+    letter-spacing:.13em;
+    white-space:nowrap;
+  }
+  .cl-unlock-image{background-size:cover;background-position:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .cl-unlock-image,.cl-unlock:before{animation:none}
+  .cl-unlock-image{clip-path:none;transform:none;filter:none}
+}
