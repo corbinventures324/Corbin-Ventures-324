@@ -129,3 +129,10 @@ html:has(.cl-site){scroll-behavior:smooth;scroll-padding-top:90px}
 @media(max-width:760px){.cl-links{top:72px;left:0;right:0;width:100%;max-height:calc(100svh - 72px);grid-template-columns:1fr;padding:12px 20px 22px}.cl-links.is-open{display:grid}.cl-links a{min-height:48px;font-size:10px}}
 
 .cl-division-card:after,.cl-venture-card:after{content:"";position:absolute;top:0;right:0;width:34px;height:100%;opacity:.06;pointer-events:none;background:url('/legacy-brushed-brass.svg') center/cover;mix-blend-mode:screen}
+
+/* Keep the architectural monogram as a quiet accent rather than a hero illustration. */
+.cl-room-aside{opacity:.38}
+.cl-aside-ring{width:min(16vw,190px);box-shadow:0 0 0 8px rgba(198,163,106,.025),0 0 0 18px rgba(198,163,106,.018),inset 0 0 32px rgba(198,163,106,.035)}
+.cl-aside-ring:before{width:min(13vw,150px)}
+.cl-aside-ring span{font-size:clamp(80px,9vw,118px)}
+@media(max-width:760px){.cl-room-aside{opacity:.27}.cl-aside-ring{width:30vw;max-width:132px}.cl-aside-ring:before{width:25vw}.cl-aside-ring span{font-size:74px}}
