@@ -412,3 +412,10 @@ hr{border:0;border-top:1px solid var(--legacy-line)}
 
 .cl-splash.is-closing{opacity:0;transform:scale(1.012);transition:opacity .52s ease,transform .52s ease;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.cl-splash.is-closing{transition:none}}
+
+/* Minimal persistent header with a true menu drawer on desktop and mobile */
+.legacy-menu-button{display:inline-flex}
+.legacy-primary-nav{display:none;position:absolute;top:78px;right:clamp(16px,5vw,76px);left:auto;z-index:90;width:min(560px,calc(100vw - 32px));max-height:min(72vh,680px);overflow:auto;display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:12px;border:1px solid var(--legacy-line);background:rgba(10,13,14,.99);box-shadow:0 24px 50px #000b}
+.legacy-primary-nav.is-open{display:grid}
+.legacy-primary-nav a{display:flex;min-height:48px;align-items:center;padding:10px 13px;border-bottom:1px solid rgba(199,164,107,.15);font-size:9px}
+@media(max-width:760px){.legacy-primary-nav{top:70px;left:0;right:0;width:100%;max-height:calc(100svh - 70px);grid-template-columns:1fr;padding:10px 20px 22px}.legacy-primary-nav.is-open{display:grid}}
