@@ -1,3 +1,4 @@
+import { DivisionTemplate } from "@/components/LegacyDesign";
 import Link from "next/link";
 import { createClient } from "@/utils/supabase/server";
 
@@ -27,7 +28,7 @@ export default async function NextGen() {
   for(const l of lessons??[])lessonsPerModule.set(l.module_id,(lessonsPerModule.get(l.module_id)??0)+1);
   for(const m of modules??[])lessonCounts.set(m.course_id,(lessonCounts.get(m.course_id)??0)+(lessonsPerModule.get(m.id)??0));
 
-  return <main className="wrap section cv-interior-page">
+  return <><DivisionTemplate index="03" name="Corbin NextGen" eyebrow="EDUCATION, TRAINING & DEVELOPMENT" overview="Develop knowledge, skills, leadership and practical opportunity through lifelong learning pathways for family learners at every stage." mandate="Prepare people with the capability, confidence and practical tools to create, lead and contribute." focus={["Learning & education","Skills & training","Leadership","Opportunity & access"]} previous={{href:"/capital",label:"Corbin Capital"}} next={{href:"/foundation",label:"Corbin Foundation"}} /><main className="wrap section cv-interior-page">
     <div className="eyebrow">03 / CORBIN NEXTGEN</div><h1>Prepare for a future<br/>you can <em>shape.</em></h1>
     <p className="page-lead">Free learning for everyone. Explore practical knowledge, confidence and informed decision-making—from early money habits through enterprise leadership and family stewardship. No membership, payment or age-based lock is required to read the trainings.</p>
     <section className="nextgen-banner cv-nextgen-banner"><div className="eyebrow">LEARNING · LEADERSHIP · OPPORTUNITY</div><h2>Start with the tools.<br/>Grow into the possibility.</h2><p>A free, open learning institution for the public, with pathways in financial capability, entrepreneurship, education, enterprise, leadership and legacy.</p></section>
@@ -79,5 +80,5 @@ export default async function NextGen() {
       {!courses?.length?<p className="cv-member-note">The published learning catalog is being prepared. Check back as courses are released.</p>:null}
     </section>
     <p className="cv-member-note">All published lessons are free to read without an account. Signing in as an active family member is only needed to save personal course progress. Guardian consent applies to progress records for learners under 18, not to reading public learning material.</p>
-  </main>;
+  </main></>;
 }
