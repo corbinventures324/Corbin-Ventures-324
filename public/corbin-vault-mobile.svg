@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#090604"/><stop offset=".42" stop-color="#241608"/><stop offset="1" stop-color="#070504"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".25" stop-color="#d5a44d"/><stop offset=".52" stop-color="#81501e"/><stop offset=".78" stop-color="#f0ce83"/><stop offset="1" stop-color="#8d5b24"/></linearGradient>
+ <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1b1008"/><stop offset=".53" stop-color="#130c07"/><stop offset="1" stop-color="#080604"/></linearGradient>
+ <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2b1a0d" stop-opacity=".96"/><stop offset=".5" stop-color="#120b07" stop-opacity=".95"/><stop offset="1" stop-color="#211407" stop-opacity=".92"/></linearGradient>
+ <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#372310"/><stop offset=".18" stop-color="#160e08"/><stop offset="1" stop-color="#030303"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#f5c66d" stop-opacity=".28"/><stop offset="1" stop-color="#f5c66d" stop-opacity="0"/></radialGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+ <pattern id="grain" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 4h18M0 13h18" stroke="#f4ca7b" stroke-opacity=".025" stroke-width="1"/></pattern>
+</defs>
+<rect width="720" height="1280" fill="url(#bg)"/>
+<ellipse cx="360" cy="560" rx="420" ry="480" fill="url(#glow)" filter="url(#soft)"/>
+<rect x="0" y="0" width="720" height="1015" fill="url(#wall)"/>
+<!-- deep vault chamber and nested architectural arches -->
+<path d="M-28 705V420C-28 155 137 20 360 20s388 135 388 400v285" fill="none" stroke="#4a2e12" stroke-width="70"/>
+<path d="M-6 705V420C-6 181 148 48 360 48s366 133 366 372v285" fill="none" stroke="url(#gold)" stroke-width="7"/>
+<path d="M22 700V425C22 207 166 77 360 77s338 130 338 348v275" fill="none" stroke="#b77c35" stroke-opacity=".55" stroke-width="2"/>
+<path d="M53 702V435C53 233 184 112 360 112s307 121 307 323v267" fill="none" stroke="#e2b667" stroke-opacity=".42" stroke-width="2"/>
+<path d="M88 702V444C88 270 205 152 360 152s272 118 272 292v258" fill="none" stroke="#92602a" stroke-width="2"/>
+<!-- side pilasters -->
+<g fill="#120b07" stroke="url(#gold)" stroke-width="3">
+ <path d="M18 258h38v478H18z"/><path d="M664 258h38v478h-38z"/>
+ <path d="M7 259h60v15H7zM7 715h60v18H7zM653 259h60v15h-60zM653 715h60v18h-60z"/>
+ <path d="M75 320h18v380H75zM627 320h18v380h-18z"/>
+</g>
+<g fill="#d9a95d">
+ <circle cx="37" cy="292" r="4"/><circle cx="37" cy="690" r="4"/><circle cx="683" cy="292" r="4"/><circle cx="683" cy="690" r="4"/>
+ <circle cx="84" cy="350" r="3"/><circle cx="636" cy="350" r="3"/>
+</g>
+<!-- central recessed wall, intentionally free of lettering -->
+<rect x="104" y="286" width="512" height="554" rx="4" fill="#090705" stroke="#765027" stroke-width="7"/>
+<rect x="118" y="300" width="484" height="526" rx="2" fill="url(#panel)" stroke="#d0a05a" stroke-opacity=".78" stroke-width="2"/>
+<path d="M145 328h430M145 798h430" stroke="#e1b76b" stroke-opacity=".32" stroke-width="2"/>
+<path d="M159 345h402M159 781h402" stroke="#d6a45a" stroke-opacity=".15"/>
+<path d="M123 309h474M123 817h474" stroke="#f4d38f" stroke-opacity=".28"/>
+<!-- brass ceiling lights -->
+<g fill="url(#gold)">
+ <path d="M70 244h580l-15 9H85z"/><path d="M112 267h496l-8 5H120z"/>
+ <circle cx="150" cy="250" r="4"/><circle cx="570" cy="250" r="4"/>
+ <circle cx="240" cy="250" r="3"/><circle cx="480" cy="250" r="3"/>
+</g>
+<g fill="#f6d28c" opacity=".9">
+ <circle cx="360" cy="247" r="5"/><circle cx="80" cy="250" r="3"/><circle cx="640" cy="250" r="3"/>
+</g>
+<!-- illuminated side display niches -->
+<g>
+ <rect x="0" y="338" width="94" height="12" fill="url(#gold)"/>
+ <rect x="626" y="338" width="94" height="12" fill="url(#gold)"/>
+ <rect x="0" y="512" width="94" height="11" fill="url(#gold)"/>
+ <rect x="626" y="512" width="94" height="11" fill="url(#gold)"/>
+ <rect x="0" y="691" width="94" height="12" fill="url(#gold)"/>
+ <rect x="626" y="691" width="94" height="12" fill="url(#gold)"/>
+ <path d="M0 342h92M628 342h92M0 516h92M628 516h92" stroke="#fff0bd" stroke-opacity=".5"/>
+ <g fill="#2c1a0c" stroke="#c49147" stroke-width="2">
+  <rect x="14" y="361" width="9" height="140"/><rect x="27" y="374" width="8" height="127"/><rect x="40" y="352" width="10" height="149"/><rect x="55" y="369" width="8" height="132"/><rect x="68" y="380" width="9" height="121"/>
+  <rect x="641" y="361" width="9" height="140"/><rect x="654" y="374" width="8" height="127"/><rect x="667" y="352" width="10" height="149"/><rect x="682" y="369" width="8" height="132"/><rect x="695" y="380" width="9" height="121"/>
+ </g>
+</g>
+<!-- gold botanical forms at the sides -->
+<g fill="none" stroke="#b98a48" stroke-width="3" stroke-linecap="round">
+ <path d="M51 675q-4-93 20-162M43 595q-21-30-28-58M53 568q27-27 35-51M58 625q-23-18-35-40M65 548q-1-31 12-49"/>
+ <path d="M669 675q4-93-20-162M677 595q21-30 28-58M667 568q-27-27-35-51M662 625q23-18 35-40M655 548q1-31-12-49"/>
+</g>
+<g fill="#a97736" opacity=".9">
+ <ellipse cx="22" cy="538" rx="8" ry="20" transform="rotate(-34 22 538)"/>
+ <ellipse cx="75" cy="522" rx="8" ry="20" transform="rotate(28 75 522)"/>
+ <ellipse cx="35" cy="588" rx="8" ry="23" transform="rotate(-42 35 588)"/>
+ <ellipse cx="696" cy="538" rx="8" ry="20" transform="rotate(34 696 538)"/>
+ <ellipse cx="645" cy="522" rx="8" ry="20" transform="rotate(-28 645 522)"/>
+ <ellipse cx="685" cy="588" rx="8" ry="23" transform="rotate(42 685 588)"/>
+</g>
+<!-- reflective black marble floor -->
+<path d="M0 894L720 894V1280H0z" fill="url(#floor)"/>
+<path d="M0 900H720M0 929H720" stroke="#d5a65d" stroke-opacity=".52" stroke-width="3"/>
+<path d="M0 942L720 942M0 1000L720 1000M0 1082L720 1082M0 1170L720 1170" stroke="#a7783b" stroke-opacity=".22"/>
+<path d="M0 914l212 88-90 68 220 104M720 914l-212 88 90 68-220 104" stroke="#b68a4d" stroke-opacity=".25" stroke-width="3" fill="none"/>
+<path d="M0 1194l214-78 86 24 190-79 230 42" stroke="#f0cd85" stroke-opacity=".18" stroke-width="3" fill="none"/>
+<!-- family seal medallion in the floor -->
+<ellipse cx="360" cy="1104" rx="250" ry="102" fill="#050403" stroke="#4e3216" stroke-width="22"/>
+<ellipse cx="360" cy="1100" rx="247" ry="98" fill="none" stroke="url(#gold)" stroke-width="7"/>
+<ellipse cx="360" cy="1100" rx="225" ry="79" fill="none" stroke="#bd8944" stroke-opacity=".65" stroke-width="2"/>
+<ellipse cx="360" cy="1100" rx="198" ry="58" fill="none" stroke="#d7ad69" stroke-opacity=".35" stroke-width="2"/>
+<path d="M271 1127c-38-20-51-54-48-76 18 4 39 21 50 48-4-33 7-61 24-78 14 28 13 59-1 85M449 1127c38-20 51-54 48-76-18 4-39 21-50 48 4-33-7-61-24-78-14 28-13 59 1 85" fill="none" stroke="#d8ae65" stroke-width="5" stroke-linecap="round"/>
+<path d="M333 1120c-2-18-1-35 1-52m52 52c2-18 1-35-1-52" stroke="#d8ae65" stroke-width="3" fill="none"/>
+<text x="360" y="1135" text-anchor="middle" font-family="Georgia,serif" font-size="76" fill="url(#gold)">C</text>
+<path d="M337 1054l7-13 9 8 7-16 7 16 9-8 7 13" fill="none" stroke="#e5bf78" stroke-width="4"/>
+<!-- subtle film grain -->
+<rect width="720" height="1280" fill="url(#grain)" opacity=".6"/>
+</svg>
