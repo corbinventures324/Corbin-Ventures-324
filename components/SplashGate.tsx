@@ -3,7 +3,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 
 export default function SplashGate({ children }: { children: ReactNode }) {
-  const [visible, setVisible] = useState(true);\n  const [closing, setClosing] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const [closing, setClosing] = useState(false);
   const [remember, setRemember] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -25,7 +26,9 @@ export default function SplashGate({ children }: { children: ReactNode }) {
     } catch {
       // The transition still works without persistent storage.
     }
-    setVisible(false);
+    setClosing(true);
+    const delay = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? 0 : 520;
+    window.setTimeout(() => setVisible(false), delay);
   };
 
   return (
