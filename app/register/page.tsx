@@ -22,7 +22,7 @@ export default function RegisterPage() {
       </section>
       <div className="cv-access-bottom">
         <p>Already have an account? <Link href="/login">Sign in</Link>.</p>
-        <Link href="/">Return to The Corbin Family Legacy →</Link>
+        <Link href="/">Return to The Corbin Family Legacy</Link>
       </div>
     </main>
   );
