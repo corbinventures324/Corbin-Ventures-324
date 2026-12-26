@@ -29,7 +29,7 @@ export default async function Events() {
               <h2>{event.title}</h2><p>{event.description}</p>
               <small>{new Date(event.starts_at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}{event.location ? ` · ${event.location}` : ""}{event.is_virtual ? " · Online" : ""}</small>
             </div>
-            {event.registration_url && <a href={event.registration_url} target="_blank" rel="noreferrer">Registration details →</a>}
+            {event.registration_url && <a href={event.registration_url} target="_blank" rel="noreferrer">Registration details</a>}
           </article>
         ))}
       </div>
