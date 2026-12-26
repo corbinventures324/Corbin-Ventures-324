@@ -42,7 +42,6 @@ export default function LoginForm() {
       <button type="submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
       {error && <p role="alert">{error}</p>}
       <small>Only approved, active family members can enter the private member environment.</small>
-      <p className="cv-login-register">New to the platform? <Link href="/register">Create an account</Link>.</p>
     </form>
   );
 }
