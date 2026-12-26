@@ -1807,3 +1807,227 @@ hr{border:0;border-top:1px solid var(--legacy-line)}
     justify-self: stretch;
   }
 }
+
+
+/* Non-form workspace controls: plain labels, native selectors styled to match the system. */
+.legacy-shell-content .cv-role-form-fields,
+.legacy-shell-content .cv-guardian-consent-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  min-width: 0;
+}
+.legacy-shell-content .cv-role-form-fields label,
+.legacy-shell-content .cv-guardian-consent-form label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  color: #d8d2c7;
+  font: 600 12px/1.5 'Manrope', Arial, sans-serif;
+}
+.legacy-shell-content .cv-guardian-consent-form label.cv-guardian-affirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+.legacy-shell-content .cv-role-form-fields :is(input,select),
+.legacy-shell-content .cv-guardian-consent-form select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 1px solid #4b473d;
+  border-radius: 2px;
+  background: #10100e;
+  color: #eeeae1;
+  font: 400 14px/1.55 'Manrope', Arial, sans-serif;
+}
+.legacy-shell-content .cv-guardian-consent-form input[type="checkbox"] {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: #b99a61;
+}
+.legacy-shell-content .cv-guardian-consent-form .cv-guardian-affirm span {
+  min-width: 0;
+  color: #c8c2b7;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.legacy-shell-content .cv-role-form-fields button,
+.legacy-shell-content .cv-guardian-consent-form button,
+.legacy-shell-content .cv-register-card button,
+.legacy-shell-content .cv-vault-file-row button,
+.legacy-shell-content .cv-verify-panel button,
+.legacy-shell-content .cv-admin-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0 16px;
+  border: 1px solid #b99a61;
+  border-radius: 2px;
+  background: #b99a61;
+  color: #151512;
+  font: 700 10px/1.3 'Manrope', Arial, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+.legacy-shell-content .cv-register-card button.cv-secondary-button,
+.legacy-shell-content .cv-admin-actions button.secondary {
+  border-color: #625c4f;
+  background: transparent;
+  color: #e2ddd3;
+}
+.legacy-shell-content .cv-guardian-consent-form button:disabled,
+.legacy-shell-content .cv-role-form-fields button:disabled,
+.legacy-shell-content .cv-register-card button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+.legacy-shell-content .cv-register-list-head h2 {
+  margin: 8px 0;
+  color: #eeeae1;
+  line-height: 1.15;
+}
+.legacy-shell-content .cv-register-list-head > p {
+  margin: 0;
+  color: #bdb7ab;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Matte, restrained finishes across every interior section. */
+.legacy-shell-content .legacy-metal-card,
+.legacy-shell-content .interior-card,
+.legacy-shell-content .access-panel,
+.legacy-shell-content .cv-access-intro,
+.legacy-shell-content .cv-access-status,
+.legacy-shell-content .cv-gov-hero,
+.legacy-shell-content .cv-gov-stat,
+.legacy-shell-content .cv-gov-seat,
+.legacy-shell-content .cv-gov-committee,
+.legacy-shell-content .cv-gov-rule-panel,
+.legacy-shell-content .cv-gov-integrity-note,
+.legacy-shell-content .cv-gov-adoption li {
+  border-radius: 2px !important;
+  background: #171714 !important;
+  box-shadow: none !important;
+}
+.legacy-shell-content .legacy-metal-card::before,
+.legacy-shell-content .legacy-metal-card::after {
+  display: none !important;
+  content: none !important;
+}
+.legacy-shell-content .cv-gov-stat,
+.legacy-shell-content .cv-gov-seat,
+.legacy-shell-content .cv-gov-committee,
+.legacy-shell-content .cv-gov-rule-panel,
+.legacy-shell-content .cv-gov-integrity-note,
+.legacy-shell-content .cv-gov-adoption li {
+  border-color: #39362e !important;
+}
+.legacy-shell-content .cv-gov-stat strong,
+.legacy-shell-content .cv-gov-stat > span,
+.legacy-shell-content .cv-gov-stat small,
+.legacy-shell-content .cv-gov-seat h4,
+.legacy-shell-content .cv-gov-seat p,
+.legacy-shell-content .cv-gov-committee h4,
+.legacy-shell-content .cv-gov-committee p,
+.legacy-shell-content .cv-gov-rule-panel h3,
+.legacy-shell-content .cv-gov-rule-panel dt,
+.legacy-shell-content .cv-gov-rule-panel dd,
+.legacy-shell-content .cv-gov-integrity-note strong,
+.legacy-shell-content .cv-gov-integrity-note p,
+.legacy-shell-content .cv-gov-adoption li p {
+  color: #d8d2c7 !important;
+}
+.legacy-shell-content .cv-gov-stat strong,
+.legacy-shell-content .cv-gov-seat-status,
+.legacy-shell-content .cv-gov-committee > span {
+  color: #d0b77f !important;
+}
+
+/* Remove common gradient/glow treatments from the long-form wealth page. */
+.cv-wealth-hub .cv-wealth-hero,
+.cv-wealth-hub .cv-wealth-disclosure,
+.cv-wealth-hub .cv-wealth-callout,
+.cv-wealth-hub .cv-structure-primer,
+.cv-wealth-hub .cv-promotion-card,
+.cv-wealth-hub .cv-institution-card,
+.cv-wealth-hub .cv-directory-column,
+.cv-wealth-hub .cv-protection-grid > *,
+.cv-wealth-hub .cv-family-learning,
+.cv-wealth-hub .cv-wealth-closing,
+.cv-wealth-hub .cv-entity-flow > div:not(.cv-entity-subs) {
+  background: #171714 !important;
+  border: 1px solid #39362e !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.cv-wealth-hub .cv-wealth-hero::before,
+.cv-wealth-hub .cv-wealth-hero::after,
+.cv-wealth-hub .cv-promotion-card::before,
+.cv-wealth-hub .cv-institution-card::before {
+  content: none !important;
+  display: none !important;
+}
+.cv-wealth-hub .cv-wealth-jump-nav a,
+.cv-wealth-hub .cv-wealth-resource-links a {
+  border-radius: 2px !important;
+  background: #171714 !important;
+  box-shadow: none !important;
+}
+
+/* Homepage: editorial typography, matte surfaces and no decorative glow. */
+.cl-site .cl-division-card,
+.cl-site .cl-venture-card {
+  border: 1px solid #39362e !important;
+  border-radius: 0 !important;
+  background: #171714 !important;
+  box-shadow: none !important;
+}
+.cl-site .cl-division-card::before,
+.cl-site .cl-division-card::after,
+.cl-site .cl-venture-card::before,
+.cl-site .cl-venture-card::after {
+  content: none !important;
+  display: none !important;
+}
+.cl-site .cl-division-card:hover,
+.cl-site .cl-venture-card:hover {
+  transform: none !important;
+  border-color: #b99a61 !important;
+  box-shadow: none !important;
+}
+.cl-site .cl-room-grain {
+  display: none !important;
+}
+.cl-site .cl-primary-action,
+.cl-site .cl-secondary-action {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+@media (max-width: 760px) {
+  .legacy-shell-content .cv-role-form-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .legacy-shell-content .cv-role-form-fields button,
+  .legacy-shell-content .cv-guardian-consent-form button,
+  .legacy-shell-content .cv-register-card button,
+  .legacy-shell-content .cv-vault-file-row button {
+    width: 100%;
+    justify-self: stretch;
+  }
+}
