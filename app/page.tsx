@@ -1,7 +1,8 @@
 "use client";
 
 import CorbinLegacyHomepage from "./CorbinLegacyHomepage";
+import SplashGate from "@/components/SplashGate";
 
 export default function Home() {
-  return <CorbinLegacyHomepage />;
+  return <SplashGate><CorbinLegacyHomepage /></SplashGate>;
 }
