@@ -1,10 +1,10 @@
 type VentureWebsite={label:string;url:string};
 type PortfolioVenture={number:string;name:string;category:string;description:string;tone:string;descriptor:string;websites?:VentureWebsite[]};
 const ventures:PortfolioVenture[]=[
- {number:"01",name:"HiFi Wireless",category:"Technology & connectivity",description:"Mobile technology, devices and connectivity services.",tone:"hifi",descriptor:"CONNECTED BY DESIGN",websites:[{label:"Visit HiFi Wireless",url:"https://www.hifiwireless.net"}]},
+ {number:"01",name:"HiFi Wireless",category:"Technology & connectivity",description:"Mobile technology, devices and connectivity services.",tone:"hifi",descriptor:"CONNECTED BY DESIGN",websites:[{label:"Visit HiFi Da Plug",url:"https://hifidaplug.com"}]},
  {number:"02",name:"Rich City Hoops",category:"Sports, culture & community",description:"Leagues, events, media and community experiences.",tone:"hoops",descriptor:"COMPETITION. CULTURE. COMMUNITY.",websites:[{label:"Visit Rich City Hoops",url:"https://richcityhoops.com"},{label:"Visit Rich City League",url:"https://www.rich-city-league.com"}]},
  {number:"03",name:"Lavender Love",category:"Consumer & lifestyle",description:"A consumer brand concept shaped around care, quality and thoughtful experiences.",tone:"lavender",descriptor:"A MORE THOUGHTFUL EVERYDAY"},
- {number:"04",name:"The Sweet Shop",category:"Consumer & lifestyle",description:"A consumer brand concept centered on craft and shared experiences.",tone:"sweet",descriptor:"MADE TO BE SHARED"}
+ {number:"04",name:"The Sweet Shop",category:"Consumer & lifestyle",description:"A consumer brand concept centered on craft and shared experiences.",tone:"sweet",descriptor:"MADE TO BE SHARED",websites:[{label:"Visit The Sweet Shop",url:"https://thesweetshoptruck.com"}]}
 ];
 export default function Portfolio(){
  return <main className="wrap section cv-portfolio-page">
