@@ -146,10 +146,10 @@
 @media(max-width:760px){
   .cl-room{height:590px;min-height:590px;background:#100904}
   .cl-room-art{
-    background-image:url('/corbin-vault-mobile.webp');
+    background-image:linear-gradient(180deg,rgba(5,4,3,.36),rgba(5,4,3,.44) 52%,rgba(5,4,3,.68)),url('/corbin-vault-door.webp');
     background-size:cover;
-    background-position:center 48%;
-    filter:none;
+    background-position:center 50%;
+    filter:contrast(1.04) saturate(1.04);
   }
   .cl-room:after{
     background:linear-gradient(180deg,rgba(5,4,3,.12) 0%,rgba(5,4,3,.28) 25%,rgba(5,4,3,.55) 100%);
