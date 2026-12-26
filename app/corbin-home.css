@@ -146,7 +146,7 @@
 @media(max-width:760px){
   .cl-room{height:590px;min-height:590px;background:#100904}
   .cl-room-art{
-    background-image:url('/corbin-vault-door.webp');
+    background-image:url('/corbin-vault-mobile.svg');
     background-size:cover;
     background-position:center 50%;
     filter:contrast(1.04) saturate(1.04);
