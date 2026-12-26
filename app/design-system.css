@@ -1,0 +1,215 @@
+/* Corbin Legacy shared form and typography system */
+:root {
+  --cv-black: #0D0C0A;
+  --cv-panel: #171410;
+  --cv-panel-raised: #211B15;
+  --cv-ivory: #F4F1EA;
+  --cv-muted: #A69F91;
+  --cv-gold: #C5A059;
+  --cv-gold-light: #DFC281;
+  --cv-line: #393126;
+  --cv-danger: #D58B80;
+  --cv-success: #9EB69A;
+}
+html { color-scheme: dark; }
+body { font-family: 'Manrope', Arial, sans-serif; }
+h1, h2, h3, h4 { text-wrap: balance; }
+.cv-login-form,
+.cv-profile-form {
+  width: 100%;
+  color: var(--cv-ivory);
+  font-family: 'Manrope', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.cv-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  max-width: 520px;
+  margin-inline: auto;
+  padding: clamp(22px, 4vw, 38px);
+  border: 1px solid var(--cv-line);
+  background: linear-gradient(145deg, rgba(33,27,21,.96), rgba(19,17,14,.98));
+  box-shadow: 0 24px 70px rgba(0,0,0,.24);
+}
+.cv-login-form label,
+.cv-profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--cv-ivory);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .035em;
+}
+.cv-login-form input,
+.cv-profile-field input,
+.cv-profile-field select,
+.cv-profile-field textarea,
+.cv-profile-form input:not([type="checkbox"]),
+.cv-profile-form select,
+.cv-profile-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 13px 15px;
+  border: 1px solid #4A4032;
+  border-radius: 0;
+  outline: 0;
+  background: #0F0E0B;
+  color: var(--cv-ivory);
+  font: 400 13px/1.5 'Manrope', Arial, sans-serif;
+  letter-spacing: 0;
+  box-shadow: none;
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.cv-login-form textarea,
+.cv-profile-form textarea { min-height: 112px; resize: vertical; }
+.cv-login-form input::placeholder,
+.cv-profile-form input::placeholder,
+.cv-profile-form textarea::placeholder { color: #827B70; opacity: 1; }
+.cv-login-form input:focus,
+.cv-profile-form input:focus,
+.cv-profile-form select:focus,
+.cv-profile-form textarea:focus {
+  border-color: var(--cv-gold);
+  background: #14110D;
+  box-shadow: 0 0 0 3px rgba(197,160,89,.12);
+}
+.cv-login-form input:disabled,
+.cv-profile-form input:disabled,
+.cv-profile-form select:disabled,
+.cv-profile-form textarea:disabled { opacity: .55; cursor: not-allowed; }
+.cv-login-form button,
+.cv-profile-actions button {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 0 22px;
+  border: 1px solid var(--cv-gold);
+  border-radius: 0;
+  background: var(--cv-gold);
+  color: var(--cv-black);
+  font: 700 10px/1.2 'Manrope', Arial, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.cv-login-form button:hover:not(:disabled),
+.cv-profile-actions button:hover:not(:disabled) {
+  border-color: var(--cv-gold-light);
+  background: var(--cv-gold-light);
+  transform: translateY(-1px);
+}
+.cv-login-form button:disabled,
+.cv-profile-actions button:disabled { opacity: .58; cursor: wait; }
+.cv-login-form p,
+.cv-profile-form p { color: var(--cv-muted); font-size: 12px; line-height: 1.75; }
+.cv-login-form p[role="alert"],
+.cv-profile-form p[role="alert"],
+.cv-profile-form .cv-admin-error { color: var(--cv-danger); }
+.cv-login-form p[role="status"],
+.cv-profile-form p[role="status"] { color: var(--cv-success); }
+.cv-login-form a,
+.cv-profile-form a { color: var(--cv-gold-light); text-decoration: none; text-underline-offset: 4px; }
+.cv-login-form a:hover,
+.cv-profile-form a:hover { text-decoration: underline; }
+.cv-login-form small {
+  display: block;
+  margin-top: 8px;
+  color: var(--cv-muted);
+  font-size: 10px;
+  line-height: 1.7;
+}
+.cv-login-register { align-self: flex-end; margin: 0 0 4px; }
+.cv-profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 980px;
+  margin-inline: auto;
+  border: 1px solid var(--cv-line);
+  background: rgba(23,20,16,.92);
+}
+.cv-profile-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: clamp(22px, 3.5vw, 34px);
+  border-bottom: 1px solid var(--cv-line);
+}
+.cv-profile-section > .eyebrow,
+.cv-profile-privacy .eyebrow {
+  color: var(--cv-gold);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+.cv-profile-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.cv-profile-fields-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cv-profile-field { min-width: 0; }
+.cv-profile-field input[type="date"] { color-scheme: dark; }
+.cv-profile-form select { appearance: none; }
+.cv-profile-form .cv-member-note {
+  max-width: 760px;
+  margin: -8px 0 0;
+  padding: 12px 15px;
+  border-left: 2px solid var(--cv-gold);
+  background: rgba(197,160,89,.07);
+}
+.cv-profile-privacy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(22px, 3.5vw, 34px);
+  border-bottom: 1px solid var(--cv-line);
+}
+.cv-profile-privacy h2 {
+  margin: 10px 0 5px;
+  color: var(--cv-ivory);
+  font: 400 28px/1.15 'Cormorant Garamond', Georgia, serif;
+}
+.cv-profile-privacy p { max-width: 620px; margin: 0; }
+.cv-profile-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  color: var(--cv-ivory);
+  font-size: 11px;
+  font-weight: 600;
+}
+.cv-profile-toggle input { width: 18px; height: 18px; accent-color: var(--cv-gold); }
+.cv-profile-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 22px clamp(22px, 3.5vw, 34px);
+}
+.cv-profile-actions button { margin: 0; min-width: 180px; }
+.cv-profile-actions p { margin: 0; }
+.cv-application-form .cv-profile-section { gap: 16px; }
+.cv-login-form > h3 {
+  margin: 0 0 4px;
+  color: var(--cv-ivory);
+  font: 400 34px/1.1 'Cormorant Garamond', Georgia, serif;
+}
+.cv-login-form strong { color: var(--cv-ivory); font-weight: 600; }
+@media (max-width: 680px) {
+  .cv-login-form { padding: 22px 18px; }
+  .cv-profile-fields, .cv-profile-fields-three { grid-template-columns: 1fr; gap: 16px; }
+  .cv-profile-privacy { align-items: flex-start; flex-direction: column; }
+  .cv-profile-actions { align-items: stretch; flex-direction: column; }
+  .cv-profile-actions button { width: 100%; }
+}
