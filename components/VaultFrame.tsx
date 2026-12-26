@@ -60,7 +60,7 @@ export default function VaultFrame({ children }: { children: ReactNode }) {
       <nav id="legacy-primary-nav" className={menuOpen ? "legacy-primary-nav is-open" : "legacy-primary-nav"} aria-label="Primary navigation">
         {links.map(item => <Link key={item.href} href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined} onClick={() => setMenuOpen(false)}>{item.label}</Link>)}
       </nav>
-      <Link className="legacy-access-link" href="/login">FAMILY ACCESS <span aria-hidden="true">↗</span></Link>
+      <Link className="legacy-access-link" href="/login">FAMILY ACCESS</Link>
     </header>
     <div className="legacy-breadcrumb" aria-label="Breadcrumb"><Link href="/">HOME</Link><span aria-hidden="true">/</span>{segments.length > 1 ? <><Link href={"/" + segments[0]}>{labels[segments[0]] ?? segments[0].toUpperCase()}</Link><span aria-hidden="true">/</span></> : null}<span aria-current="page">{current.toUpperCase()}</span></div>
     <div id="main-content" className="legacy-shell-content">{children}</div>
