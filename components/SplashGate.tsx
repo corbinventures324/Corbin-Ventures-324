@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 
 export default function SplashGate({ children }: { children: ReactNode }) {
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(true);\n  const [closing, setClosing] = useState(false);
   const [remember, setRemember] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -32,7 +32,7 @@ export default function SplashGate({ children }: { children: ReactNode }) {
     <>
       {children}
       {ready && visible && (
-        <section className="cl-splash" aria-label="The Corbin Family Legacy introduction">
+        <section className={closing ? "cl-splash is-closing" : "cl-splash"} aria-label="The Corbin Family Legacy introduction">
           <div className="cl-splash-panel">
             <div className="cl-splash-crest"><img src="/corbin-crest-generated.svg" alt="" /></div>
             <p className="cl-splash-kicker">A MULTIGENERATIONAL FAMILY INSTITUTION</p>
