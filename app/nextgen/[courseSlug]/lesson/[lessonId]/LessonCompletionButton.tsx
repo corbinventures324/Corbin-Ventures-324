@@ -12,5 +12,5 @@ export default function LessonCompletionButton({userId,courseId,lessonId,totalLe
  const{error:enrollError}=await supabase.from("course_enrollments").update({progress_percent:percent,status:percent===100?"completed":"in_progress",completed_at:percent===100?now:null}).eq("user_id",userId).eq("course_id",courseId);
  setBusy(false);setMessage(enrollError?"Lesson saved. Course summary will refresh when you return to the curriculum.":"Lesson completed. Your course progress has been updated.");router.refresh();
  }
- return <div className="cv-learning-action"><button type="button" onClick={complete} disabled={busy||alreadyCompleted}>{busy?"Saving…":alreadyCompleted?"Completed":"Mark lesson complete"}</button>{message?<p role="status">{message}</p>:null}{alreadyCompleted?<Link href={nextLessonHref}>Continue learning →</Link>:null}</div>;
+ return <div className="cv-learning-action"><button type="button" onClick={complete} disabled={busy||alreadyCompleted}>{busy?"Saving…":alreadyCompleted?"Completed":"Mark lesson complete"}</button>{message?<p role="status">{message}</p>:null}{alreadyCompleted?<Link href={nextLessonHref}>Continue learning</Link>:null}</div>;
 }
