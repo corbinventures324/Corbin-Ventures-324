@@ -763,3 +763,237 @@ hr{border:0;border-top:1px solid var(--legacy-line)}
   font-size: clamp(14px, 1.05vw, 16px);
   line-height: 1.85;
 }
+
+
+/* STRUCTURAL READABILITY REPAIR — pathway, course, opportunity and form layouts */
+.legacy-shell-content .cv-pathway-grid,
+.legacy-shell-content .cv-learning-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 18px;
+}
+.legacy-shell-content .cv-pathway-card,
+.legacy-shell-content .cv-learning-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  padding: clamp(18px, 2.2vw, 26px);
+  border: 1px solid rgba(199,164,107,.38);
+  background: linear-gradient(145deg, #211b15, #171b1c 78%);
+  color: #f4f1ea;
+  text-decoration: none;
+}
+.legacy-shell-content .cv-pathway-card h3,
+.legacy-shell-content .cv-learning-card h3 {
+  margin: 0;
+  color: #f4f1ea;
+  line-height: 1.2;
+}
+.legacy-shell-content .cv-pathway-card p,
+.legacy-shell-content .cv-learning-card p {
+  margin: 0;
+  color: #d7d1c7;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.legacy-shell-content .cv-register-card-top,
+.legacy-shell-content .cv-learning-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  width: 100%;
+  color: #dfc281;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: .07em;
+}
+.legacy-shell-content .cv-register-card-top small,
+.legacy-shell-content .cv-learning-card-top span:last-child {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 5px 9px;
+  border: 1px solid rgba(199,164,107,.24);
+  border-radius: 3px;
+  background: rgba(199,164,107,.09);
+  color: #e2d8c7;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.legacy-shell-content .cv-pathway-courses {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+}
+.legacy-shell-content .cv-pathway-courses a {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+  border: 1px solid rgba(199,164,107,.22);
+  background: rgba(8,10,10,.38);
+  color: #f1ede4;
+  line-height: 1.45;
+}
+.legacy-shell-content .cv-pathway-courses a span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.legacy-shell-content .cv-pathway-courses a small {
+  flex: 0 0 auto;
+  color: #dfc281;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.legacy-shell-content .cv-learning-card-top {
+  justify-content: flex-start;
+  gap: 8px 12px;
+}
+.legacy-shell-content .cv-learning-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: auto;
+}
+.legacy-shell-content .cv-learning-meta span {
+  display: inline-flex;
+  padding: 6px 9px;
+  border: 1px solid rgba(199,164,107,.2);
+  background: rgba(199,164,107,.08);
+  color: #d8d1c5;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.legacy-shell-content .cv-learning-card > b {
+  display: inline-block;
+  margin-top: 2px;
+  color: #e2c17e;
+  font-size: 13px;
+}
+.legacy-shell-content .cv-foundation-workspace {
+  color: #f4f1ea;
+}
+.legacy-shell-content .cv-foundation-workspace form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+.legacy-shell-content .cv-foundation-workspace form label {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+  color: #eee8dc;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.legacy-shell-content .cv-foundation-workspace .cv-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.legacy-shell-content .cv-foundation-workspace input,
+.legacy-shell-content .cv-foundation-workspace select,
+.legacy-shell-content .cv-foundation-workspace textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 1px solid #62523b;
+  border-radius: 3px;
+  background: #111211;
+  color: #f4f1ea;
+  font: 400 14px/1.5 'Manrope', Arial, sans-serif;
+}
+.legacy-shell-content .cv-foundation-workspace textarea {
+  min-height: 116px;
+  resize: vertical;
+}
+.legacy-shell-content .cv-foundation-workspace button[type="submit"] {
+  justify-self: start;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid #dfc281;
+  background: #c5a059;
+  color: #17120b;
+  font-weight: 700;
+}
+.legacy-shell-content .cv-foundation-workspace .cv-workspace-form,
+.legacy-shell-content .cv-foundation-workspace .cv-empty-register,
+.legacy-shell-content .cv-foundation-workspace .cv-register-card {
+  min-width: 0;
+  padding: clamp(18px, 2.4vw, 26px);
+  border: 1px solid rgba(199,164,107,.35);
+  background: linear-gradient(145deg, #211b15, #171b1c);
+  color: #f4f1ea;
+}
+.legacy-shell-content .cv-foundation-workspace .cv-register-card h3,
+.legacy-shell-content .cv-foundation-workspace .cv-empty-register h3 {
+  color: #f4f1ea;
+}
+.legacy-shell-content .cv-foundation-workspace .cv-register-card p,
+.legacy-shell-content .cv-foundation-workspace .cv-empty-register p {
+  color: #d7d1c7;
+  line-height: 1.7;
+}
+.cv-opportunities-page .cv-jobs-stat,
+.cv-opportunities-page .cv-opportunity-path,
+.cv-opportunities-page .cv-jobs-filter,
+.cv-opportunities-page .cv-job-card {
+  background: linear-gradient(145deg, #211b15, #171b1c) !important;
+  border-color: rgba(199,164,107,.38) !important;
+  color: #f4f1ea !important;
+}
+.cv-opportunities-page .cv-jobs-stat strong,
+.cv-opportunities-page .cv-opportunity-path strong,
+.cv-opportunities-page .cv-job-card h2 {
+  color: #f4f1ea !important;
+}
+.cv-opportunities-page .cv-jobs-stat span,
+.cv-opportunities-page .cv-opportunity-path span,
+.cv-opportunities-page .cv-job-employer,
+.cv-opportunities-page .cv-job-summary,
+.cv-opportunities-page .cv-job-details,
+.cv-opportunities-page .cv-job-note {
+  color: #d7d1c7 !important;
+}
+.cv-opportunities-page .cv-job-tag,
+.cv-opportunities-page .cv-job-bottom a {
+  color: #dfc281 !important;
+}
+.cv-opportunities-page .cv-jobs-filter label {
+  color: #e7e0d4 !important;
+}
+.cv-opportunities-page .cv-jobs-filter input,
+.cv-opportunities-page .cv-jobs-filter select {
+  background: #111211 !important;
+  border-color: #62523b !important;
+  color: #f4f1ea !important;
+}
+.cv-opportunities-page .cv-job-facts span {
+  background: rgba(199,164,107,.1) !important;
+  color: #e2d8c7 !important;
+}
+@media (max-width: 640px) {
+  .legacy-shell-content .cv-pathway-grid,
+  .legacy-shell-content .cv-learning-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .legacy-shell-content .cv-pathway-courses a {
+    align-items: flex-start;
+  }
+  .legacy-shell-content .cv-foundation-workspace .cv-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
