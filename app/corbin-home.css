@@ -140,3 +140,56 @@
  .cl-footer>div:nth-of-type(2){gap:16px;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){.cl-gate-door,.cl-unlock-image{animation:none!important}.cl-site *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Mobile homepage art is kept separate from the live HTML interface. */
+@media(max-width:760px){
+  .cl-room{height:590px;min-height:590px;background:#100904}
+  .cl-room-art{
+    background-image:url('/corbin-vault-mobile.webp');
+    background-size:cover;
+    background-position:center 48%;
+    filter:none;
+  }
+  .cl-room:after{
+    background:linear-gradient(180deg,rgba(5,4,3,.12) 0%,rgba(5,4,3,.28) 25%,rgba(5,4,3,.55) 100%);
+  }
+  .cl-room-live-copy{padding:26px 22px}
+  .cl-room-live-copy>p{font-size:8px;letter-spacing:.28em;margin-bottom:18px}
+  .cl-room-live-copy h1{
+    max-width:620px;
+    font-size:clamp(30px,7.6vw,38px);
+    line-height:1.04;
+    letter-spacing:.025em;
+    text-shadow:0 3px 22px #000,0 0 38px #0009;
+  }
+  .cl-room-live-copy>div{font-size:7px;letter-spacing:.12em;margin:20px 0 23px}
+  .cl-room-live-copy>span{width:100%;gap:10px}
+  .cl-room-live-copy>span a{min-height:45px;display:inline-flex;align-items:center;justify-content:center;padding:0 13px;font-size:7px;letter-spacing:.1em}
+  .cl-division-mobile{gap:12px}
+  .cl-division-card{
+    min-height:220px;
+    padding:13px 13px 14px;
+    justify-content:space-between;
+    background:linear-gradient(150deg,#3d2814 0%,#241609 55%,#120b07 100%);
+    box-shadow:inset 0 1px 0 #f0d39b22,0 9px 22px #0005;
+  }
+  .cl-division-card-top{display:flex;align-items:center;justify-content:space-between}
+  .cl-division-card-top>span{font-size:8px;letter-spacing:.2em;color:#e2bc75}
+  .cl-division-card-top>small{font-size:7px;letter-spacing:.18em;color:#9e7b49}
+  .cl-division-card .cl-division-mark{
+    align-self:flex-start;
+    display:grid;
+    place-items:center;
+    width:42px;height:42px;
+    border:1px solid #d3a45b;
+    border-radius:50%;
+    color:#f0d18b;
+    font:500 13px 'Cormorant Garamond',Georgia,serif;
+    letter-spacing:.08em;
+    box-shadow:inset 0 0 14px #e0b56622,0 0 18px #0005;
+  }
+  .cl-division-card h3{font-size:20px;line-height:1.05;margin:5px 0 4px}
+  .cl-division-card p{font-size:9px;line-height:1.45;margin:0 0 9px}
+  .cl-division-card b{font-size:7px;letter-spacing:.12em}
+}
