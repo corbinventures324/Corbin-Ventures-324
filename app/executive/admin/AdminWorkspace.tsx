@@ -105,7 +105,7 @@ export default function AdminWorkspace(props:Props) {
     <div className="cv-admin-workspace">
       <div className="cv-admin-toolbar">
         <div><span className="eyebrow">AUTHORIZED ROLE(S)</span><p>{props.roles.join(" · ")}</p></div>
-        <a href="/portal">Return to member dashboard →</a>
+        <a href="/portal">Return to member dashboard</a>
       </div>
       {message && <p className="cv-admin-message" role="status">{message}</p>}
       {error && <p className="cv-admin-error" role="alert">{error}</p>}
