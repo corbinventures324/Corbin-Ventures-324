@@ -29,8 +29,7 @@ export default async function NextGen() {
   for(const m of modules??[])lessonCounts.set(m.course_id,(lessonCounts.get(m.course_id)??0)+(lessonsPerModule.get(m.id)??0));
 
   return <><DivisionTemplate index="03" name="Corbin NextGen" eyebrow="EDUCATION, TRAINING & DEVELOPMENT" overview="Develop knowledge, skills, leadership and practical opportunity through lifelong learning pathways for family learners at every stage." mandate="Prepare people with the capability, confidence and practical tools to create, lead and contribute." focus={["Learning & education","Skills & training","Leadership","Opportunity & access"]} previous={{href:"/capital",label:"Corbin Capital"}} next={{href:"/foundation",label:"Corbin Foundation"}} /><main className="wrap section cv-interior-page">
-    <div className="eyebrow">03 / CORBIN NEXTGEN</div><h1>Prepare for a future<br/>you can <em>shape.</em></h1>
-    <p className="page-lead">Free learning for everyone. Explore practical knowledge, confidence and informed decision-making—from early money habits through enterprise leadership and family stewardship. No membership, payment or age-based lock is required to read the trainings.</p>
+    <div className="eyebrow">OPEN LEARNING CATALOG / PUBLIC ACCESS</div>
     <section className="nextgen-banner cv-nextgen-banner"><div className="eyebrow">LEARNING · LEADERSHIP · OPPORTUNITY</div><h2>Start with the tools.<br/>Grow into the possibility.</h2><p>A free, open learning institution for the public, with pathways in financial capability, entrepreneurship, education, enterprise, leadership and legacy.</p></section>
     <section className="cv-learning-overview cv-nextgen-stat-grid">
       <div><span className="eyebrow">ACADEMIC SCHOOLS</span><strong>{schools?.length??0}</strong><p>Connected areas of learning</p></div>
