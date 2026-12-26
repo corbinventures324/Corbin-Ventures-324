@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { CrestMark } from "@/components/LegacyDesign";
+import CrestMark from "@/components/CrestMark";
 
 const links = [
   { href: "/about", label: "Our Philosophy" },
