@@ -8,7 +8,8 @@ export default function ContactInquiryForm() {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus("sending");setMessage("");
-    const formElement = event.currentTarget;\n    const data = new FormData(formElement);
+    const formElement = event.currentTarget;
+    const data = new FormData(formElement);
     const payload = Object.fromEntries(data.entries());
     try {
       const response = await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
