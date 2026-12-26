@@ -1381,3 +1381,29 @@ hr{border:0;border-top:1px solid var(--legacy-line)}
     padding: 18px;
   }
 }
+
+
+/* Shared theme tokens prevent generic components from falling back to white cards. */
+.legacy-shell {
+  --background: #111211;
+  --foreground: #f4f1ea;
+  --card: #211b15;
+  --card-foreground: #f4f1ea;
+  --surface: #171b1c;
+  --surface-secondary: #29241d;
+  --muted: #c2bbaf;
+  --muted-foreground: #c2bbaf;
+  --border: rgba(199,164,107,.36);
+  --input: #111211;
+  --ring: #dfc281;
+}
+.legacy-shell-content .cv-event-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+  margin-block: 26px 36px;
+}
+.legacy-shell-content .cv-event-list > * {
+  min-width: 0;
+}
