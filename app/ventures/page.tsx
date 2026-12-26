@@ -1,3 +1,4 @@
+import { DivisionTemplate } from "@/components/LegacyDesign";
 import {redirect} from "next/navigation";
 import {createClient} from "@/utils/supabase/server";
 import VentureWorkspace,{type Entity,type Interest,type MemberOption} from "./VentureWorkspace";
@@ -20,7 +21,7 @@ export default async function VenturesPage(){
   canReadOwnership?supabase.from("ownership_interests").select("id,business_entity_id,holder_kind,holder_user_id,holder_entity_id,holder_label,ownership_percentage,verification_status,interest_type,evidence_note,reviewed_at"):Promise.resolve({data:[]}),
   supabase.from("profiles").select("id,display_name,preferred_name").order("preferred_name"),
  ]);
- return <main className="wrap section cv-interior-page"><div className="eyebrow">CORBIN VENTURES / RESTRICTED PORTFOLIO WORKSPACE</div><h1>Build enterprises.<br/><em>Document ownership.</em></h1><p className="page-lead">Maintain the business directory, distinguish operating brands from registered legal entities and keep evidence-based ownership information separate from family membership.</p>
+ return <><DivisionTemplate index="01" name="Corbin Ventures" eyebrow="BUSINESS OWNERSHIP & ENTERPRISE GROWTH" overview="Build, acquire and scale businesses that create long-term value, durable jobs and opportunity across the family portfolio." mandate="Develop a diverse, sustainable portfolio of operating and emerging ventures with clear accountability, documented ownership and disciplined management." focus={["Business development","Operations & management","Portfolio expansion","Ownership records"]} previous={{href:"/divisions",label:"All divisions"}} next={{href:"/capital",label:"Corbin Capital"}} /><main className="wrap section cv-interior-page"><div className="eyebrow">CORBIN VENTURES / RESTRICTED PORTFOLIO WORKSPACE</div><h1>Build enterprises.<br/><em>Document ownership.</em></h1><p className="page-lead">Maintain the business directory, distinguish operating brands from registered legal entities and keep evidence-based ownership information separate from family membership.</p>
  {error?<div className="access-panel"><h2>Portfolio register unavailable</h2><p>Current permissions do not allow the portfolio records to be loaded.</p></div>:<VentureWorkspace userId={user.id} entities={(entities??[]) as Entity[]} interests={(interests??[]) as Interest[]} members={(members??[]) as MemberOption[]} canManage={roles.some(r=>manageRoles.includes(r))} canReadOwnership={canReadOwnership} canManageOwnership={canManageOwnership} canVerifyEntity={canVerifyEntity} canVerifyOwnership={canVerifyOwnership}/>}
- </main>;
+ </main></>;
 }
