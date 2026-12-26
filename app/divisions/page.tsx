@@ -34,7 +34,7 @@ export default async function DivisionsPage() {
       {(divisions??[]).map((division,index)=>{const route=routes[division.division_key];const allowed=accessible.has(division.division_key)||division.division_key==="corbin_nextgen";return <article className="cv-division-card" key={division.division_key}>
         <span className="eyebrow">{String(index+1).padStart(2,"0")} / DIVISION</span><h2>{division.name}</h2><p>{division.summary}</p>
         <div className="cv-division-focus">{(division.focus_areas??[]).map((item:string)=><span key={item}>{item}</span>)}</div>
-        {allowed?<Link href={route.href} className="cv-member-link">{route.label} →</Link>:<span className="cv-division-restricted">Restricted to assigned leadership roles</span>}
+        {allowed?<Link href={route.href} className="cv-member-link">{route.label}</Link>:<span className="cv-division-restricted">Restricted to assigned leadership roles</span>}
       </article>})}
     </div>}
     <p className="cv-member-note">The $100M+ ambition is a long-term target, not a statement of current assets or net worth. Reporting will distinguish verified records, estimates and proposed goals.</p>
