@@ -411,7 +411,7 @@ export default async function LegacyWealthPage() {
           <div className="cv-section-label">A HOLDING COMPANY IN PRACTICE</div>
           <h3>Parent ownership is a system, not a magic shield.</h3>
           <p>A family holding company can own membership interests or shares in separate operating businesses. Each subsidiary should have a documented purpose, accurate ownership records, its own books and bank accounts, appropriate contracts, insurance and state filings. The parent should document capital contributions, loans, distributions, intellectual-property arrangements and management authority. Guarantees, commingling, direct misconduct and inadequate separation can create exposure. The architecture should be reviewed by business counsel and a tax professional before assets or ownership are moved.</p>
-          <div className="cv-entity-flow"><div><span>01</span><strong>Family ownership</strong><small>Governance and succession decisions</small></div><i aria-hidden="true">↓</i><div><span>02</span><strong>Holding company</strong><small>Owns documented equity interests</small></div><i aria-hidden="true">↓</i><div className="cv-entity-subs"><article><strong>Operating company A</strong><small>Its own business, books and risk</small></article><article><strong>Operating company B</strong><small>Its own business, books and risk</small></article><article><strong>Asset or property entity</strong><small>Separate purpose and records</small></article></div></div>
+          <div className="cv-entity-flow"><div><span>01</span><strong>Family ownership</strong><small>Governance and succession decisions</small></div><span className="cv-flow-connector" aria-hidden="true" /><div><span>02</span><strong>Holding company</strong><small>Owns documented equity interests</small></div><span className="cv-flow-connector" aria-hidden="true" /><div className="cv-entity-subs"><article><strong>Operating company A</strong><small>Its own business, books and risk</small></article><article><strong>Operating company B</strong><small>Its own business, books and risk</small></article><article><strong>Asset or property entity</strong><small>Separate purpose and records</small></article></div></div>
         </div>
 
         <div className="cv-wealth-section-sub">
@@ -508,8 +508,8 @@ export default async function LegacyWealthPage() {
         <div className="cv-wealth-resource-links">
           <a href="https://www.irs.gov/businesses/small-businesses-self-employed/frequently-asked-questions-on-gift-taxes" target="_blank" rel="noopener noreferrer">IRS gift-tax guidance </a>
           <a href="https://www.consumerfinance.gov/consumer-tools/" target="_blank" rel="noopener noreferrer">Consumer Financial Protection Bureau tools </a>
-          <Link href="/divisions">Explore the six family divisions →</Link>
-          <Link href="/portfolio">Explore the venture portfolio →</Link>
+          <Link href="/divisions">Explore the six family divisions</Link>
+          <Link href="/portfolio">Explore the venture portfolio</Link>
         </div>
       </section>
 
