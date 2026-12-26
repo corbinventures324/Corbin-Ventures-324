@@ -58,9 +58,9 @@ export default async function NextGen() {
         {(pathways??[]).map((pathway,index)=>{
           const relevant=(courses??[]).filter(c=>c.max_age>=pathway.min_age && (pathway.max_age===null || c.min_age<=pathway.max_age));
           return <article className="cv-pathway-card" key={pathway.pathway_key}>
-            <div className="cv-register-card-top"><span>PATHWAY {String(index+1).padStart(2,"0")}</span><small>{pathway.development_status.replaceAll("_"," ")}</small></div>
+            <div className="cv-pathway-topline"><span className="cv-pathway-index">PATHWAY {String(index+1).padStart(2,"0")}</span><span className="cv-pathway-status">{pathway.development_status.replaceAll("_"," ")}</span></div>
             <h3>{pathway.label}</h3><p>{pathway.summary}</p>
-            {relevant.length?<div className="cv-pathway-courses">{relevant.map(course=><Link href={`/nextgen/${course.slug}`} key={course.id}><span>{course.title}</span><small>{course.min_age}–{course.max_age}</small></Link>)}</div>:<small className="cv-pathway-coming">Curriculum development planned</small>}
+            {relevant.length?<div className="cv-pathway-courses">{relevant.map(course=><Link className="cv-pathway-course" href={`/nextgen/${course.slug}`} key={course.id}><span className="cv-pathway-course-title">{course.title}</span><span className="cv-pathway-course-ages">Suggested ages {course.min_age} to {course.max_age}</span></Link>)}</div>:<small className="cv-pathway-coming">Curriculum development planned</small>}
             
           </article>;
         })}
@@ -73,7 +73,7 @@ export default async function NextGen() {
         return <Link className="cv-learning-card" href={`/nextgen/${course.slug}`} key={course.id}>
           <div className="cv-learning-card-top"><span>{enrollment?"IN YOUR LEARNING":"AVAILABLE COURSE"}</span><span>Suggested ages {course.min_age}–{course.max_age}</span></div>
           <h3>{course.title}</h3><p>{course.summary}</p><div className="cv-learning-meta"><span>{schoolNames.get(course.school_id)||"Corbin NextGen"}</span><span>{moduleCounts.get(course.id)??0} modules</span><span>{lessonCounts.get(course.id)??0} lessons</span>{course.estimated_hours?<span>{course.estimated_hours} hours</span>:null}</div>
-          {enrollment?<><div className="cv-progress-track"><span style={{width:`${progress}%`}}/></div><small>{progress}% complete · {enrollment.status.replaceAll("_"," ")}</small></>:<b>{"Explore free course →"}</b>}
+          {enrollment?<><div className="cv-progress-track"><span style={{width:`${progress}%`}}/></div><small>{progress}% complete · {enrollment.status.replaceAll("_"," ")}</small></>:<b>Explore free course</b>}
         </Link>;
       })}</div>
       {!courses?.length?<p className="cv-member-note">The published learning catalog is being prepared. Check back as courses are released.</p>:null}
