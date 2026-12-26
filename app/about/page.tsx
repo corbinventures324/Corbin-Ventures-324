@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PageHeader, MetalWoodCard, PillarGrid } from "@/components/LegacyDesign";
+import { PageHeader, PillarGrid } from "@/components/LegacyDesign";
 
 export default function About() {
   return <main className="wrap section">
