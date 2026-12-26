@@ -1,3 +1,4 @@
+import { DivisionTemplate } from "@/components/LegacyDesign";
 import {redirect} from "next/navigation";
 import {createClient} from "@/utils/supabase/server";
 import CouncilWorkspace,{type CouncilDocument,type CouncilMeeting,type Consultation,type Response} from "./CouncilWorkspace";
@@ -19,8 +20,8 @@ export default async function CouncilPage(){
   supabase.from("council_consultation_responses").select("id,consultation_id,respondent_user_id,response_value,comments,submitted_at")
  ]);
  const error=docError||meetingError||consultationError||responseError;
- return <main className="wrap section cv-interior-page"><div className="eyebrow">CORBIN FAMILY COUNCIL / GOVERNANCE & STRATEGY</div><h1>Governance.<br/><em>Built for generations.</em></h1><p className="page-lead">The institutional workspace for family governance, constitutional records, meetings, committee work and long-term leadership continuity.</p>
+ return <><DivisionTemplate index="06" name="Corbin Family Council" eyebrow="GOVERNANCE, STEWARDSHIP & ALIGNMENT" overview="Provide the governing structure that supports shared direction, constitutional stewardship and long-term family alignment." mandate="Uphold the family constitution, oversee governance and guide the institution's long-term strategic direction." focus={["Governance & policy","Family alignment","Strategic stewardship","Leadership continuity"]} previous={{href:"/finance/stewardship",label:"Corbin Family Office"}} next={{href:"/divisions",label:"All divisions"}} /><main className="wrap section cv-interior-page"><div className="eyebrow">CORBIN FAMILY COUNCIL / GOVERNANCE & STRATEGY</div><h1>Governance.<br/><em>Built for generations.</em></h1><p className="page-lead">The institutional workspace for family governance, constitutional records, meetings, committee work and long-term leadership continuity.</p>
   <GovernanceOverview/>
   {error?<div className="access-panel"><h2>Council workspace unavailable</h2><p>One or more governance records could not be loaded under the current permissions.</p></div>:<CouncilWorkspace userId={user.id} documents={(documents??[]) as CouncilDocument[]} meetings={(meetings??[]) as CouncilMeeting[]} consultations={(consultations??[]) as Consultation[]} responses={(responses??[]) as Response[]} canManage={canManage} canApprove={canApprove} canViewResults={canViewResults}/>}
- </main>;
+ </main></>;
 }
