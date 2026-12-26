@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
+import { CrestMark } from "@/components/LegacyDesign";
 
 const links = [
   { href: "/about", label: "Our Philosophy" },
@@ -36,7 +36,7 @@ const labels: Record<string,string> = {
 
 function Brand() {
   return <Link className="legacy-brand" href="/" aria-label="The Corbin Family Legacy home">
-    <span className="legacy-brand-mark"><Image src="/corbin-seal-mark.svg" alt="" width={38} height={38} priority /></span>
+    <span className="legacy-brand-mark"><CrestMark variant="compact" /></span>
     <span>THE CORBIN<small>FAMILY LEGACY</small></span>
   </Link>;
 }
