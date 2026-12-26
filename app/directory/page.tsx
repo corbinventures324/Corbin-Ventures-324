@@ -43,7 +43,7 @@ export default async function DirectoryPage() {
           ))}
         </div>
       ) : (
-        <div className="access-panel"><h2>The directory is just getting started.</h2><p>No members have chosen to appear yet. Members control whether their profile is visible. You can manage your own visibility in Profile settings.</p><a className="cv-member-link" href="/profile">Manage profile visibility →</a></div>
+        <div className="access-panel"><h2>The directory is just getting started.</h2><p>No members have chosen to appear yet. Members control whether their profile is visible. You can manage your own visibility in Profile settings.</p><a className="cv-member-link" href="/profile">Manage profile visibility</a></div>
       )}
       <p className="cv-member-note">Only members who have opted in appear here. Personal email addresses, phone numbers and dates of birth are never displayed in the directory.</p>
     </main>
