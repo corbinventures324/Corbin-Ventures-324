@@ -38,7 +38,7 @@ export default function UpdatePasswordForm() {
       <div className="cv-login-form" role="status">
         <h3>Password updated.</h3>
         <p>Your password has been changed. Sign in with your new password to continue.</p>
-        <Link href="/login" className="cv-member-link">Continue to sign in →</Link>
+        <Link href="/login" className="cv-member-link">Continue to sign in</Link>
       </div>
     );
   }
