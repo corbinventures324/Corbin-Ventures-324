@@ -40,9 +40,9 @@ export function DivisionTemplate({ index, name, eyebrow, overview, mandate, focu
     </div>
     {children}
     <nav className="legacy-division-nav" aria-label="Division navigation">
-      {previous ? <Link href={previous.href}>← PREVIOUS DIVISION <strong>{previous.label}</strong></Link> : <Link href="/divisions">← ALL DIVISIONS</Link>}
+      {previous ? <Link href={previous.href}>PREVIOUS DIVISION <strong>{previous.label}</strong></Link> : <Link href="/divisions">ALL DIVISIONS</Link>}
       <Link href="/divisions">VIEW ALL SIX DIVISIONS</Link>
-      {next ? <Link href={next.href}>NEXT DIVISION → <strong>{next.label}</strong></Link> : <Link href="/divisions">BACK TO DIVISIONS →</Link>}
+      {next ? <Link href={next.href}>NEXT DIVISION <strong>{next.label}</strong></Link> : <Link href="/divisions">BACK TO DIVISIONS</Link>}
     </nav>
   </div>;
 }
