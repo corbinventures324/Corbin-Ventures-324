@@ -22,7 +22,7 @@ export default function ForgotPasswordPage() {
       </section>
       <div className="cv-access-bottom">
         <p>Remembered your password? <Link href="/login">Return to sign in</Link>.</p>
-        <Link href="/">Return to The Corbin Family Legacy →</Link>
+        <Link href="/">Return to The Corbin Family Legacy</Link>
       </div>
     </main>
   );
