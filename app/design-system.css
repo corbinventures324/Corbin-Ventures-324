@@ -2513,3 +2513,19 @@ hr{border:0;border-top:1px solid var(--legacy-line)}
     text-align: left;
   }
 }
+
+
+/* Plain connector rule for the ownership flow; no pictographic direction marks. */
+.cv-wealth-hub .cv-entity-flow .cv-flow-connector {
+  display: block;
+  width: 1px;
+  height: 24px;
+  margin: 0 auto;
+  border: 0;
+  background: #8f774c;
+}
+.cv-wealth-hub .cv-entity-flow .cv-flow-connector::before,
+.cv-wealth-hub .cv-entity-flow .cv-flow-connector::after {
+  content: none !important;
+  display: none !important;
+}
