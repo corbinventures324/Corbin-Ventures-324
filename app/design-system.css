@@ -1407,3 +1407,403 @@ hr{border:0;border-top:1px solid var(--legacy-line)}
 .legacy-shell-content .cv-event-list > * {
   min-width: 0;
 }
+
+
+/* CONSISTENT WORKSPACE FORM SYSTEM — labels, controls and spacing */
+.legacy-shell-content .cv-workspace-form,
+.legacy-shell-content .cv-family-records .cv-workspace-form {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(18px, 2.8vw, 28px);
+  border: 1px solid #39362e;
+  border-radius: 2px;
+  background: #171714;
+  color: #eeeae1;
+  box-shadow: none;
+}
+.legacy-shell-content .cv-family-forms,
+.legacy-shell-content .cv-council-forms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px;
+  margin: 24px 0 32px;
+}
+.legacy-shell-content .cv-workspace-form h2 {
+  margin: 8px 0 10px;
+  color: #eeeae1;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(25px, 2.8vw, 34px);
+  line-height: 1.14;
+}
+.legacy-shell-content .cv-workspace-form > p,
+.legacy-shell-content .cv-workspace-form .cv-member-note {
+  color: #c5c0b5;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.legacy-shell-content .cv-workspace-form form,
+.legacy-shell-content .cv-family-records form,
+.legacy-shell-content .cv-stewardship-workspace form,
+.legacy-shell-content .cv-finance-workspace form,
+.legacy-shell-content .cv-capital-workspace form,
+.legacy-shell-content .cv-council-workspace form,
+.legacy-shell-content .cv-register-workspace form,
+.legacy-shell-content .cv-portfolio-workspace form,
+.legacy-shell-content .cv-admin-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  margin: 16px 0 0;
+}
+.legacy-shell-content .cv-workspace-form form label,
+.legacy-shell-content .cv-family-records form label,
+.legacy-shell-content .cv-stewardship-workspace form label,
+.legacy-shell-content .cv-finance-workspace form label,
+.legacy-shell-content .cv-capital-workspace form label,
+.legacy-shell-content .cv-council-workspace form label,
+.legacy-shell-content .cv-register-workspace form label,
+.legacy-shell-content .cv-portfolio-workspace form label,
+.legacy-shell-content .cv-admin-form label,
+.legacy-shell-content .cv-verify-panel label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  color: #d8d2c7;
+  font-family: 'Manrope', Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .015em;
+}
+.legacy-shell-content .cv-workspace-form form label:has(input[type="checkbox"]),
+.legacy-shell-content .cv-workspace-form form label:has(input[type="radio"]),
+.legacy-shell-content .cv-family-records form label:has(input[type="checkbox"]),
+.legacy-shell-content .cv-family-records form label:has(input[type="radio"]),
+.legacy-shell-content .cv-admin-form label:has(input[type="checkbox"]),
+.legacy-shell-content .cv-admin-form label:has(input[type="radio"]) {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.legacy-shell-content .cv-workspace-form form :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
+.legacy-shell-content .cv-family-records form :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
+.legacy-shell-content .cv-stewardship-workspace form :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
+.legacy-shell-content .cv-finance-workspace form :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
+.legacy-shell-content .cv-capital-workspace form :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
+.legacy-shell-content .cv-council-workspace form :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
+.legacy-shell-content .cv-register-workspace form :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
+.legacy-shell-content .cv-portfolio-workspace form :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
+.legacy-shell-content .cv-admin-form :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea),
+.legacy-shell-content .cv-verify-panel textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  margin: 0;
+  padding: 11px 13px;
+  border: 1px solid #4b473d;
+  border-radius: 2px;
+  outline: none;
+  background: #10100e;
+  color: #eeeae1;
+  font: 400 14px/1.55 'Manrope', Arial, sans-serif;
+  letter-spacing: 0;
+  box-shadow: none;
+  appearance: auto;
+}
+.legacy-shell-content .cv-workspace-form form textarea,
+.legacy-shell-content .cv-family-records form textarea,
+.legacy-shell-content .cv-stewardship-workspace form textarea,
+.legacy-shell-content .cv-finance-workspace form textarea,
+.legacy-shell-content .cv-capital-workspace form textarea,
+.legacy-shell-content .cv-council-workspace form textarea,
+.legacy-shell-content .cv-register-workspace form textarea,
+.legacy-shell-content .cv-portfolio-workspace form textarea,
+.legacy-shell-content .cv-admin-form textarea,
+.legacy-shell-content .cv-verify-panel textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+.legacy-shell-content .cv-workspace-form form input[type="file"],
+.legacy-shell-content .cv-stewardship-workspace form input[type="file"] {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px;
+  border: 1px solid #4b473d;
+  background: #10100e;
+  color: #d4cec3;
+  font-size: 12px;
+}
+.legacy-shell-content .cv-workspace-form form input[type="file"]::file-selector-button,
+.legacy-shell-content .cv-stewardship-workspace form input[type="file"]::file-selector-button {
+  min-height: 32px;
+  margin-right: 12px;
+  padding: 0 12px;
+  border: 1px solid #80704f;
+  border-radius: 2px;
+  background: #25231d;
+  color: #eeeae1;
+  font: 600 11px 'Manrope', Arial, sans-serif;
+}
+.legacy-shell-content .cv-workspace-form form input[type="date"],
+.legacy-shell-content .cv-family-records form input[type="date"],
+.legacy-shell-content .cv-stewardship-workspace form input[type="date"],
+.legacy-shell-content .cv-finance-workspace form input[type="date"] {
+  color-scheme: dark;
+}
+.legacy-shell-content .cv-admin-form-grid,
+.legacy-shell-content .cv-role-form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+  min-width: 0;
+}
+.legacy-shell-content .cv-admin-form-grid > *,
+.legacy-shell-content .cv-role-form-fields > * {
+  min-width: 0;
+}
+.legacy-shell-content .cv-workspace-form form button[type="submit"],
+.legacy-shell-content .cv-family-records form button[type="submit"],
+.legacy-shell-content .cv-stewardship-workspace form button[type="submit"],
+.legacy-shell-content .cv-finance-workspace form button[type="submit"],
+.legacy-shell-content .cv-capital-workspace form button[type="submit"],
+.legacy-shell-content .cv-council-workspace form button[type="submit"],
+.legacy-shell-content .cv-register-workspace form button[type="submit"],
+.legacy-shell-content .cv-portfolio-workspace form button[type="submit"],
+.legacy-shell-content .cv-admin-form button[type="submit"],
+.legacy-shell-content .cv-verify-panel button,
+.legacy-shell-content .cv-admin-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  min-width: 160px;
+  max-width: 100%;
+  min-height: 46px;
+  margin: 4px 0 0;
+  padding: 0 18px;
+  border: 1px solid #b99a61;
+  border-radius: 2px;
+  background: #b99a61;
+  color: #151512;
+  font: 700 10px/1.3 'Manrope', Arial, sans-serif;
+  letter-spacing: .11em;
+  text-align: center;
+  text-transform: uppercase;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.legacy-shell-content .cv-workspace-form form button[type="submit"]:hover:not(:disabled),
+.legacy-shell-content .cv-family-records form button[type="submit"]:hover:not(:disabled),
+.legacy-shell-content .cv-stewardship-workspace form button[type="submit"]:hover:not(:disabled),
+.legacy-shell-content .cv-admin-form button[type="submit"]:hover:not(:disabled),
+.legacy-shell-content .cv-verify-panel button:hover:not(:disabled),
+.legacy-shell-content .cv-admin-actions button:hover:not(:disabled) {
+  border-color: #d0bb8d;
+  background: #d0bb8d;
+  color: #11110f;
+  transform: none;
+}
+.legacy-shell-content .cv-workspace-form button:disabled,
+.legacy-shell-content .cv-family-records button:disabled,
+.legacy-shell-content .cv-stewardship-workspace button:disabled,
+.legacy-shell-content .cv-finance-workspace button:disabled,
+.legacy-shell-content .cv-admin-form button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+.legacy-shell-content .cv-workspace-form button.secondary,
+.legacy-shell-content .cv-admin-actions button.secondary {
+  border-color: #625c4f;
+  background: transparent;
+  color: #e2ddd3;
+}
+.legacy-shell-content .cv-vault-upload-note {
+  display: block;
+  margin: -6px 0 0;
+  color: #aaa498;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.legacy-shell-content .cv-family-records .cv-venture-list,
+.legacy-shell-content .cv-stewardship-workspace > section,
+.legacy-shell-content .cv-council-workspace > section,
+.legacy-shell-content .cv-capital-workspace > section,
+.legacy-shell-content .cv-portfolio-workspace > section {
+  margin-block: 26px 34px;
+  min-width: 0;
+}
+.legacy-shell-content .cv-finance-scope-note {
+  margin: 20px 0 24px;
+  padding: 17px 18px;
+  border: 1px solid #39362e;
+  border-left: 2px solid #b99a61;
+  border-radius: 2px;
+  background: #181815;
+  box-shadow: none;
+}
+.legacy-shell-content .cv-finance-scope-note p {
+  margin: 8px 0 0;
+  color: #c8c2b7;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.legacy-shell-content .cv-verify-panel {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin-top: 12px;
+  padding: 15px;
+  border: 1px solid #39362e;
+  background: #141411;
+}
+.legacy-shell-content .cv-verify-panel textarea {
+  min-height: 90px;
+}
+.legacy-shell-content .cv-family-records .cv-empty-register,
+.legacy-shell-content .cv-stewardship-workspace .cv-empty-register {
+  padding: 18px;
+  border: 1px solid #39362e;
+  border-left: 2px solid #b99a61;
+  background: #181815;
+  color: #d6d0c5;
+}
+.legacy-shell-content .cv-lesson-state {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 7px;
+  border: 1px solid #5b5549;
+  color: #c8c2b7;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .08em;
+}
+.legacy-shell-content .cv-lesson-state.is-complete {
+  border-color: #8c7952;
+  color: #e0c98f;
+}
+
+/* Remove gradients, glow and oversized effects in inner workspaces. Keep the material palette. */
+.legacy-shell-content :where(
+  .cv-workspace-form,
+  .cv-register-card,
+  .cv-empty-register,
+  .cv-verify-panel,
+  .cv-finance-account,
+  .cv-course-module,
+  .cv-course-objectives,
+  .cv-course-overview > div,
+  .cv-course-progress > div,
+  .cv-directory-card,
+  .cv-division-card,
+  .cv-business-card,
+  .cv-institution-card,
+  .cv-structure-card,
+  .cv-pathway-card,
+  .cv-learning-card
+) {
+  background: #171714 !important;
+  border-color: #39362e !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.legacy-shell-content :where(
+  .cv-workspace-form,
+  .cv-register-card,
+  .cv-empty-register,
+  .cv-verify-panel,
+  .cv-finance-account,
+  .cv-course-module,
+  .cv-course-objectives,
+  .cv-course-overview > div,
+  .cv-course-progress > div,
+  .cv-directory-card,
+  .cv-division-card,
+  .cv-business-card,
+  .cv-institution-card,
+  .cv-structure-card,
+  .cv-pathway-card,
+  .cv-learning-card
+)::before,
+.legacy-shell-content :where(
+  .cv-workspace-form,
+  .cv-register-card,
+  .cv-empty-register,
+  .cv-verify-panel,
+  .cv-finance-account,
+  .cv-course-module,
+  .cv-course-objectives,
+  .cv-course-overview > div,
+  .cv-course-progress > div,
+  .cv-directory-card,
+  .cv-division-card,
+  .cv-business-card,
+  .cv-institution-card,
+  .cv-structure-card,
+  .cv-pathway-card,
+  .cv-learning-card
+)::after {
+  content: none !important;
+  display: none !important;
+}
+.legacy-shell-content :where(.cv-workspace-form,.cv-register-card,.cv-empty-register,.cv-verify-panel) :where(h2,h3,h4) {
+  color: #eeeae1;
+}
+.legacy-shell-content button:not(.legacy-menu-button):not(.cl-splash-enter) {
+  border-radius: 2px;
+  box-shadow: none;
+}
+.legacy-shell-content .legacy-form-submit {
+  border: 1px solid #b99a61;
+  border-radius: 2px;
+  background: #b99a61;
+  color: #151512;
+  box-shadow: none;
+}
+.legacy-shell-content .legacy-form-submit:hover:not(:disabled) {
+  background: #d0bb8d;
+  color: #11110f;
+  transform: none;
+}
+.legacy-shell-content .cv-admin-form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 760px) {
+  .legacy-shell-content .cv-family-forms,
+  .legacy-shell-content .cv-council-forms {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .legacy-shell-content .cv-form-grid,
+  .legacy-shell-content .cv-admin-form-grid,
+  .legacy-shell-content .cv-role-form-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .legacy-shell-content .cv-workspace-form form button[type="submit"],
+  .legacy-shell-content .cv-family-records form button[type="submit"],
+  .legacy-shell-content .cv-stewardship-workspace form button[type="submit"],
+  .legacy-shell-content .cv-finance-workspace form button[type="submit"],
+  .legacy-shell-content .cv-capital-workspace form button[type="submit"],
+  .legacy-shell-content .cv-council-workspace form button[type="submit"],
+  .legacy-shell-content .cv-register-workspace form button[type="submit"],
+  .legacy-shell-content .cv-portfolio-workspace form button[type="submit"],
+  .legacy-shell-content .cv-admin-form button[type="submit"],
+  .legacy-shell-content .cv-verify-panel button,
+  .legacy-shell-content .cv-admin-actions button {
+    width: 100%;
+    justify-self: stretch;
+  }
+}
