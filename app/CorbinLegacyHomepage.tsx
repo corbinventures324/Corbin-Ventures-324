@@ -27,7 +27,7 @@ export default function CorbinLegacyHomepage() {
 
   useEffect(() => {
     if (phase !== "unlock") return;
-    const timer = window.setTimeout(() => setPhase("inside"), 1450);
+    const timer = window.setTimeout(() => setPhase("inside"), 1900);
     return () => window.clearTimeout(timer);
   }, [phase]);
 
