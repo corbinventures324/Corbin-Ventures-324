@@ -64,7 +64,7 @@ export default function VaultFrame({ children }: { children: ReactNode }) {
     </header>
     <div className="legacy-breadcrumb" aria-label="Breadcrumb"><Link href="/">HOME</Link><span aria-hidden="true">/</span>{segments.length > 1 ? <><Link href={"/" + segments[0]}>{labels[segments[0]] ?? segments[0].toUpperCase()}</Link><span aria-hidden="true">/</span></> : null}<span aria-current="page">{current.toUpperCase()}</span></div>
     <div id="main-content" className="legacy-shell-content">{children}</div>
-    <footer className="legacy-footer">
+    <footer className="legacy-footer"><div className="legacy-footer-watermark"><CrestMark variant="watermark" /></div>
       <div className="legacy-footer-top"><Brand /><p>BUILDING WEALTH. BUILDING PEOPLE.<br />BUILDING GENERATIONS.</p></div>
       <div className="legacy-footer-links"><Link href="/about">OUR PHILOSOPHY</Link><Link href="/divisions">SIX DIVISIONS</Link><Link href="/portfolio">PORTFOLIO</Link><Link href="/contact">CONTACT</Link><Link href="/login">FAMILY ACCESS</Link></div>
       <small>© {new Date().getFullYear()} THE CORBIN FAMILY LEGACY. ALL RIGHTS RESERVED.</small>
