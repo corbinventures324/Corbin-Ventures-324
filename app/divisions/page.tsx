@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageHeader } from "@/components/LegacyDesign";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
 
@@ -28,9 +29,7 @@ export default async function DivisionsPage() {
   if(roles.some(r=>["principal","executive_leadership","family_administrator","governance_administrator"].includes(r))) accessible.add("corbin_foundation");
   if(roles.some(r=>["principal","executive_leadership","family_administrator","governance_administrator"].includes(r))) accessible.add("family_council");
   return <main className="wrap section cv-interior-page">
-    <div className="eyebrow">THE CORBIN FAMILY LEGACY / ENTERPRISE ARCHITECTURE</div>
-    <h1>Six divisions.<br/><em>One coordinated legacy.</em></h1>
-    <p className="page-lead">Each division has a defined purpose, its own information boundaries and the responsibilities required to support a multigenerational family enterprise. Family membership alone does not grant ownership, voting or administrative authority.</p>
+    <PageHeader index="00" eyebrow="THE FAMILY ENTERPRISE" title={<>Six divisions.<br/><em>One coordinated legacy.</em></>} lead="Each division has a defined purpose, its own information boundaries and the responsibilities required to support a multigenerational family enterprise. Family membership alone does not grant ownership, voting or administrative authority." />
     {error?<div className="access-panel"><h2>Division directory unavailable</h2><p>Division information could not be loaded.</p></div>:<div className="cv-member-grid cv-division-grid">
       {(divisions??[]).map((division,index)=>{const route=routes[division.division_key];const allowed=accessible.has(division.division_key)||division.division_key==="corbin_nextgen";return <article className="cv-division-card" key={division.division_key}>
         <span className="eyebrow">{String(index+1).padStart(2,"0")} / DIVISION</span><h2>{division.name}</h2><p>{division.summary}</p>
