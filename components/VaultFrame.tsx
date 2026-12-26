@@ -6,22 +6,21 @@ import Link from "next/link";
 import Image from "next/image";
 
 const links = [
-  { href: "/about", label: "Our philosophy" },
-  { href: "/legacy", label: "Generational wealth" },
-  { href: "/portfolio", label: "Portfolio" },
+  { href: "/about", label: "Our Legacy" },
   { href: "/divisions", label: "Divisions" },
+  { href: "/nextgen", label: "Training Hub" },
+  { href: "/opportunities", label: "Opportunities" },
+  { href: "/events", label: "Gatherings" },
+  { href: "/portfolio", label: "Ventures" },
   { href: "/family", label: "Family" },
   { href: "/council", label: "Family Council" },
   { href: "/finance/stewardship", label: "Family Office" },
-  { href: "/nextgen", label: "NextGen" },
-  { href: "/events", label: "Gatherings" },
-  { href: "/opportunities", label: "Opportunities" },
   { href: "/directory", label: "Directory" },
-  { href: "/announcements", label: "Updates" },
+  { href: "/announcements", label: "Updates" }
 ];
 
 function Brand() {
-  return <Link className="vault-brand" href="/"><span className="brand-seal"><Image src="/corbin-seal-mark.svg" alt="" width={46} height={46} priority /></span><span>THE CORBIN FAMILY LEGACY<small>ONE FAMILY · MULTIPLE GENERATIONS</small></span></Link>;
+  return <Link className="vault-brand" href="/"><Image src="/corbin-seal-mark.svg" alt="" width={46} height={46}/><span>THE CORBIN<small>FAMILY LEGACY</small></span></Link>;
 }
 
 export default function VaultFrame({ children }: { children: ReactNode }) {
@@ -37,8 +36,8 @@ export default function VaultFrame({ children }: { children: ReactNode }) {
         <Link className="interior-access-link" href="/profile" onClick={() => setMenuOpen(false)}>My profile</Link>
       </nav>
     </header>
-    <div className="interior-breadcrumb"><Link href="/">THE CORBIN FAMILY LEGACY</Link><span>/</span><span>{pathname.replace("/", "").replace("-", " ").toUpperCase()}</span></div>
+    <div className="interior-breadcrumb"><Link href="/">THE CORBIN FAMILY LEGACY</Link><span>/</span><span>{pathname.replace("/", "").replaceAll("-", " ").toUpperCase()}</span></div>
     <div className="interior-content">{children}</div>
-    <footer className="interior-footer"><Brand/><span>BUILDING A LEGACY THAT MOVES FORWARD.</span><span>© {new Date().getFullYear()} THE CORBIN FAMILY LEGACY</span></footer>
+    <footer className="interior-footer"><Brand/><span>BUILDING WEALTH. BUILDING PEOPLE. BUILDING GENERATIONS.</span><span>© {new Date().getFullYear()} THE CORBIN FAMILY LEGACY</span></footer>
   </div>;
 }
