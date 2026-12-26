@@ -6,12 +6,12 @@ import Image from "next/image";
 import "./corbin-home.css";
 
 const divisions = [
-  { number: "01", name: "Corbin Ventures", short: "Business ownership and operations", detail: "Operating businesses, entrepreneurship and enterprise building." },
-  { number: "02", name: "Corbin Capital", short: "Investments and wealth growth", detail: "Investments, real estate, assets and long-term wealth." },
-  { number: "03", name: "Corbin NextGen", short: "Education and lifelong development", detail: "Learning, leadership and practical skills across generations." },
-  { number: "04", name: "Corbin Foundation", short: "Philanthropy and community impact", detail: "Giving, scholarships and meaningful community investment." },
-  { number: "05", name: "Corbin Family Office", short: "Financial administration", detail: "Family financial administration, stewardship and planning." },
-  { number: "06", name: "Corbin Family Council", short: "Governance and continuity", detail: "Family governance, shared standards and continuity." }
+  { number: "01", name: "Corbin Ventures", short: "Business ownership and operations" },
+  { number: "02", name: "Corbin Capital", short: "Investments and wealth growth" },
+  { number: "03", name: "Corbin NextGen", short: "Education and lifelong development" },
+  { number: "04", name: "Corbin Foundation", short: "Philanthropy and community impact" },
+  { number: "05", name: "Corbin Family Office", short: "Financial administration" },
+  { number: "06", name: "Corbin Family Council", short: "Governance and continuity" }
 ];
 
 const ventures = [
@@ -21,13 +21,29 @@ const ventures = [
   { name: "Lavender Love", label: "A consumer brand built with care" }
 ];
 
+function ArrowUpRight({ className = "" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true">
+      <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ArrowRight({ className = "" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true">
+      <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export default function CorbinLegacyHomepage() {
   const [phase, setPhase] = useState("gate");
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     if (phase !== "unlock") return;
-    const timer = window.setTimeout(() => setPhase("inside"), 1250);
+    const timer = window.setTimeout(() => setPhase("inside"), 900);
     return () => window.clearTimeout(timer);
   }, [phase]);
 
@@ -44,21 +60,20 @@ export default function CorbinLegacyHomepage() {
               <div className="cl-overline">A FAMILY ENTERPRISE</div>
               <h1>The Corbin<br /><em>Legacy.</em></h1>
               <p className="cl-gate-description">Built with purpose.<br />Strengthened by generations.</p>
-              <button type="button" className="cl-enter" onClick={() => setPhase("unlock")}>ENTER THE LEGACY <span>→</span></button>
+              <button type="button" className="cl-enter" onClick={() => setPhase("unlock")}>ENTER THE LEGACY <ArrowRight /></button>
             </div>
             <div className="cl-gate-visual" aria-hidden="true">
-              <div className="cl-gate-image" />
+              <div className="cl-gate-monogram"><span>C</span></div>
               <div className="cl-gate-image-caption">EST. IN FAMILY · BUILT FOR GENERATIONS</div>
             </div>
           </div>
-          <div className="cl-gate-foot"><span>ONE FAMILY</span><i /> <span>ONE STANDARD</span><i /> <span>ONE LEGACY</span></div>
+          <div className="cl-gate-foot"><span>ONE FAMILY</span><i /><span>ONE STANDARD</span><i /><span>ONE LEGACY</span></div>
         </section>
       )}
 
       {phase === "unlock" && (
         <section className="cl-unlock" aria-label="Entering the Corbin Legacy">
-          <div className="cl-unlock-orbit cl-orbit-one" />
-          <div className="cl-unlock-orbit cl-orbit-two" />
+          <div className="cl-unlock-frame" />
           <Image src="/corbin-seal-mark.svg" alt="" width={86} height={86} priority />
           <p>WELCOME TO THE CORBIN LEGACY</p>
           <span>ONE FAMILY · ONE STANDARD · ONE LEGACY</span>
@@ -84,12 +99,12 @@ export default function CorbinLegacyHomepage() {
           </header>
 
           <section className="cl-room" aria-label="The Corbin Legacy">
-            <div className="cl-room-image" aria-hidden="true" />
+            <div className="cl-room-geometry" aria-hidden="true"><span /><span /><span /></div>
             <div className="cl-room-copy">
               <p className="cl-room-kicker">THE CORBIN FAMILY LEGACY</p>
               <h1>Building wealth.<br />Building people.<br /><em>Building generations.</em></h1>
               <p className="cl-room-description">A family enterprise grounded in ownership, education, stewardship and shared purpose.</p>
-              <div className="cl-room-actions"><Link href="/about">OUR APPROACH</Link><Link href="/membership/apply">BECOME A MEMBER</Link></div>
+              <div className="cl-room-actions"><Link href="/about">OUR APPROACH <ArrowUpRight /></Link><Link href="/membership/apply">BECOME A MEMBER <ArrowUpRight /></Link></div>
             </div>
             <div className="cl-room-index">01 / A SHARED VISION</div>
           </section>
@@ -99,7 +114,8 @@ export default function CorbinLegacyHomepage() {
             <div className="cl-division-grid">
               {divisions.map(item => <Link href="/divisions" className="cl-division-card" key={item.number}>
                 <div className="cl-card-meta"><span>{item.number}</span><span>DIVISION</span></div>
-                <h3>{item.name}</h3><p>{item.short}</p><span className="cl-card-link">EXPLORE <b>↗</b></span>
+                <div className="cl-card-main"><h3>{item.name}</h3><p>{item.short}</p></div>
+                <span className="cl-card-link"><span>EXPLORE</span><ArrowUpRight /></span>
               </Link>)}
             </div>
           </section>
@@ -108,7 +124,7 @@ export default function CorbinLegacyHomepage() {
             <div className="cl-purpose-label"><span className="cl-eyebrow">OUR PURPOSE</span><span>02 / WHY WE BUILD</span></div>
             <div className="cl-purpose-grid">
               <h2>A legacy is not only what we leave behind. <em>It is what we build forward.</em></h2>
-              <div><p>The Corbin Family Legacy is a multigenerational family enterprise connecting ownership, education, stewardship, philanthropy and governance. We are creating the structure, knowledge and opportunity that allow each generation to begin stronger than the last.</p><Link className="cl-text-link" href="/about">DISCOVER OUR APPROACH <span>↗</span></Link></div>
+              <div><p>The Corbin Family Legacy is a multigenerational family enterprise connecting ownership, education, stewardship, philanthropy and governance. We are creating the structure, knowledge and opportunity that allow each generation to begin stronger than the last.</p><Link className="cl-text-link" href="/about">DISCOVER OUR APPROACH <ArrowUpRight /></Link></div>
             </div>
           </section>
 
@@ -116,14 +132,14 @@ export default function CorbinLegacyHomepage() {
             <div className="cl-section-heading"><div><span className="cl-eyebrow">THE PORTFOLIO</span><h2>Independent ventures.<br /><em>Shared purpose.</em></h2></div><p>Distinct brands, united by a shared standard of excellence, ownership and meaningful work.</p></div>
             <div className="cl-venture-grid">
               {ventures.map((venture, index) => <Link href="/portfolio" className="cl-venture-card" key={venture.name}>
-                <span className="cl-venture-number">0{index + 1}</span><span className="cl-venture-rule" /><small>{venture.label}</small><h3>{venture.name}</h3><b>VIEW VENTURE ↗</b>
+                <span className="cl-venture-number">0{index + 1}</span><span className="cl-venture-rule" /><small>{venture.label}</small><h3>{venture.name}</h3><span className="cl-venture-link">VIEW VENTURE <ArrowUpRight /></span>
               </Link>)}
             </div>
           </section>
 
           <section className="cl-nextgen">
             <div className="cl-nextgen-art"><span>THE FUTURE IS BUILT</span><strong>NextGen</strong><span>KNOWLEDGE · LEADERSHIP · OPPORTUNITY</span></div>
-            <div className="cl-nextgen-copy"><span className="cl-eyebrow">THE NEXT GENERATION</span><h2>Prepare the people who will carry it forward.</h2><p>Corbin NextGen develops knowledge, leadership, financial understanding and practical skills through lifelong, age-appropriate learning.</p><Link href="/nextgen">EXPLORE NEXTGEN <span>↗</span></Link></div>
+            <div className="cl-nextgen-copy"><span className="cl-eyebrow">THE NEXT GENERATION</span><h2>Prepare the people who will carry it forward.</h2><p>Corbin NextGen develops knowledge, leadership, financial understanding and practical skills through lifelong, age-appropriate learning.</p><Link href="/nextgen">EXPLORE NEXTGEN <ArrowUpRight /></Link></div>
           </section>
 
           <section className="cl-standard"><span className="cl-eyebrow">THE CORBIN STANDARD</span><h2>Love. Honor. Respect.<br />Integrity. Family. Loyalty.<br /><em>Ownership. Power. Purpose.</em></h2><p>Our values define how we lead, how we build, how we treat one another and how we represent the family.</p></section>
