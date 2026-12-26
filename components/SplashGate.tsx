@@ -41,7 +41,7 @@ export default function SplashGate({ children }: { children: ReactNode }) {
             <p className="cl-splash-kicker">A MULTIGENERATIONAL FAMILY INSTITUTION</p>
             <p className="cl-splash-name">THE CORBIN<br /><span>FAMILY LEGACY</span></p>
             <p className="cl-splash-line">Built with purpose. Strengthened by generations.</p>
-            <button className="cl-splash-enter" type="button" onClick={enter}>ENTER THE LEGACY <span aria-hidden="true">↗</span></button>
+            <button className="cl-splash-enter" type="button" onClick={enter}>ENTER THE LEGACY</button>
             <label className="cl-splash-remember"><input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)} /> Remember this device</label>
             <button className="cl-splash-skip" type="button" onClick={enter}>SKIP INTRODUCTION</button>
           </div>
