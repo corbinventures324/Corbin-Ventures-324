@@ -108,3 +108,7 @@
 }
 @media(max-width:380px){.cl-brand{font-size:10px;gap:6px}.cl-monogram{width:31px;height:31px;font-size:22px}.cl-family-access{padding:9px 6px;font-size:6px}.cl-nav{gap:6px}.cl-division-section,.cl-portfolio{padding-left:13px;padding-right:13px}.cl-division-card{padding-left:10px;padding-right:10px}.cl-division-card h3{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.cl-site *,.cl-site *:before,.cl-site *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+html:has(.cl-site){scroll-behavior:smooth;scroll-padding-top:90px}
+.cl-site section[id]{scroll-margin-top:96px}
+@media(prefers-reduced-motion:reduce){html:has(.cl-site){scroll-behavior:auto}}
