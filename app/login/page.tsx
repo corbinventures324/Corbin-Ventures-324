@@ -22,7 +22,7 @@ export default function Login() {
       </section>
       <div className="cv-access-bottom">
         <p>New here? <Link href="/register">Create an account</Link>.</p>
-        <Link href="/">Return to The Corbin Family Legacy <span aria-hidden="true">→</span></Link>
+        <Link href="/">Return to The Corbin Family Legacy</Link>
       </div>
     </main>
   );
