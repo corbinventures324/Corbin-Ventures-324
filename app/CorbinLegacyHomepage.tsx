@@ -6,12 +6,12 @@ import Image from "next/image";
 import "./corbin-home.css";
 
 const divisions = [
-  { name: "Corbin Ventures", short: "Business ownership & operations", detail: "Operating businesses, entrepreneurship and enterprise building." },
-  { name: "Corbin Capital", short: "Investments & wealth growth", detail: "Investments, real estate, assets and long-term wealth." },
-  { name: "Corbin NextGen", short: "Training, education & lifelong development", detail: "Learning, leadership and practical skills across generations." },
-  { name: "Corbin Foundation", short: "Philanthropy & community impact", detail: "Giving, scholarships and meaningful community investment." },
-  { name: "Corbin Family Office", short: "Financial administration & asset management", detail: "Family financial administration, stewardship and planning." },
-  { name: "Corbin Family Council", short: "Governance, values & legacy preservation", detail: "Family governance, shared standards and continuity." }
+  { name: "Corbin Ventures", mark: "CV", short: "Business ownership & operations", detail: "Operating businesses, entrepreneurship and enterprise building." },
+  { name: "Corbin Capital", mark: "CC", short: "Investments & wealth growth", detail: "Investments, real estate, assets and long-term wealth." },
+  { name: "Corbin NextGen", mark: "NG", short: "Training, education & lifelong development", detail: "Learning, leadership and practical skills across generations." },
+  { name: "Corbin Foundation", mark: "CF", short: "Philanthropy & community impact", detail: "Giving, scholarships and meaningful community investment." },
+  { name: "Corbin Family Office", mark: "FO", short: "Financial administration & asset management", detail: "Family financial administration, stewardship and planning." },
+  { name: "Corbin Family Council", mark: "FC", short: "Governance, values & legacy preservation", detail: "Family governance, shared standards and continuity." }
 ];
 
 const ventures = [
@@ -97,10 +97,11 @@ export default function CorbinLegacyHomepage() {
             <div className="cl-division-mobile">
               {divisions.map((division, index) => (
                 <Link href="/divisions" className="cl-division-card" key={division.name}>
-                  <span>0{index + 1}</span>
+                  <div className="cl-division-card-top"><span>0{index + 1}</span><small>DIVISION</small></div>
+                  <span className="cl-division-mark" aria-hidden="true">{division.mark}</span>
                   <h3>{division.name}</h3>
                   <p>{division.short}</p>
-                  <b>EXPLORE DIVISION <i>↗</i></b>
+                  <b>EXPLORE DIVISION <i aria-hidden="true">↗</i></b>
                 </Link>
               ))}
             </div>
