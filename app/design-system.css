@@ -2529,3 +2529,177 @@ hr{border:0;border-top:1px solid var(--legacy-line)}
   content: none !important;
   display: none !important;
 }
+
+
+/* Extend the matte Corbin material system to legacy wealth and shared interior cards. */
+.cv-wealth-hub :where(
+  .cv-formation-steps article,
+  .cv-intelligence-grid article,
+  .cv-family-practices article,
+  .cv-family-learning,
+  .cv-wealth-closing,
+  .cv-entity-subs article,
+  .cv-protection-grid article,
+  .cv-structure-card,
+  .cv-check-grid p,
+  .cv-institution-insight,
+  .cv-institution-question,
+  .cv-promotion-details
+) {
+  background: #171714 !important;
+  background-image: none !important;
+  border: 1px solid #39362e !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  color: #d1cbc0 !important;
+}
+.cv-wealth-hub :where(.cv-formation-steps article > span,.cv-intelligence-grid article > span,.cv-family-practices article > span) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 5px 8px;
+  border: 1px solid #62563e;
+  border-radius: 2px !important;
+  background: #211d15 !important;
+  color: #d0b77f !important;
+  font-size: 10px;
+}
+.cv-wealth-hub .cv-family-learning {
+  align-items: flex-start;
+  gap: 18px;
+}
+.cv-wealth-hub .cv-family-learning :where(h3,p) {
+  color: #eeeae1 !important;
+}
+.cv-wealth-hub .cv-family-learning a {
+  color: #e0c98f !important;
+  border: 0 !important;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: normal;
+}
+.cv-wealth-hub .cv-wealth-closing :where(h2,p) {
+  color: #eeeae1 !important;
+}
+.cv-wealth-hub .cv-entity-subs article {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  text-align: center;
+}
+.cv-wealth-hub .cv-entity-subs article :where(strong,small) {
+  color: #d8d2c7 !important;
+}
+.cv-wealth-hub .cv-structure-card summary,
+.cv-wealth-hub .cv-promotion-details summary {
+  color: #d0b77f !important;
+}
+.legacy-shell-content :where(
+  .cv-member-grid > a,
+  .interior-card,
+  .access-panel,
+  .nextgen-banner,
+  .cv-nextgen-pathways,
+  .cv-nextgen-schools,
+  .cv-learning-overview > div
+) {
+  background: #171714 !important;
+  background-image: none !important;
+  border: 1px solid #39362e !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.legacy-shell-content :where(.cv-member-grid > a,.interior-card,.access-panel) :where(h2,h3,h4,strong) {
+  color: #eeeae1;
+}
+.legacy-shell-content :where(.cv-member-grid > a,.interior-card,.access-panel) p {
+  color: #c8c2b7;
+}
+.legacy-shell .legacy-footer {
+  background: #0b0d0e !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+.legacy-shell-content .cv-member-link {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 5px 0;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #d9c28e !important;
+  font-size: 13px;
+  line-height: 1.6;
+  text-decoration: underline !important;
+  text-decoration-color: #82704d !important;
+  text-underline-offset: 4px;
+  box-shadow: none !important;
+}
+.legacy-shell-content .cv-member-link:hover {
+  color: #f0d9a5 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.legacy-shell-content button:not(.legacy-menu-button):not(.cv-secondary-button):not(.secondary) {
+  border: 1px solid #b99a61;
+  border-radius: 2px;
+  background: #b99a61;
+  color: #151512;
+  box-shadow: none !important;
+}
+.legacy-shell-content button:not(.legacy-menu-button):not(.cv-secondary-button):not(.secondary):hover:not(:disabled) {
+  background: #d0bb8d;
+  border-color: #d0bb8d;
+  color: #11110f;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.legacy-shell-content button.cv-secondary-button,
+.legacy-shell-content button.secondary {
+  border: 1px solid #625c4f;
+  border-radius: 2px;
+  background: transparent;
+  color: #e2ddd3;
+  box-shadow: none !important;
+}
+.legacy-shell-content button.cv-secondary-button:hover:not(:disabled),
+.legacy-shell-content button.secondary:hover:not(:disabled) {
+  background: #211d15;
+  border-color: #b99a61;
+  color: #eeeae1;
+  transform: none !important;
+}
+.legacy-shell-content .cv-admin-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px 12px;
+  padding: 14px 16px;
+  border: 1px solid #39362e;
+  background: #171714;
+  color: #c8c2b7;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.legacy-shell-content .cv-admin-summary strong {
+  color: #d0b77f;
+  font-size: 18px;
+}
+.legacy-shell-content .cv-flow-connector {
+  display: block;
+  width: 1px;
+  height: 24px;
+  margin: 0 auto;
+  background: #8f774c;
+}
+@media (max-width: 760px) {
+  .cv-wealth-hub .cv-family-learning {
+    flex-direction: column;
+  }
+}
