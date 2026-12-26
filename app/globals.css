@@ -154,3 +154,143 @@
   .cv-login-form input{min-height:50px;font-size:16px}
   .cv-login-form button{width:100%;min-height:50px}
 }
+
+
+/* Corbin Legacy shared design system: consistent editorial type, spacing and controls. */
+:root{
+  --cv-ink:#0b0805;
+  --cv-panel:#171008;
+  --cv-panel-raised:#24170c;
+  --cv-gold:#c79a50;
+  --cv-gold-bright:#efd394;
+  --cv-cream:#f0dfbd;
+  --cv-muted:#c4b18e;
+  --cv-border:rgba(191,145,73,.42);
+  --cv-display:'Cormorant Garamond',Georgia,serif;
+  --cv-body:Manrope,Arial,sans-serif;
+}
+html{font-family:var(--cv-body);background:var(--cv-ink);color:var(--cv-cream)}
+body{font-family:var(--cv-body);font-size:15px;line-height:1.65;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:var(--cv-body)}
+.site-interior{background-color:var(--cv-ink);color:var(--cv-cream)}
+.interior-content{
+  width:min(100%,1440px);
+  padding:0 clamp(20px,5vw,72px) 88px;
+}
+.interior-content>.wrap,
+.interior-content>main.wrap{
+  width:100%;
+  max-width:1120px;
+  margin:0 auto;
+  padding:0;
+}
+.interior-content .eyebrow,
+.interior-content .section-index,
+.interior-content .cv-kicker{
+  color:#c7a064;
+  font-family:var(--cv-body);
+  font-size:10px;
+  font-weight:650;
+  line-height:1.6;
+  letter-spacing:.19em;
+  text-transform:uppercase;
+}
+.interior-content h1,
+.interior-content h2,
+.interior-content h3,
+.interior-content h4{
+  font-family:var(--cv-display);
+  font-weight:500;
+  letter-spacing:-.012em;
+  text-wrap:balance;
+}
+.interior-content h1{
+  max-width:980px;
+  margin:22px 0 16px;
+  color:#f1dfba;
+  font-size:clamp(42px,6vw,72px);
+  line-height:.98;
+}
+.interior-content h2{
+  color:#ecd8ae;
+  font-size:clamp(29px,3.8vw,46px);
+  line-height:1.08;
+}
+.interior-content h3{color:#ead5ad;font-size:clamp(21px,2.5vw,28px);line-height:1.15}
+.interior-content p{
+  font-family:var(--cv-body);
+  font-size:14px;
+  line-height:1.8;
+}
+.interior-content .page-lead{
+  max-width:790px;
+  margin:0 0 38px;
+  color:#d0c0a1;
+  font-size:clamp(14px,1.35vw,16px);
+  line-height:1.85;
+}
+.interior-content a:not([class]){
+  color:#e2bd78;
+  text-decoration-color:#96703c;
+  text-underline-offset:4px;
+}
+.interior-content button,
+.interior-content [role="button"]{
+  font-family:var(--cv-body);
+}
+.interior-content input,
+.interior-content select,
+.interior-content textarea{
+  max-width:100%;
+  font-size:14px;
+}
+.interior-content :focus-visible,
+.interior-nav :focus-visible,
+.cl-site :focus-visible{
+  outline:2px solid #efd394;
+  outline-offset:4px;
+}
+.interior-nav{
+  min-height:88px;
+  padding:14px clamp(20px,5vw,72px);
+  background:rgba(13,9,6,.97);
+  border-bottom:1px solid var(--cv-border);
+}
+.interior-nav nav a{
+  font-family:var(--cv-body);
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.14em;
+}
+.interior-breadcrumb{
+  width:min(100%,1440px);
+  margin:0 auto;
+  padding:24px clamp(20px,5vw,72px);
+  color:#c6a064;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.17em;
+}
+.interior-footer{
+  min-height:96px;
+  padding:25px clamp(20px,5vw,72px);
+  background:#080604;
+  border-top:1px solid var(--cv-border);
+}
+.interior-footer>span{
+  font-size:9px;
+  line-height:1.7;
+  letter-spacing:.13em;
+}
+.interior-footer .vault-brand{font-size:15px}
+@media(max-width:720px){
+  .interior-content{padding:0 20px 58px}
+  .interior-content>.wrap,
+  .interior-content>main.wrap{padding:0}
+  .interior-content h1{font-size:clamp(39px,11vw,52px);line-height:1}
+  .interior-content h2{font-size:clamp(28px,8vw,36px)}
+  .interior-content p{font-size:13px;line-height:1.75}
+  .interior-content .page-lead{font-size:13px;margin-bottom:26px}
+  .interior-breadcrumb{padding:18px 20px;font-size:8px}
+  .interior-footer{padding:25px 20px;gap:14px}
+}
