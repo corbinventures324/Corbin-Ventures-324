@@ -1,3 +1,4 @@
+import { DivisionTemplate } from "@/components/LegacyDesign";
 import {redirect} from "next/navigation";
 import {createClient} from "@/utils/supabase/server";
 import FoundationWorkspace,{type Program} from "./FoundationWorkspace";
@@ -10,7 +11,7 @@ export default async function FoundationPage(){
  if(!roles.some(r=>viewRoles.includes(r)))redirect("/divisions");
  const canManage=roles.some(r=>["principal","executive_leadership","family_administrator"].includes(r));
  const{data:programs,error}=await supabase.from("foundation_programs").select("id,title,program_type,beneficiary_scope,summary,lifecycle_status,target_budget,currency_code,starts_on,ends_on").order("created_at",{ascending:false});
- return <main className="wrap section cv-interior-page"><div className="eyebrow">CORBIN FOUNDATION / IMPACT & STEWARDSHIP</div><h1>Purpose made visible.<br/><em>Impact tracked responsibly.</em></h1><p className="page-lead">Organize scholarships, community support, education initiatives and charitable programs with clear purpose, documented authorization and accountable reporting.</p>
+ return <><DivisionTemplate index="04" name="Corbin Foundation" eyebrow="PHILANTHROPY & COMMUNITY IMPACT" overview="Organize service, scholarships and community initiatives that reflect the family's values and create measurable public benefit." mandate="Serve communities through responsible giving, education and sustained community partnerships." focus={["Scholarships","Community support","Youth development","Impact reporting"]} previous={{href:"/nextgen",label:"Corbin NextGen"}} next={{href:"/finance/stewardship",label:"Corbin Family Office"}} /><main className="wrap section cv-interior-page"><div className="eyebrow">CORBIN FOUNDATION / IMPACT & STEWARDSHIP</div><h1>Purpose made visible.<br/><em>Impact tracked responsibly.</em></h1><p className="page-lead">Organize scholarships, community support, education initiatives and charitable programs with clear purpose, documented authorization and accountable reporting.</p>
  {error?<div className="access-panel"><h2>Foundation register unavailable</h2><p>Program records could not be loaded.</p></div>:<FoundationWorkspace userId={user.id} programs={(programs??[]) as Program[]} canManage={canManage}/>}
- </main>;
+ </main></>;
 }
