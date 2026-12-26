@@ -23,7 +23,7 @@ export default async function UpdatePasswordPage() {
             <>
               <h2>This recovery link is no longer active.</h2>
               <p>Request a fresh password recovery email and open the newest link from your inbox.</p>
-              <Link href="/forgot-password" className="cv-member-link">Request another recovery link →</Link>
+              <Link href="/forgot-password" className="cv-member-link">Request another recovery link</Link>
             </>
           )}
         </div>
