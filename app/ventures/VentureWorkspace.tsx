@@ -79,7 +79,7 @@ export default function VentureWorkspace({userId,entities,interests,members,canM
     <div className="cv-register-card-top"><span>{label(entity.division_key)}</span><small>{label(entity.business_status)}</small></div>
     <h3>{entity.display_name}</h3>{entity.legal_name&&entity.legal_name!==entity.display_name?<p>Legal name: {entity.legal_name}</p>:null}
     <p>{label(entity.entity_type)} · {entity.jurisdiction||"Jurisdiction not entered"}</p>
-    {entity.website_url?<a href={entity.website_url} target="_blank" rel="noreferrer" className="cv-register-link">Official website ↗</a>:null}
+    {entity.website_url?<a href={entity.website_url} target="_blank" rel="noreferrer" className="cv-register-link">Official website </a>:null}
     <div className="cv-entity-verification"><span>Entity verification</span><strong>{label(entity.verification_status)}</strong></div>
     {entity.verification_note?<small>Evidence: {entity.verification_note}</small>:null}
     {canVerifyEntity&&entity.verification_status!=="verified"?<div className="cv-verify-panel"><label>Evidence reference for entity verification<textarea rows={2} value={entityEvidence[entity.id]||""} onChange={e=>setEntityEvidence(v=>({...v,[entity.id]:e.target.value}))}/></label><button type="button" disabled={busy||!entityEvidence[entity.id]?.trim()} onClick={()=>verifyEntity(entity.id)}>Verify entity record</button></div>:null}
