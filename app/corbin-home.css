@@ -173,3 +173,151 @@
  .cl-footer>div:nth-of-type(2) a,.cl-footer small{font-size:7px}
 }
 @media(prefers-reduced-motion:reduce){.cl-site *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* Editorial hierarchy and responsive refinement */
+.cl-site {
+  --cl-line: rgba(255,255,255,.12);
+  --cl-line-strong: rgba(255,255,255,.18);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+.cl-site h1,
+.cl-site h2,
+.cl-site h3 {
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.cl-overline,
+.cl-eyebrow,
+.cl-room-kicker,
+.cl-purpose-label,
+.cl-card-meta,
+.cl-venture-number,
+.cl-venture-card small,
+.cl-venture-card b,
+.cl-text-link,
+.cl-nextgen-art > span,
+.cl-nextgen-copy > a,
+.cl-footer > p,
+.cl-footer > div:nth-of-type(2) a,
+.cl-footer small {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  line-height: 1.5;
+}
+.cl-overline,
+.cl-eyebrow,
+.cl-room-kicker {
+  text-transform: uppercase;
+}
+.cl-gate-copy h1 { letter-spacing: -.055em; }
+.cl-room-copy h1,
+.cl-section-heading h2,
+.cl-purpose h2,
+.cl-nextgen-copy h2,
+.cl-standard h2 { letter-spacing: -.05em; }
+.cl-unlock img { filter: none; }
+.cl-division-section,
+.cl-portfolio,
+.cl-purpose,
+.cl-nextgen,
+.cl-standard,
+.cl-footer {
+  border-color: var(--cl-line);
+}
+.cl-division-grid,
+.cl-venture-grid {
+  border-color: var(--cl-line-strong);
+}
+.cl-division-card,
+.cl-venture-card {
+  border-color: var(--cl-line);
+  box-shadow: none;
+}
+.cl-division-card { background: #191a19; }
+.cl-division-card:hover,
+.cl-venture-card:hover { background: #222423; }
+.cl-card-link,
+.cl-venture-card b { border-color: var(--cl-line); }
+.cl-family-access,
+.cl-menu-toggle,
+.cl-enter,
+.cl-room-actions a { box-shadow: none; }
+.cl-nav { border-color: var(--cl-line); }
+.cl-gate-foot { font-size: 9px; letter-spacing: .2em; }
+
+@media (max-width: 760px) {
+  .cl-gate { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+  .cl-gate-copy h1 { font-size: clamp(52px, 13.5vw, 72px); line-height: .99; }
+  .cl-gate-description { font-size: 14px; line-height: 1.7; }
+  .cl-overline,
+  .cl-eyebrow,
+  .cl-room-kicker,
+  .cl-purpose-label,
+  .cl-card-meta,
+  .cl-venture-number,
+  .cl-venture-card small,
+  .cl-venture-card b,
+  .cl-text-link,
+  .cl-nextgen-art > span,
+  .cl-nextgen-copy > a,
+  .cl-footer > p,
+  .cl-footer > div:nth-of-type(2) a,
+  .cl-footer small { font-size: 9px; letter-spacing: .16em; }
+  .cl-nav { min-height: 68px; padding-left: 14px; padding-right: 14px; gap: 8px; }
+  .cl-brand { min-width: 0; font-size: 11px; letter-spacing: .07em; }
+  .cl-brand img { width: 34px; height: 34px; }
+  .cl-menu-toggle { padding: 10px; font-size: 9px; }
+  .cl-family-access { padding: 10px 8px; font-size: 8px; letter-spacing: .06em; }
+  .cl-links { top: 68px; }
+  .cl-room { min-height: min(690px, calc(100svh - 68px)); }
+  .cl-room-copy { padding: 0 22px 76px; }
+  .cl-room-copy h1 { font-size: clamp(40px, 10vw, 54px); line-height: 1.06; }
+  .cl-room-description { font-size: 13px; line-height: 1.75; }
+  .cl-room-actions a { min-height: 44px; padding: 0 13px; font-size: 9px; letter-spacing: .12em; }
+  .cl-division-section,
+  .cl-portfolio { padding: 64px 20px 68px; }
+  .cl-section-heading h2,
+  .cl-portfolio .cl-section-heading h2 { font-size: clamp(36px, 9vw, 43px); }
+  .cl-section-heading > p { font-size: 13px; line-height: 1.75; }
+  .cl-division-grid,
+  .cl-venture-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cl-division-card { min-height: 188px; padding: 15px 13px; }
+  .cl-division-card h3,
+  .cl-venture-card h3 { font-size: clamp(17px, 4.4vw, 20px); line-height: 1.18; }
+  .cl-division-card p { font-size: 11px; line-height: 1.55; }
+  .cl-card-link { font-size: 9px; }
+  .cl-purpose { padding: 64px 22px; }
+  .cl-purpose-label { gap: 12px; }
+  .cl-purpose h2 { font-size: clamp(36px, 9vw, 44px); line-height: 1.08; }
+  .cl-purpose-grid > div p { font-size: 13px; line-height: 1.8; }
+  .cl-venture-card { min-height: 205px; padding: 15px 13px; }
+  .cl-venture-card small { font-size: 9px; }
+  .cl-venture-card b { font-size: 9px; }
+  .cl-nextgen-art { min-height: 250px; }
+  .cl-nextgen-art strong { font-size: clamp(64px, 17vw, 78px); }
+  .cl-nextgen-copy { padding: 58px 23px; }
+  .cl-nextgen-copy h2 { font-size: clamp(35px, 9vw, 42px); line-height: 1.08; }
+  .cl-nextgen-copy p { font-size: 13px; line-height: 1.8; }
+  .cl-standard { padding: 68px 20px; }
+  .cl-standard h2 { font-size: clamp(28px, 7.2vw, 35px); line-height: 1.2; }
+  .cl-standard p { font-size: 12px; line-height: 1.8; }
+  .cl-footer { padding-left: 20px; padding-right: 20px; padding-bottom: max(26px, env(safe-area-inset-bottom)); }
+  .cl-footer > p { font-size: 9px; line-height: 1.7; }
+  .cl-footer > div:nth-of-type(2) { gap: 15px; }
+  .cl-footer > div:nth-of-type(2) a,
+  .cl-footer small { font-size: 9px; }
+}
+@media (max-width: 380px) {
+  .cl-brand { font-size: 10px; gap: 5px; }
+  .cl-brand img { width: 30px; height: 30px; }
+  .cl-family-access { padding: 9px 6px; font-size: 7px; }
+  .cl-nav { gap: 6px; }
+  .cl-division-section,
+  .cl-portfolio { padding-left: 16px; padding-right: 16px; }
+  .cl-division-card { padding-left: 11px; padding-right: 11px; }
+  .cl-division-card h3,
+  .cl-venture-card h3 { font-size: 17px; }
+}
