@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./design-system.css";
 import VaultFrame from "@/components/VaultFrame";
 
 export const metadata: Metadata = {
