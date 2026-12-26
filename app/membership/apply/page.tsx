@@ -29,7 +29,7 @@ export default async function MembershipApplicationPage() {
           <h2>{application.status.replaceAll("_", " ")}</h2>
           <p>Your application was received on {new Date(application.created_at).toLocaleDateString("en-US", { dateStyle: "long" })}. The family administration team will review it through the established process.</p>
           {application.review_note && <p><strong>Review note:</strong> {application.review_note}</p>}
-          <a className="cv-member-link" href="/portal">Return to member access →</a>
+          <a className="cv-member-link" href="/portal">Return to member access</a>
         </section>
       ) : (
         <>
