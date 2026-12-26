@@ -30,7 +30,7 @@ export default function ContactInquiryForm() {
       <label className="legacy-form-full">INQUIRY TYPE<select name="inquiryType" required defaultValue=""><option value="" disabled>Select an inquiry type</option><option>Family membership</option><option>Partnership</option><option>Community and philanthropy</option><option>Business and portfolio</option><option>General inquiry</option></select></label>
       <label className="legacy-form-full">YOUR MESSAGE<textarea name="message" required minLength={10} maxLength={5000} rows={6} placeholder="Tell us how we can help..." /></label>
     </div>
-    <button className="legacy-form-submit" type="submit" disabled={status==="sending"}>{status==="sending"?"SENDING…":"SEND INQUIRY"} <span aria-hidden="true">↗</span></button>
+    <button className="legacy-form-submit" type="submit" disabled={status==="sending"}>{status==="sending"?"SENDING…":"SEND INQUIRY"}</button>
     {message ? <p className={status==="sent"?"legacy-form-status":"legacy-form-error"} role={status==="sent"?"status":"alert"}>{message}</p> : null}
     <small>Information submitted through this form is used to respond to your inquiry. Please do not include confidential financial or personal records.</small>
   </form>;
