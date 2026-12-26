@@ -48,3 +48,125 @@
 @media(max-width:900px){.cv-gov-seat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cv-gov-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.cv-gov-section-heading{align-items:flex-start;flex-direction:column}.cv-gov-seat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cv-gov-committee-grid{grid-template-columns:1fr}.cv-gov-two-column{grid-template-columns:1fr}.cv-gov-adoption ol{grid-template-columns:1fr}.cv-gov-committee p{min-height:0}}
 @media(max-width:390px){.cv-gov-seat-grid{grid-template-columns:1fr}.cv-gov-stat{padding:14px;min-height:118px}.cv-gov-rule-panel{padding:16px}.cv-gov-rule-panel dl>div{align-items:flex-start;flex-direction:column;gap:3px}.cv-gov-rule-panel dd{text-align:left}}
+
+
+/* Governance overview — same walnut / charcoal / champagne visual language */
+.legacy-shell-content .cv-gov-overview {
+  margin:clamp(26px,4vw,44px) 0;
+  color:#eee9df;
+}
+.legacy-shell-content .cv-gov-overview :where(h2,h3,h4) {
+  color:#f1eee7;
+  line-height:1.18;
+}
+.legacy-shell-content .cv-gov-hero {
+  padding:clamp(24px,4vw,42px);
+  border:1px solid rgba(199,164,107,.42);
+  border-radius:0;
+  background:radial-gradient(ellipse at 85% 0%,rgba(199,164,107,.13),transparent 44%),linear-gradient(135deg,#292116,#171d1e 62%,#0f1415);
+  color:#f1eee7;
+}
+.legacy-shell-content .cv-gov-hero h2 {
+  max-width:26ch;
+  margin:18px 0 12px;
+  color:#f1eee7;
+  font-size:clamp(1.8rem,3.5vw,2.7rem);
+  line-height:1.12;
+}
+.legacy-shell-content .cv-gov-hero > p {
+  max-width:72ch;
+  margin:0;
+  color:#d4cec3;
+  font-size:15px;
+  line-height:1.8;
+}
+.legacy-shell-content .cv-gov-hero .cv-section-label,
+.legacy-shell-content .cv-gov-draft-status { color:#e4c78f; }
+.legacy-shell-content .cv-gov-draft-status {
+  border-color:rgba(199,164,107,.48);
+}
+.legacy-shell-content .cv-gov-principles span {
+  border-color:rgba(199,164,107,.3);
+  color:#e1d9cc;
+}
+.legacy-shell-content .cv-gov-stat-grid {
+  gap:1px;
+  border-color:rgba(199,164,107,.28);
+  background:rgba(199,164,107,.28);
+}
+.legacy-shell-content .cv-gov-stat {
+  min-height:138px;
+  padding:20px;
+  background:linear-gradient(145deg,#211b14,#171d1e);
+}
+.legacy-shell-content .cv-gov-stat strong {
+  color:#e4c78f;
+  font-size:clamp(1.8rem,3vw,2.25rem);
+}
+.legacy-shell-content .cv-gov-stat > span {
+  color:#eee9df;
+  font-size:.88rem;
+  line-height:1.5;
+}
+.legacy-shell-content .cv-gov-stat small {
+  color:#c4beb3;
+  font-size:.78rem;
+  line-height:1.6;
+}
+.legacy-shell-content .cv-gov-section-heading h3 {
+  margin:8px 0 0;
+  color:#f1eee7;
+  font-size:clamp(1.45rem,2.8vw,2rem);
+}
+.legacy-shell-content .cv-gov-section-heading > p {
+  max-width:66ch;
+  color:#d0cbc1;
+  font-size:14px;
+  line-height:1.75;
+}
+.legacy-shell-content .cv-gov-seat,
+.legacy-shell-content .cv-gov-committee,
+.legacy-shell-content .cv-gov-rule-panel,
+.legacy-shell-content .cv-gov-adoption li {
+  border:1px solid rgba(199,164,107,.3);
+  border-radius:0;
+  background:linear-gradient(145deg,#211b14,#171d1e 58%,#111617);
+}
+.legacy-shell-content .cv-gov-seat-founder {
+  border-color:rgba(228,199,143,.7);
+  background:linear-gradient(145deg,#302519,#1a2021);
+}
+.legacy-shell-content .cv-gov-seat-number,
+.legacy-shell-content .cv-gov-seat-status,
+.legacy-shell-content .cv-gov-committee > span,
+.legacy-shell-content .cv-gov-committee small,
+.legacy-shell-content .cv-gov-adoption li > span { color:#d9bd83; }
+.legacy-shell-content .cv-gov-seat h4,
+.legacy-shell-content .cv-gov-committee h4,
+.legacy-shell-content .cv-gov-rule-panel h3 { color:#f1eee7; }
+.legacy-shell-content .cv-gov-seat p,
+.legacy-shell-content .cv-gov-committee p,
+.legacy-shell-content .cv-gov-caution,
+.legacy-shell-content .cv-gov-rule-panel > p,
+.legacy-shell-content .cv-gov-adoption li p {
+  min-height:0;
+  color:#d1cbc0;
+  font-size:14px;
+  line-height:1.7;
+}
+.legacy-shell-content .cv-gov-rule-panel dl > div {
+  border-top-color:rgba(199,164,107,.22);
+}
+.legacy-shell-content .cv-gov-rule-panel dt { color:#c4beb3; font-size:13px; }
+.legacy-shell-content .cv-gov-rule-panel dd { color:#f1eee7; font-size:13px; }
+.legacy-shell-content .cv-gov-adoption ol {
+  gap:1px;
+  border-color:rgba(199,164,107,.26);
+  background:rgba(199,164,107,.26);
+}
+.legacy-shell-content .cv-gov-integrity-note {
+  border-left-color:#c7a46b;
+  background:rgba(199,164,107,.08);
+}
+.legacy-shell-content .cv-gov-integrity-note strong { color:#e4c78f; font-size:14px; }
+.legacy-shell-content .cv-gov-integrity-note p { color:#d1cbc0; font-size:14px; line-height:1.75; }
