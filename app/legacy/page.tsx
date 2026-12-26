@@ -317,7 +317,7 @@ export default async function LegacyWealthPage() {
                 {offer.eligibility ? <p className="cv-promotion-fine"><strong>Eligibility:</strong> {offer.eligibility}</p> : null}
                 {offer.cost_note ? <p className="cv-promotion-fine"><strong>Money and fees:</strong> {offer.cost_note}</p> : null}
                 <div className="cv-promotion-meta"><span>Expires {dateLabel(offer.expires_at)}</span><span>Checked {dateLabel(offer.last_verified_at)}</span></div>
-                <a className="cv-wealth-link" href={offer.application_url ?? offer.source_url ?? "#"} target="_blank" rel="noopener noreferrer">Review official offer terms <span aria-hidden="true">↗</span></a>
+                <a className="cv-wealth-link" href={offer.application_url ?? offer.source_url ?? "#"} target="_blank" rel="noopener noreferrer">Review official offer terms </a>
               </article>
             ))}
           </div>
@@ -356,18 +356,18 @@ export default async function LegacyWealthPage() {
           <div className="cv-directory-column">
             <div className="cv-section-label">BUSINESS BANKING PROVIDERS</div>
             <h3>Compare the actual account terms.</h3>
-            {bankLinks.map((item) => <a href={item.href} target="_blank" rel="noopener noreferrer" key={item.name}><span><strong>{item.name}</strong><small>{item.note}</small></span><span aria-hidden="true">↗</span></a>)}
+            {bankLinks.map((item) => <a href={item.href} target="_blank" rel="noopener noreferrer" key={item.name}><span><strong>{item.name}</strong><small>{item.note}</small></span></a>)}
           </div>
           <div className="cv-directory-column">
             <div className="cv-section-label">BROKERAGE AND RETIREMENT PROVIDERS</div>
             <h3>Study the fees and the service.</h3>
-            {brokerageLinks.map((item) => <a href={item.href} target="_blank" rel="noopener noreferrer" key={item.name}><span><strong>{item.name}</strong><small>{item.note}</small></span><span aria-hidden="true">↗</span></a>)}
+            {brokerageLinks.map((item) => <a href={item.href} target="_blank" rel="noopener noreferrer" key={item.name}><span><strong>{item.name}</strong><small>{item.note}</small></span></a>)}
           </div>
           <div className="cv-directory-column">
             <div className="cv-section-label">INVESTMENT BANKING & CAPITAL MARKETS</div>
             <h3>Explore institutional finance.</h3>
             <p>These firms advise corporations, institutions and governments on capital raising, mergers, acquisitions and major transactions. They are not ordinary personal brokerage accounts or consumer checking promotions.</p>
-            {investmentBankLinks.map((item) => <a href={item.href} target="_blank" rel="noopener noreferrer" key={item.name}><span><strong>{item.name}</strong><small>{item.note}</small></span><span aria-hidden="true">↗</span></a>)}
+            {investmentBankLinks.map((item) => <a href={item.href} target="_blank" rel="noopener noreferrer" key={item.name}><span><strong>{item.name}</strong><small>{item.note}</small></span></a>)}
           </div>
         </div>
 
@@ -375,9 +375,9 @@ export default async function LegacyWealthPage() {
           <div className="cv-section-label">WHAT PROTECTS THE ACCOUNT?</div>
           <h3>Learn the difference between deposit insurance and investor protection.</h3>
           <div className="cv-protection-grid">
-            <article><strong>FDIC</strong><h4>Bank deposits</h4><p>Standard coverage is generally up to $250,000 per depositor, per FDIC-insured bank, per ownership category. The rules aggregate eligible deposits by ownership category at the same bank.</p><a href="https://www.fdic.gov/resources/deposit-insurance/" target="_blank" rel="noopener noreferrer">Understand FDIC coverage ↗</a></article>
-            <article><strong>NCUA</strong><h4>Federally insured credit unions</h4><p>Share insurance generally covers up to $250,000 for individual accounts at a federally insured credit union, subject to the ownership-category rules.</p><a href="https://ncua.gov/consumers/share-insurance-coverage" target="_blank" rel="noopener noreferrer">Understand NCUA coverage ↗</a></article>
-            <article><strong>SIPC</strong><h4>Brokerage custody failures</h4><p>SIPC protection can help restore missing customer cash and securities if a SIPC-member brokerage fails, up to $500,000 including a $250,000 cash limit. It does not reimburse market losses or guarantee investment value.</p><a href="https://www.sipc.org/for-investors/what-sipc-protects" target="_blank" rel="noopener noreferrer">Understand SIPC protection ↗</a></article>
+            <article><strong>FDIC</strong><h4>Bank deposits</h4><p>Standard coverage is generally up to $250,000 per depositor, per FDIC-insured bank, per ownership category. The rules aggregate eligible deposits by ownership category at the same bank.</p><a href="https://www.fdic.gov/resources/deposit-insurance/" target="_blank" rel="noopener noreferrer">Understand FDIC coverage </a></article>
+            <article><strong>NCUA</strong><h4>Federally insured credit unions</h4><p>Share insurance generally covers up to $250,000 for individual accounts at a federally insured credit union, subject to the ownership-category rules.</p><a href="https://ncua.gov/consumers/share-insurance-coverage" target="_blank" rel="noopener noreferrer">Understand NCUA coverage </a></article>
+            <article><strong>SIPC</strong><h4>Brokerage custody failures</h4><p>SIPC protection can help restore missing customer cash and securities if a SIPC-member brokerage fails, up to $500,000 including a $250,000 cash limit. It does not reimburse market losses or guarantee investment value.</p><a href="https://www.sipc.org/for-investors/what-sipc-protects" target="_blank" rel="noopener noreferrer">Understand SIPC protection </a></article>
           </div>
         </div>
       </section>
@@ -427,13 +427,13 @@ export default async function LegacyWealthPage() {
             <article><span>07</span><div><strong>Maintain the institution</strong><p>Track annual reports, taxes, insurance, licenses, payroll, contracts, minutes, ownership changes and succession documents.</p></div></article>
           </div>
           <div className="cv-wealth-resource-links">
-            <a href="https://www.sba.gov/business-guide/launch-your-business/choose-business-structure" target="_blank" rel="noopener noreferrer">SBA: compare business structures ↗</a>
-            <a href="https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc" target="_blank" rel="noopener noreferrer">IRS: LLC tax classifications ↗</a>
-            <a href="https://www.irs.gov/businesses/small-businesses-self-employed/s-corporations" target="_blank" rel="noopener noreferrer">IRS: S corporation eligibility ↗</a>
-            <a href="https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number" target="_blank" rel="noopener noreferrer">IRS: get an EIN for free ↗</a>
-            <a href="https://www.scc.virginia.gov/businesses/forms-and-fees/virginia-limited-liability-companies/" target="_blank" rel="noopener noreferrer">Virginia SCC: LLC formation and fees ↗</a>
-            <a href="https://www.sos.state.tx.us/corp/index.shtml" target="_blank" rel="noopener noreferrer">Texas Secretary of State: business organizations ↗</a>
-            <a href="https://www.irs.gov/forms-pubs/about-form-1023" target="_blank" rel="noopener noreferrer">IRS: apply for 501(c)(3) recognition ↗</a>
+            <a href="https://www.sba.gov/business-guide/launch-your-business/choose-business-structure" target="_blank" rel="noopener noreferrer">SBA: compare business structures </a>
+            <a href="https://www.irs.gov/businesses/small-businesses-self-employed/limited-liability-company-llc" target="_blank" rel="noopener noreferrer">IRS: LLC tax classifications </a>
+            <a href="https://www.irs.gov/businesses/small-businesses-self-employed/s-corporations" target="_blank" rel="noopener noreferrer">IRS: S corporation eligibility </a>
+            <a href="https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number" target="_blank" rel="noopener noreferrer">IRS: get an EIN for free </a>
+            <a href="https://www.scc.virginia.gov/businesses/forms-and-fees/virginia-limited-liability-companies/" target="_blank" rel="noopener noreferrer">Virginia SCC: LLC formation and fees </a>
+            <a href="https://www.sos.state.tx.us/corp/index.shtml" target="_blank" rel="noopener noreferrer">Texas Secretary of State: business organizations </a>
+            <a href="https://www.irs.gov/forms-pubs/about-form-1023" target="_blank" rel="noopener noreferrer">IRS: apply for 501(c)(3) recognition </a>
           </div>
         </div>
       </section>
@@ -468,7 +468,7 @@ export default async function LegacyWealthPage() {
         </div>
         <div className="cv-family-learning">
           <div><div className="cv-section-label">LEARN · PRACTICE · STEWARD</div><h3>Build knowledge at every age.</h3><p>Use Corbin NextGen to study money, entrepreneurship, ownership, business operations and family stewardship. The academy is designed as a public, lifelong learning resource; its age ranges are starting points, not ceilings.</p></div>
-          <Link href="/nextgen">Explore Corbin NextGen courses ↗</Link>
+          <Link href="/nextgen">Explore Corbin NextGen courses </Link>
         </div>
       </section>
 
@@ -478,14 +478,14 @@ export default async function LegacyWealthPage() {
           <p>Use primary sources to confirm that an institution exists, a professional is registered, a business is properly filed or a funding opportunity is legitimate.</p>
         </div>
         <div className="cv-official-tools">
-          <a href="https://banks.data.fdic.gov/bankfind-suite/banksearch" target="_blank" rel="noopener noreferrer"><strong>FDIC BankFind</strong><span>Check whether a bank is FDIC-insured and review its public profile.</span><small>Bank verification ↗</small></a>
-          <a href="https://ncua.gov/consumers" target="_blank" rel="noopener noreferrer"><strong>NCUA consumer resources</strong><span>Learn about credit-union share insurance and membership.</span><small>Credit-union verification ↗</small></a>
-          <a href="https://brokercheck.finra.org/" target="_blank" rel="noopener noreferrer"><strong>FINRA BrokerCheck</strong><span>Research brokers, brokerage firms and certain investment professionals.</span><small>Broker verification ↗</small></a>
-          <a href="https://adviserinfo.sec.gov/" target="_blank" rel="noopener noreferrer"><strong>SEC Investment Adviser Public Disclosure</strong><span>Review investment adviser registration and disclosure information.</span><small>Adviser verification ↗</small></a>
-          <a href="https://www.cdfifund.gov/programs-training/certification/cdfi" target="_blank" rel="noopener noreferrer"><strong>Treasury CDFI Fund</strong><span>Understand CDFI certification and find the list of certified institutions.</span><small>Community finance ↗</small></a>
-          <a href="https://www.sba.gov/loans/lender-match" target="_blank" rel="noopener noreferrer"><strong>SBA Lender Match</strong><span>Find potential SBA-participating lenders and compare offers.</span><small>Business financing ↗</small></a>
-          <a href="https://www.treasurydirect.gov/marketable-securities/treasury-bills/" target="_blank" rel="noopener noreferrer"><strong>TreasuryDirect</strong><span>Learn how Treasury bills work and review official auction information.</span><small>Government securities ↗</small></a>
-          <a href="https://www.federalreserve.gov/releases/z1/dataviz/dfa/" target="_blank" rel="noopener noreferrer"><strong>Federal Reserve Distributional Financial Accounts</strong><span>Study household balance sheets, wealth distribution and long-run trends.</span><small>Economic research ↗</small></a>
+          <a href="https://banks.data.fdic.gov/bankfind-suite/banksearch" target="_blank" rel="noopener noreferrer"><strong>FDIC BankFind</strong><span>Check whether a bank is FDIC-insured and review its public profile.</span><small>Bank verification </small></a>
+          <a href="https://ncua.gov/consumers" target="_blank" rel="noopener noreferrer"><strong>NCUA consumer resources</strong><span>Learn about credit-union share insurance and membership.</span><small>Credit-union verification </small></a>
+          <a href="https://brokercheck.finra.org/" target="_blank" rel="noopener noreferrer"><strong>FINRA BrokerCheck</strong><span>Research brokers, brokerage firms and certain investment professionals.</span><small>Broker verification </small></a>
+          <a href="https://adviserinfo.sec.gov/" target="_blank" rel="noopener noreferrer"><strong>SEC Investment Adviser Public Disclosure</strong><span>Review investment adviser registration and disclosure information.</span><small>Adviser verification </small></a>
+          <a href="https://www.cdfifund.gov/programs-training/certification/cdfi" target="_blank" rel="noopener noreferrer"><strong>Treasury CDFI Fund</strong><span>Understand CDFI certification and find the list of certified institutions.</span><small>Community finance </small></a>
+          <a href="https://www.sba.gov/loans/lender-match" target="_blank" rel="noopener noreferrer"><strong>SBA Lender Match</strong><span>Find potential SBA-participating lenders and compare offers.</span><small>Business financing </small></a>
+          <a href="https://www.treasurydirect.gov/marketable-securities/treasury-bills/" target="_blank" rel="noopener noreferrer"><strong>TreasuryDirect</strong><span>Learn how Treasury bills work and review official auction information.</span><small>Government securities </small></a>
+          <a href="https://www.federalreserve.gov/releases/z1/dataviz/dfa/" target="_blank" rel="noopener noreferrer"><strong>Federal Reserve Distributional Financial Accounts</strong><span>Study household balance sheets, wealth distribution and long-run trends.</span><small>Economic research </small></a>
         </div>
       </section>
 
@@ -506,8 +506,8 @@ export default async function LegacyWealthPage() {
           <article><span>04</span><div><h3>Keep opportunity moving</h3><p>Use scholarships, internships, mentorship, business exposure and structured support to help each generation build its own assets.</p></div></article>
         </div>
         <div className="cv-wealth-resource-links">
-          <a href="https://www.irs.gov/businesses/small-businesses-self-employed/frequently-asked-questions-on-gift-taxes" target="_blank" rel="noopener noreferrer">IRS gift-tax guidance ↗</a>
-          <a href="https://www.consumerfinance.gov/consumer-tools/" target="_blank" rel="noopener noreferrer">Consumer Financial Protection Bureau tools ↗</a>
+          <a href="https://www.irs.gov/businesses/small-businesses-self-employed/frequently-asked-questions-on-gift-taxes" target="_blank" rel="noopener noreferrer">IRS gift-tax guidance </a>
+          <a href="https://www.consumerfinance.gov/consumer-tools/" target="_blank" rel="noopener noreferrer">Consumer Financial Protection Bureau tools </a>
           <Link href="/divisions">Explore the six family divisions →</Link>
           <Link href="/portfolio">Explore the venture portfolio →</Link>
         </div>
