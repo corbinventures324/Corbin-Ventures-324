@@ -10,7 +10,7 @@ export default function About() {
     </section>
     <section className="interior-feature-row">
       <div><div className="eyebrow">OUR WEALTH PHILOSOPHY</div><h2>Assets, knowledge<br /><em>and continuity.</em></h2></div>
-      <p>Generational wealth is more than a balance sheet. It includes ownership, education, relationships, financial capability and the freedom to create opportunity for family and community. It is built carefully, protected responsibly and transferred with knowledge. <Link href="/legacy">Read the full wealth philosophy →</Link></p>
+      <p>Generational wealth is more than a balance sheet. It includes ownership, education, relationships, financial capability and the freedom to create opportunity for family and community. It is built carefully, protected responsibly and transferred with knowledge. <Link href="/legacy">Read the full wealth philosophy</Link></p>
     </section>
     <section className="legacy-approach-section">
       <div className="eyebrow">OUR APPROACH</div><h2>Learn. Build. <em>Opportunity.</em></h2>
@@ -22,7 +22,7 @@ export default function About() {
     </section>
     <section className="interior-feature-row">
       <div><div className="eyebrow">THE SIX-DIVISION STRUCTURE</div><h2>One institution.<br /><em>Six clear responsibilities.</em></h2></div>
-      <p>Corbin Ventures develops businesses. Corbin Capital oversees investments and assets. Corbin NextGen develops people. Corbin Foundation organizes community impact. The Family Office coordinates administration and continuity. The Family Council stewards shared governance. <Link href="/divisions">Explore the six divisions →</Link></p>
+      <p>Corbin Ventures develops businesses. Corbin Capital oversees investments and assets. Corbin NextGen develops people. Corbin Foundation organizes community impact. The Family Office coordinates administration and continuity. The Family Council stewards shared governance. <Link href="/divisions">Explore the six divisions</Link></p>
     </section>
   </main>;
 }
