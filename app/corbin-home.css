@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap');
+
+.cl-site{min-height:100vh;background:#0b0805;color:#f0dfbd;font-family:Manrope,Arial,sans-serif}
+.cl-site *{box-sizing:border-box}
+.cl-site a{color:inherit;text-decoration:none}
+.cl-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.cl-gate{position:relative;isolation:isolate;min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 69% 46%,#6f4315 0,#2b1a0d 33%,#090705 72%);display:flex;align-items:center}
+.cl-gate:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080604 0%,#100a05cc 23%,transparent 59%,#08060455 100%),linear-gradient(0deg,#060403aa,transparent 25%,#0005)}
+.cl-gate-atmosphere{position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 5px,#f3cf8120 6px,transparent 7px 16px);opacity:.14}
+.cl-gate-door{position:absolute;z-index:0;right:-2vw;top:50%;transform:translateY(-50%);width:min(68vw,1050px);aspect-ratio:578/292;background:url('/corbin-vault-door.webp') center/contain no-repeat;filter:drop-shadow(0 15px 60px #000c);animation:cl-door-arrive 1.2s ease-out both}
+.cl-gate-copy{position:relative;z-index:2;width:29%;min-width:300px;margin-left:4.4vw;padding:35px 0 45px}
+.cl-overline{font-size:10px;letter-spacing:.29em;color:#ead49e;font-weight:600;margin-bottom:30px}
+.cl-gate-copy h1{font:500 clamp(48px,5.5vw,82px)/.82 'Cormorant Garamond',Georgia,serif;letter-spacing:.16em;color:#f4d99b;margin:0;text-shadow:0 3px 22px #000}
+.cl-gate-copy p{margin:30px 0 32px;font:500 12px/1.7 Manrope,sans-serif;letter-spacing:.2em;color:#f0ddb9}
+.cl-enter{height:48px;min-width:190px;padding:0 25px;border:1px solid #e6bf6f;background:linear-gradient(115deg,#2a1a0d,#0d0805);color:#f5daa1;font:600 9px Manrope,sans-serif;letter-spacing:.2em;cursor:pointer;box-shadow:inset 0 0 20px #d19a3e22,0 8px 25px #0009;transition:all .25s}
+.cl-enter:hover{background:linear-gradient(115deg,#f0cf86,#bd8635);color:#160e06;box-shadow:0 0 30px #dba94b55}
+.cl-gate-foot{position:absolute;left:4.4vw;bottom:28px;color:#a8874f;font-size:8px;letter-spacing:.25em;display:flex;align-items:center;gap:15px}
+.cl-gate-foot span,.cl-section-kicker span{display:inline-block;width:3px;height:3px;border-radius:50%;background:#d6a954}
+.cl-unlock{position:relative;min-height:100svh;overflow:hidden;background:#050403;display:grid;place-items:center}
+.cl-unlock-image{position:absolute;inset:0;background:url('/corbin-vault-tunnel.webp') center/cover no-repeat;animation:cl-tunnel-in 1.4s ease both}
+.cl-unlock:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050403b0,transparent 35%,#05040320)}
+.cl-unlock-caption{position:absolute;z-index:1;bottom:38px;color:#f1d49a;letter-spacing:.24em;font-size:9px;text-align:center}
+.cl-unlock-caption span{display:inline-block;width:3px;height:3px;background:#c89a4b;border-radius:50%;margin:0 12px 2px}
+.cl-interior{min-height:100vh;background:#0a0704}
+.cl-nav{height:98px;padding:0 5.1vw;display:flex;align-items:center;justify-content:space-between;gap:25px;background:linear-gradient(180deg,#090705,#100b07 74%,#1e1209);border-bottom:1px solid #9b6c2b;box-shadow:0 7px 35px #0009;position:relative;z-index:5}
+.cl-brand{display:flex;align-items:center;gap:12px;flex:none;color:#e8c778;font:500 23px/.85 'Cormorant Garamond',Georgia,serif;letter-spacing:.14em}
+.cl-brand img{filter:drop-shadow(0 0 9px #d49a3e55)}
+.cl-brand small{display:block;font:600 8px/1.6 Manrope,sans-serif;letter-spacing:.3em}
+.cl-links{display:flex;align-items:center;justify-content:center;gap:clamp(13px,2.1vw,34px);flex:1}
+.cl-links a,.cl-family-access{font-size:9px;letter-spacing:.17em;text-transform:uppercase;white-space:nowrap;color:#f0dfbd;transition:color .2s}
+.cl-links a:hover,.cl-family-access:hover{color:#f4c96e}
+.cl-family-access{border:1px solid #c99b50;padding:14px 24px;color:#f3d89b}
+.cl-menu-toggle{display:none}
+.cl-room{position:relative;overflow:hidden;width:100%;height:clamp(430px,27.15vw,590px);background:#120b05}
+.cl-room-art{position:absolute;inset:0;background:url('/corbin-vault-room.webp') center/100% 100% no-repeat}
+.cl-hotspot{position:absolute;z-index:2;top:55.8%;height:9.1%;background:transparent;border:0;outline-offset:4px}
+.cl-hotspot-approach{left:38.4%;width:11%}
+.cl-hotspot-member{left:51.1%;width:11.8%}
+.cl-room-live-copy{display:none}
+.cl-division-showcase{position:relative;min-height:214px;background:#100a05}
+.cl-division-art{position:absolute;inset:0;background:url('/corbin-vault-divisions.webp') center/100% 100% no-repeat}
+.cl-division-hotspots{position:absolute;inset:10% 1.6% 5% 1.6%;display:grid;grid-template-columns:repeat(6,1fr);gap:0}
+.cl-division-hotspots a{display:block;min-width:0;outline-offset:3px}
+.cl-division-mobile{display:none}
+.cl-purpose{padding:90px max(7vw,34px) 100px;background:linear-gradient(135deg,#201407,#0b0805 68%);border-top:1px solid #94672f}
+.cl-section-kicker{display:flex;align-items:center;gap:15px;color:#c49a52;font-size:9px;letter-spacing:.24em;font-weight:600}
+.cl-purpose-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:9vw;align-items:center;margin-top:28px}
+.cl-purpose h2,.cl-portfolio-heading h2{font:500 clamp(40px,5vw,70px)/.98 'Cormorant Garamond',Georgia,serif;color:#f0dfbd;margin:0}
+.cl-purpose h2 em,.cl-portfolio-heading h2 em{font-style:normal;color:#d8ac60}
+.cl-purpose-grid>div p{font-size:13px;line-height:2;color:#cbb994;max-width:610px;margin:0}
+.cl-text-link{display:inline-block;margin-top:27px;color:#e7bf70;font-size:9px;font-weight:700;letter-spacing:.2em}
+.cl-text-link span{margin-left:12px}
+.cl-portfolio{padding:88px max(7vw,34px) 100px;background:linear-gradient(130deg,#090705,#241608);border-top:1px solid #805723}
+.cl-portfolio-heading{display:flex;align-items:end;justify-content:space-between;gap:35px;margin:30px 0 38px}
+.cl-portfolio-heading p{font-size:12px;line-height:1.9;color:#cbb994;max-width:350px}
+.cl-venture-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cl-venture-card{min-height:255px;border:1px solid #ad7b36;background:linear-gradient(145deg,#81551f,#2a190b 55%,#100a05);display:flex;flex-direction:column;justify-content:end;padding:23px;box-shadow:inset 0 0 35px #f2cf7620;transition:transform .25s,border-color .25s}
+.cl-venture-card:hover{transform:translateY(-4px);border-color:#f0d18a}
+.cl-venture-card>span{font:500 64px/.9 'Cormorant Garamond',serif;color:#f0d28f;text-align:center;margin-bottom:auto;text-shadow:0 2px 20px #000}
+.cl-venture-card small{font-size:8px;letter-spacing:.15em;color:#d3ae70;text-transform:uppercase}
+.cl-venture-card h3{font:600 25px 'Cormorant Garamond',serif;color:#f4e4c4;margin:8px 0 13px}
+.cl-venture-card b{padding-top:12px;border-top:1px solid #d1a25b55;font-size:8px;letter-spacing:.18em;color:#ddb76e}
+.cl-nextgen{display:grid;grid-template-columns:1fr 1fr;min-height:400px;border-top:1px solid #ab7d3b;border-bottom:1px solid #ab7d3b;background:#1d1209}
+.cl-nextgen-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:radial-gradient(ellipse,#6b4319,#1a1008 72%);border-right:1px solid #92662f}
+.cl-nextgen-mark span{font-size:9px;letter-spacing:.25em;color:#e2bf7c}
+.cl-nextgen-mark strong{font:500 clamp(85px,10vw,145px)/.7 'Cormorant Garamond',serif;color:#f1d492;text-shadow:0 6px 35px #000}
+.cl-nextgen-copy{padding:80px 7vw;align-self:center}
+.cl-nextgen-copy h2{font:500 clamp(36px,4.3vw,58px)/1 'Cormorant Garamond',serif;color:#f2e0bd;margin:24px 0}
+.cl-nextgen-copy p{font-size:13px;line-height:1.9;color:#cbb994;max-width:510px;margin-bottom:28px}
+.cl-nextgen-copy>a{display:inline-block;color:#f1d292;border:1px solid #c8994e;padding:15px 19px;font-size:9px;letter-spacing:.16em}
+.cl-nextgen-copy>a span{margin-left:13px}
+.cl-standard{text-align:center;padding:90px 25px 95px;background:linear-gradient(145deg,#4d3014,#110b06 75%);border-top:1px solid #9b6d31}
+.cl-standard .cl-section-kicker{justify-content:center}
+.cl-standard h2{font:500 clamp(31px,4.3vw,58px)/1.12 'Cormorant Garamond',serif;letter-spacing:.035em;color:#f1dba9;margin:28px 0}
+.cl-standard h2 em{font-style:normal;color:#d9ad62}
+.cl-standard p{max-width:620px;margin:0 auto;font-size:12px;line-height:1.9;color:#d0bd9a}
+.cl-footer{padding:50px 25px 28px;background:#080604;text-align:center;border-top:1px solid #95682e}
+.cl-footer-brand{display:flex;align-items:center;justify-content:center;gap:13px;color:#dfbd76;font:500 18px 'Cormorant Garamond',serif;letter-spacing:.19em}
+.cl-footer>p{font-size:8px;letter-spacing:.25em;color:#b29359;margin:16px 0 28px}
+.cl-footer>div:nth-of-type(2){display:flex;justify-content:center;gap:30px;margin-bottom:25px}
+.cl-footer>div:nth-of-type(2) a,.cl-footer small{font-size:8px;letter-spacing:.17em;color:#b29359}
+.cl-footer small{color:#776044}
+@keyframes cl-door-arrive{from{opacity:0;transform:translate(4%, -50%) scale(1.04)}to{opacity:1;transform:translate(0,-50%) scale(1)}}
+@keyframes cl-tunnel-in{from{transform:scale(1.12);filter:brightness(.55);opacity:.4}to{transform:scale(1);filter:brightness(1);opacity:1}}
+@media(max-width:1000px){.cl-nav{padding:0 22px}.cl-brand{font-size:18px}.cl-links{gap:12px}.cl-links a,.cl-family-access{font-size:8px}.cl-family-access{padding:12px}.cl-division-showcase{min-height:185px}.cl-venture-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+ .cl-gate{min-height:760px;align-items:flex-start}
+ .cl-gate-copy{width:100%;min-width:0;margin:0;padding:66px 26px 0}
+ .cl-overline{font-size:8px;margin-bottom:24px}
+ .cl-gate-copy h1{font-size:54px;letter-spacing:.14em}
+ .cl-gate-copy p{font-size:10px;margin:23px 0}
+ .cl-gate-door{width:120vw;right:-36vw;top:auto;bottom:-2vw;transform:none;opacity:.83}
+ .cl-gate-foot{left:25px;right:25px;bottom:20px;justify-content:center;font-size:7px;gap:8px;white-space:nowrap}
+ .cl-nav{height:78px;padding:10px 18px;gap:10px}
+ .cl-brand{font-size:16px;gap:8px}
+ .cl-brand img{width:43px;height:43px}
+ .cl-menu-toggle{display:block;margin-left:auto;background:transparent;border:1px solid #b88a45;color:#f0d49a;padding:11px 13px;font-size:8px;letter-spacing:.16em}
+ .cl-links{display:none;position:absolute;left:0;right:0;top:78px;padding:18px 22px 22px;background:#0b0805f5;border-bottom:1px solid #a77937;flex-direction:column;align-items:flex-start;gap:18px}
+ .cl-links.is-open{display:flex}
+ .cl-links a{font-size:10px}
+ .cl-family-access{font-size:8px;padding:11px 12px}
+ .cl-room{height:590px}
+ .cl-room-art{background-size:auto 100%;background-position:center}
+ .cl-room:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#08060455,#100904bb 30%,#100904a8 75%,#08060422)}
+ .cl-room-live-copy{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px 18px}
+ .cl-room-live-copy>p{font-size:8px;letter-spacing:.27em;color:#e2c486;margin:0 0 20px}
+ .cl-room-live-copy h1{font:500 34px/1.02 'Cormorant Garamond',serif;letter-spacing:.045em;color:#f1d59a;text-shadow:0 3px 20px #000;margin:0}
+ .cl-room-live-copy>div{font-size:7px;letter-spacing:.1em;color:#dbc291;margin:22px 0 25px}
+ .cl-room-live-copy>div i{display:inline-block;width:3px;height:3px;background:#d4a452;border-radius:50%;margin:0 5px 2px}
+ .cl-room-live-copy>span{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+ .cl-room-live-copy>span a{padding:14px 13px;border:1px solid #d0a257;background:#120b07cc;color:#f0d493;font-size:8px;letter-spacing:.12em}
+ .cl-hotspot{display:none}
+ .cl-division-showcase{min-height:0;padding:20px 17px 35px;background:#0c0805}
+ .cl-division-art,.cl-division-hotspots{display:none}
+ .cl-division-mobile{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .cl-division-card{min-height:195px;border:1px solid #a87938;background:linear-gradient(145deg,#6e471c,#26170a 63%,#100a06);padding:14px 12px;display:flex;flex-direction:column;justify-content:end;box-shadow:inset 0 0 23px #e5b75a20}
+ .cl-division-card>span{font-size:8px;letter-spacing:.2em;color:#e4bd73}
+ .cl-division-card h3{font:600 21px/1.05 'Cormorant Garamond',serif;color:#f0daa9;margin:12px 0 7px}
+ .cl-division-card p{font-size:9px;line-height:1.5;color:#d3bf9a;margin:0 0 14px}
+ .cl-division-card b{padding-top:10px;border-top:1px solid #d5a75f55;color:#e2bc73;font-size:7px;letter-spacing:.1em}
+ .cl-division-card i{float:right;font-style:normal}
+ .cl-purpose{padding:64px 24px 70px}
+ .cl-purpose-grid{grid-template-columns:1fr;gap:24px;margin-top:22px}
+ .cl-purpose h2,.cl-portfolio-heading h2{font-size:43px}
+ .cl-purpose-grid>div p{font-size:12px}
+ .cl-portfolio{padding:65px 22px 72px}
+ .cl-portfolio-heading{display:block;margin:24px 0}
+ .cl-portfolio-heading p{margin-top:16px}
+ .cl-venture-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+ .cl-venture-card{min-height:205px;padding:14px}
+ .cl-venture-card>span{font-size:47px}
+ .cl-venture-card h3{font-size:20px}
+ .cl-nextgen{grid-template-columns:1fr}
+ .cl-nextgen-mark{min-height:260px;border-right:0;border-bottom:1px solid #92662f}
+ .cl-nextgen-mark strong{font-size:105px}
+ .cl-nextgen-copy{padding:58px 25px}
+ .cl-nextgen-copy h2{font-size:40px}
+ .cl-standard{padding:68px 18px}
+ .cl-standard h2{font-size:31px}
+ .cl-footer>div:nth-of-type(2){gap:16px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){.cl-gate-door,.cl-unlock-image{animation:none!important}.cl-site *{scroll-behavior:auto!important;transition:none!important}}
