@@ -437,3 +437,329 @@ hr{border:0;border-top:1px solid var(--legacy-line)}
 .legacy-footer-watermark{position:absolute;top:8px;right:7%;width:170px;height:170px;opacity:.11;pointer-events:none}
 .legacy-footer-watermark .legacy-crest-watermark{opacity:.38}
 @media(max-width:760px){.legacy-footer-watermark{right:12px;width:110px;height:110px;top:18px;opacity:.06}}
+
+
+/* -------------------------------------------------------------------------
+   FAMILY LEGACY READING RHYTHM — shared across all interior routes
+   Body copy is intentionally larger, left-aligned, and given room to breathe.
+   ------------------------------------------------------------------------- */
+.legacy-shell-content main.wrap.section:not(.cv-wealth-hub) {
+  width: min(100%, 1360px);
+  padding: clamp(34px, 5vw, 76px) clamp(18px, 4vw, 56px);
+}
+.legacy-shell-content main.wrap.section:not(.cv-wealth-hub) > .eyebrow:first-child {
+  display: block;
+  margin: 0 0 1.1rem;
+  line-height: 1.65;
+}
+.legacy-shell-content main.wrap.section:not(.cv-wealth-hub) > h1 {
+  max-width: 24ch;
+  margin: .25rem 0 1.1rem;
+  font-size: clamp(2.55rem, 5.2vw, 4.15rem);
+  line-height: 1.04;
+  letter-spacing: -.025em;
+}
+.legacy-shell-content main.wrap.section:not(.cv-wealth-hub) > .page-lead {
+  max-width: 72ch;
+  margin: 0 0 clamp(26px, 3.2vw, 42px);
+  color: #d7d1c7;
+  font-size: clamp(15px, 1.15vw, 16px);
+  line-height: 1.85;
+}
+.legacy-shell-content main.wrap.section:not(.cv-wealth-hub) :where(p) {
+  display: block;
+  max-width: 72ch;
+  margin: .65rem 0 1.05rem;
+  color: #d7d1c7;
+  font-size: clamp(14px, .98vw, 15.5px);
+  line-height: 1.8;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.legacy-shell-content main.wrap.section:not(.cv-wealth-hub) :where(h1,h2,h3,h4) {
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.legacy-shell-content main.wrap.section:not(.cv-wealth-hub) :where(h2) {
+  margin: 0 0 .85rem;
+  font-size: clamp(1.65rem, 3vw, 2.45rem);
+  line-height: 1.12;
+}
+.legacy-shell-content main.wrap.section:not(.cv-wealth-hub) :where(h3) {
+  margin: 0 0 .65rem;
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  line-height: 1.18;
+}
+.legacy-shell-content main.wrap.section:not(.cv-wealth-hub) :where(h4) {
+  margin: 0 0 .5rem;
+  font-size: 1.08rem;
+  line-height: 1.25;
+}
+.legacy-shell-content main.wrap.section:not(.cv-wealth-hub) :where(section) {
+  min-width: 0;
+}
+.legacy-shell-content main.wrap.section:not(.cv-wealth-hub) > section {
+  margin-block: clamp(28px, 4vw, 48px);
+}
+.legacy-shell-content main.wrap.section:not(.cv-wealth-hub) :where(ul,ol) {
+  margin: .75rem 0 1.2rem;
+  padding-left: 1.35rem;
+  color: #d7d1c7;
+}
+.legacy-shell-content main.wrap.section:not(.cv-wealth-hub) :where(li) {
+  padding-left: .15rem;
+  margin: .35rem 0;
+  color: #d7d1c7;
+  font-size: 14px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.legacy-shell-content main.wrap.section:not(.cv-wealth-hub) :where(li)::marker {
+  color: var(--legacy-gold-bright);
+}
+.legacy-shell-content main.wrap.section:not(.cv-wealth-hub) :where(blockquote) {
+  margin: 1.25rem 0;
+  padding: 16px 20px;
+  border-left: 2px solid var(--legacy-gold);
+  background: rgba(199,164,107,.07);
+  color: #e2dbcf;
+}
+.legacy-shell-content main.wrap.section:not(.cv-wealth-hub) :where(blockquote p) {
+  margin: .25rem 0;
+}
+.legacy-shell-content main.wrap.section:not(.cv-wealth-hub) :where(pre) {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 16px;
+  border: 1px solid var(--legacy-line);
+  background: #0b0e0f;
+  color: #eee9df;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.legacy-shell-content main.wrap.section:not(.cv-wealth-hub) :where(code) {
+  overflow-wrap: anywhere;
+  color: var(--legacy-gold-bright);
+}
+.legacy-shell-content main.wrap.section:not(.cv-wealth-hub) .page-lead {
+  max-width: 72ch;
+  color: #d7d1c7;
+  font-size: clamp(15px, 1.15vw, 16px);
+  line-height: 1.85;
+}
+.legacy-shell-content main.wrap.section:not(.cv-wealth-hub) .cv-member-note {
+  max-width: 90ch;
+  padding: 14px 18px;
+  border-left: 2px solid var(--legacy-gold);
+  background: rgba(199,164,107,.07);
+  color: #c9c2b6;
+  font-size: 12.5px;
+  line-height: 1.75;
+}
+.legacy-shell-content .legacy-page-header {
+  margin: 0 auto clamp(28px, 4vw, 42px);
+  padding: clamp(30px, 4.5vw, 54px);
+}
+.legacy-shell-content .legacy-page-header h1 {
+  max-width: 22ch;
+  margin: 15px 0 18px;
+  font-size: clamp(2.6rem, 5vw, 4.1rem);
+  line-height: 1.04;
+  letter-spacing: -.025em;
+}
+.legacy-shell-content .legacy-page-header > p {
+  max-width: 72ch;
+  margin: 0;
+  color: #d7d1c7;
+  font-size: clamp(15px, 1.15vw, 16px);
+  line-height: 1.85;
+}
+.legacy-shell-content .legacy-division-summary {
+  align-items: stretch;
+  gap: 18px;
+  margin: 28px auto 42px;
+}
+.legacy-shell-content .legacy-metal-card {
+  min-width: 0;
+  padding: clamp(20px, 2.2vw, 28px);
+  gap: 13px;
+}
+.legacy-shell-content .legacy-metal-card h3 {
+  margin: 0;
+  text-align: left;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.15;
+}
+.legacy-shell-content .legacy-metal-card p {
+  max-width: 100%;
+  margin: 0;
+  color: #d7d1c7;
+  font-size: 14px;
+  line-height: 1.75;
+  text-align: left;
+}
+.legacy-shell-content .legacy-metal-card ul {
+  margin: .25rem 0 0;
+  padding-left: 1.2rem;
+}
+.legacy-shell-content .legacy-metal-card li {
+  margin: .45rem 0;
+  color: #d7d1c7;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.legacy-shell-content .interior-feature-row {
+  gap: clamp(24px, 4vw, 54px);
+  margin-block: clamp(30px, 4.4vw, 54px);
+  padding: clamp(22px, 3vw, 34px);
+}
+.legacy-shell-content .interior-feature-row h2 {
+  margin: 10px 0 0;
+  font-size: clamp(1.8rem, 3.3vw, 2.7rem);
+  line-height: 1.12;
+}
+.legacy-shell-content .interior-feature-row p {
+  max-width: 68ch;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.85;
+}
+.legacy-shell-content :where(.cv-member-grid,.cv-directory-grid,.cv-event-list,.cv-division-grid,.cv-learning-grid,.cv-pathway-grid,.cv-business-grid,.cv-promotion-grid,.cv-institution-grid,.cv-structure-grid) {
+  align-items: stretch;
+  gap: clamp(12px, 1.6vw, 20px);
+  margin-block: 26px 36px;
+}
+.legacy-shell-content :where(.cv-member-grid,.cv-directory-grid,.cv-event-list,.cv-division-grid,.cv-learning-grid,.cv-pathway-grid,.cv-business-grid) > :where(article,a) {
+  min-width: 0;
+}
+.legacy-shell-content .cv-event {
+  gap: 20px;
+  padding: clamp(18px, 2.4vw, 26px);
+}
+.legacy-shell-content .cv-event h2 {
+  margin: 8px 0 10px;
+  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+  line-height: 1.15;
+}
+.legacy-shell-content .cv-event p {
+  max-width: 72ch;
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  line-height: 1.8;
+}
+.legacy-shell-content .cv-division-card h2,
+.legacy-shell-content .cv-directory-card h2,
+.legacy-shell-content .cv-learning-card h3 {
+  margin: 12px 0 9px;
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  line-height: 1.16;
+}
+.legacy-shell-content .cv-division-card p,
+.legacy-shell-content .cv-directory-card p,
+.legacy-shell-content .cv-nextgen-school-card p,
+.legacy-shell-content .cv-learning-card p,
+.legacy-shell-content .cv-pathway-card p {
+  max-width: 100%;
+  margin: 0 0 12px;
+  color: #d7d1c7;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.legacy-shell-content .cv-directory-tags p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.legacy-shell-content .cv-learning-overview p {
+  max-width: 100%;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.legacy-shell-content :where(.cv-table-wrap,.table-wrap) {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+.legacy-shell-content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.legacy-shell-content th {
+  line-height: 1.45;
+}
+.legacy-shell-content td {
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.legacy-shell-content :where(form) {
+  min-width: 0;
+}
+.legacy-shell-content :where(label) {
+  line-height: 1.55;
+}
+.legacy-shell-content :where(input,select,textarea) {
+  max-width: 100%;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.legacy-shell-content :where(textarea) {
+  min-height: 120px;
+  line-height: 1.65;
+}
+@media (max-width: 760px) {
+  .legacy-shell-content main.wrap.section:not(.cv-wealth-hub) {
+    padding: 34px 16px 52px;
+  }
+  .legacy-shell-content main.wrap.section:not(.cv-wealth-hub) > h1 {
+    font-size: clamp(2.35rem, 10vw, 3.4rem);
+    line-height: 1.06;
+  }
+  .legacy-shell-content .legacy-page-header {
+    margin-inline: 0;
+    padding: 25px 20px;
+  }
+  .legacy-shell-content .legacy-page-header h1 {
+    font-size: clamp(2.25rem, 9.5vw, 3.15rem);
+    line-height: 1.06;
+  }
+  .legacy-shell-content .legacy-division-summary {
+    grid-template-columns: 1fr;
+    padding-inline: 0;
+    gap: 12px;
+  }
+  .legacy-shell-content .legacy-division-summary .legacy-metal-card {
+    padding: 20px;
+  }
+  .legacy-shell-content .interior-feature-row {
+    grid-template-columns: 1fr;
+    padding: 21px 18px;
+  }
+}
+@media (max-width: 420px) {
+  .legacy-shell-content .cv-member-grid,
+  .legacy-shell-content .cv-directory-grid,
+  .legacy-shell-content .cv-division-grid,
+  .legacy-shell-content .cv-learning-grid,
+  .legacy-shell-content .cv-pathway-grid,
+  .legacy-shell-content .cv-business-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Make the public homepage's typography follow the same reading standard. */
+.cl-site p {
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.cl-room-description,
+.cl-purpose-grid > div p,
+.cl-nextgen-copy p,
+.cl-standard p {
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.85;
+}
