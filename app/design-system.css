@@ -2703,3 +2703,30 @@ hr{border:0;border-top:1px solid var(--legacy-line)}
     flex-direction: column;
   }
 }
+
+
+.cv-wealth-hub .cv-entity-subs a {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid #39362e !important;
+  border-radius: 2px !important;
+  background: #171714 !important;
+  color: #eeeae1 !important;
+  box-shadow: none !important;
+  text-decoration: none;
+}
+.cv-wealth-hub .cv-entity-subs a :where(strong,small) {
+  color: #d8d2c7 !important;
+}
+.legacy-shell-content .cv-admin-summary > span {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px;
+  color: #c8c2b7;
+  font-size: 12px;
+  line-height: 1.6;
+}
