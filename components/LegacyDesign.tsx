@@ -18,7 +18,7 @@ export function MetalWoodCard({ number, title, description, href, children }: { 
     <h3>{title}</h3>
     {description ? <p>{description}</p> : null}
     {children}
-    {href ? <span className="legacy-card-arrow" aria-hidden="true">↗</span> : null}
+    {href ?  : null}
   </>;
   return href ? <Link className="legacy-metal-card" href={href}>{content}</Link> : <article className="legacy-metal-card">{content}</article>;
 }
