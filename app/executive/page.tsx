@@ -18,15 +18,15 @@ export default async function Executive() {
     <h1>Lead with clarity.<br/><em>Govern with purpose.</em></h1>
     <p className="page-lead">Restricted executive workspace. Access to governance, portfolio oversight and risk controls follows the roles assigned to your account.</p>
     <section className="cv-member-grid">
-      <Link href="/executive/register/governance"><span>01 / GOVERNANCE</span><h2>Governance</h2><p>Document proposals, decisions, ownership and review dates.</p><b>Open decision register →</b></Link>
-      <Link href="/executive/register/enterprise"><span>02 / ENTERPRISE</span><h2>Enterprise oversight</h2><p>Track portfolio initiatives, owners, objectives and milestones.</p><b>Open initiative register →</b></Link>
-      <Link href="/executive/register/risk"><span>03 / CONTROLS</span><h2>Risk & controls</h2><p>Record risks, mitigation plans and review dates.</p><b>Open risk register →</b></Link>
+      <Link href="/executive/register/governance"><span>01 / GOVERNANCE</span><h2>Governance</h2><p>Document proposals, decisions, ownership and review dates.</p><b>Open decision register</b></Link>
+      <Link href="/executive/register/enterprise"><span>02 / ENTERPRISE</span><h2>Enterprise oversight</h2><p>Track portfolio initiatives, owners, objectives and milestones.</p><b>Open initiative register</b></Link>
+      <Link href="/executive/register/risk"><span>03 / CONTROLS</span><h2>Risk & controls</h2><p>Record risks, mitigation plans and review dates.</p><b>Open risk register</b></Link>
     </section>
     <section className="cv-admin-section"><div className="eyebrow">EXECUTIVE COMMUNICATIONS</div><h2>Leadership updates</h2>
       {(updates ?? []).length ? (updates ?? []).map((item)=><article className="cv-event" key={item.id}><h3>{item.title}</h3><p>{item.body}</p>{item.published_at && <small>{new Date(item.published_at).toLocaleDateString()}</small>}</article>) : <p className="cv-member-note">No executive updates have been published.</p>}
     </section>
     <p className="cv-member-note">Authorized role(s): {roles.filter((role)=>executiveRoles.includes(role)).join(", ")}</p>
-    <Link className="cv-member-link" href="/executive/admin">Open administration →</Link>
-    {roles.includes("principal")?<Link className="cv-member-link" href="/executive/roles">Manage operational roles →</Link>:null}
+    <Link className="cv-member-link" href="/executive/admin">Open administration</Link>
+    {roles.includes("principal")?<Link className="cv-member-link" href="/executive/roles">Manage operational roles</Link>:null}
   </main>;
 }
